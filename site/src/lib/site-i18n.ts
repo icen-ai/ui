@@ -188,7 +188,7 @@ const copy: Record<string, string> = {
   '检索调试台': 'Retrieval workbench', '过滤构建器': 'Filter builder',
 };
 const originalText = new WeakMap<Text, string>();
-const originalAttribute = new WeakMap<Element, Map<string, string>>();
+const originalAttribute = new WeakMap<Element, Map<string, { source: string; rendered: string }>>();
 const originalHeadContent = new WeakMap<Element, string>();
 
 export function detectSiteLanguage(): SiteLanguage {
@@ -237,9 +237,12 @@ function applySiteCopy(language: SiteLanguage): void {
       if (!value) continue;
       let values = originalAttribute.get(el);
       if (!values) { values = new Map(); originalAttribute.set(el, values); }
-      if (!values.has(attr)) values.set(attr, value);
-      const source = values.get(attr) ?? value;
-      el.setAttribute(attr, language === 'zh-CN' ? source : translateText(source));
+      // Controls update their own labels (e.g. copy → retry) between passes.
+      const previous = values.get(attr);
+      const source = previous?.rendered === value ? previous.source : value;
+      const rendered = language === 'zh-CN' ? source : translateText(source);
+      if (rendered !== value) el.setAttribute(attr, rendered);
+      values.set(attr, { source, rendered });
     }
   });
   const title = document.querySelector('title');

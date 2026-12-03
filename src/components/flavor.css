@@ -10,7 +10,7 @@
  * spinners and transparent actions out of the paint path. Component position
  * rules (including fixed, sticky and absolute) outrank the zero-weight host. */
 @scope ([data-icen-flavor]:not([data-icen-flavor='none'])) to ([data-icen-flavor]) {
-  :where(.icen-card, .icen-panel, .icen-stat, .icen-list, .icen-scroll-area,
+  :where(:scope, :scope *):where(.icen-card, .icen-panel, .icen-stat, .icen-list, .icen-scroll-area,
     .icen-accordion-trigger, .icen-desc-item dt, .icen-timeline-dot, .icen-tree-icon,
     .icen-kbd, .icen-badge, .icen-empty-icon, .icen-avatar:not(:has(img)),
     .icen-media-card-overlay, .icen-carousel-index, .icen-code-block-head,
@@ -24,8 +24,8 @@
     --flavor-part-band: initial;
     --flavor-part-tint: initial;
     --flavor-level: clamp(0, calc(var(--icen-flavor-strength, .35) * var(--icen-flavor-weight, var(--flavor-part-weight, 1))), 1);
-    --flavor-pane: color-mix(in srgb, var(--icen-flavor-surface-color, var(--icen-token-surface)) calc(100% - var(--icen-token-flavor-glass) * var(--flavor-level) * 100%), transparent);
-    --flavor-filter: blur(calc(var(--icen-token-flavor-blur) * var(--flavor-level)));
+    --flavor-pane: color-mix(in srgb, var(--icen-flavor-surface-color, var(--icen-token-surface)) calc(100% - var(--icen-token-flavor-glass) * var(--icen-token-flavor-transmission) * var(--flavor-level) * 100%), transparent);
+    --flavor-filter: blur(calc(var(--icen-token-flavor-blur) * var(--icen-token-flavor-transmission) * var(--flavor-level)));
     position: relative;
     isolation: isolate;
 
@@ -45,67 +45,70 @@
       background-image: linear-gradient(var(--flavor-angle), var(--flavor-glint), transparent var(--flavor-band), var(--flavor-sheen)), var(--icen-token-flavor-texture), var(--icen-token-flavor-wash);
       background-size: 100% 100%, var(--icen-token-flavor-texture-size) var(--icen-token-flavor-texture-size), auto;
       opacity: calc(var(--flavor-level) * var(--icen-token-flavor-gain) * var(--icen-token-flavor-exposure));
-      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--icen-token-flavor-light) calc(var(--icen-token-flavor-rim) * 100%), transparent), inset 0 -1px 2px color-mix(in srgb, var(--icen-token-flavor-shade) calc(var(--icen-token-flavor-rim) * 60%), transparent);
+      box-shadow: var(--icen-token-flavor-relief), inset 0 1px 0 color-mix(in srgb, var(--icen-token-flavor-light) calc(var(--icen-token-flavor-rim) * 100%), transparent), inset 0 -1px 2px color-mix(in srgb, var(--icen-token-flavor-shade) calc(var(--icen-token-flavor-rim) * 60%), transparent);
     }
   }
 
   /* Small moving parts pick up a narrow metallic reflection. Raised controls
    * take a broad soft-touch highlight. Pressing the face subdues the coat. */
-  :where(.icen-btn, .icen-segmented-item, .icen-select-trigger, .icen-kbd) {
+  :where(:scope, :scope *):where(.icen-btn, .icen-segmented-item, .icen-select-trigger, .icen-kbd) {
     --flavor-part-angle: var(--icen-token-flavor-coat-silicone);
     --flavor-part-band: 12% 84%;
     --flavor-part-tint: var(--icen-token-surface-raised);
     --flavor-part-weight: .62;
   }
-  :where(.icen-slider-thumb, .icen-switch-thumb, .icen-toolbar) {
+  :where(:scope, :scope *):where(.icen-slider-thumb, .icen-switch-thumb, .icen-toolbar) {
     --flavor-part-angle: var(--icen-token-flavor-coat-metal);
     --flavor-part-band: 24% 34%;
     --flavor-part-weight: .75;
   }
-  :where(.icen-btn:active, .icen-select-trigger:active) { --flavor-part-weight: .32; }
-  :where(.icen-btn, .icen-input-wrap, .icen-textarea-wrap, .icen-select-trigger):is(:disabled,[aria-disabled='true'],[data-icen-disabled],.is-disabled)::before { content: none; }
+  :where(:scope, :scope *):where(.icen-btn:active, .icen-select-trigger:active) { --flavor-part-weight: .32; }
+  :where(:scope, :scope *):where(.icen-btn, .icen-input-wrap, .icen-textarea-wrap, .icen-select-trigger):is(:disabled,[aria-disabled='true'],[data-icen-disabled],.is-disabled)::before { content: none; }
 
   /* The field lip is tactile; the editable area stays clear. */
-  :where(.icen-input-wrap,.icen-textarea-wrap,.icen-btn-primary,.icen-badge)::before {
+  :where(:scope, :scope *):where(.icen-input-wrap,.icen-textarea-wrap,.icen-btn-primary,.icen-badge)::before {
     padding: 2px;
     mask: linear-gradient(currentColor 0 0) content-box, linear-gradient(currentColor 0 0);
     mask-composite: exclude;
   }
-  :where(.icen-table th,.icen-dt-cell--head,.icen-desc-item dt,.icen-modal-header,.icen-menu-header,.icen-popover-header) {
+  :where(:scope, :scope *):where(.icen-table th,.icen-dt-cell--head,.icen-desc-item dt,.icen-modal-header,.icen-menu-header,.icen-popover-header) {
     --flavor-part-weight: .55;
   }
+  :where(:scope, :scope *):where(.icen-badge,.icen-tree-icon,.icen-timeline-dot,.icen-avatar,.icen-carousel-index,[data-icen-flavor-surface='trim']) { --flavor-part-weight: .5; }
+  :where(:scope, :scope *)[data-icen-flavor-surface='cover'] { --flavor-part-weight: 1; }
+
 }
 /* Only optical recipes change the backing of a pane. The scope boundary
  * also protects a solid or disabled island inside a glass application. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  @scope ([data-icen-flavor='frosted'], [data-icen-flavor='glass'], [data-icen-flavor='liquid']) to ([data-icen-flavor]) {
-    :scope :is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor-surface='off']),
-    :scope:is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor-surface='off']) {
-      background-color: var(--flavor-pane);
-      -webkit-backdrop-filter: var(--flavor-filter);
-      backdrop-filter: var(--flavor-filter);
+  @supports (color: revert-rule) and (color: if(style(--probe: 0): red; else: blue)) {
+    :root :is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor-surface='off']) {
+      background-color: if(style(--icen-token-flavor-glass: 0) or style(--icen-flavor-strength: 0): revert-rule; else: var(--flavor-pane));
+      backdrop-filter: if(style(--icen-token-flavor-glass: 0) or style(--icen-flavor-strength: 0): revert-rule; else: var(--flavor-filter));
     }
   }
-  /* A brand recipe supplying optical channels also works inside its scope. */
-  @container not style(--icen-token-flavor-glass: 0) {
-    :root :is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor],[data-icen-flavor-surface='off']) {
-      background-color: var(--flavor-pane);
-      -webkit-backdrop-filter: var(--flavor-filter);
-      backdrop-filter: var(--flavor-filter);
+  @supports not ((color: revert-rule) and (color: if(style(--probe: 0): red; else: blue))) {
+    @scope ([data-icen-flavor='frosted'], [data-icen-flavor='glass'], [data-icen-flavor='liquid']) to ([data-icen-flavor]) {
+      :scope :is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor-surface='off']),
+      :scope:is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor-surface='off']) {
+        background-color: var(--flavor-pane);
+        -webkit-backdrop-filter: var(--flavor-filter);
+        backdrop-filter: var(--flavor-filter);
+      }
+    }
+    /* A brand recipe supplying optical channels also works inside its scope. */
+    @container not style(--icen-token-flavor-glass: 0) {
+      :root :is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor],[data-icen-flavor-surface='off']) {
+        background-color: var(--flavor-pane);
+        -webkit-backdrop-filter: var(--flavor-filter);
+        backdrop-filter: var(--flavor-filter);
+      }
     }
   }
 }
-/* Trim is quiet by default; a consumer can tune a particular surface in CSS. */
-:where(.icen-badge,.icen-tree-icon,.icen-timeline-dot,.icen-avatar,.icen-carousel-index) { --icen-flavor-weight: .5; }
-[data-icen-flavor-surface='trim'] { --icen-flavor-weight: .5; }
-[data-icen-flavor-surface='cover'] { --icen-flavor-weight: 1; }
 [data-icen-flavor-surface='off'] { --flavor-level: 0; }
 [data-icen-flavor-surface='off']::before { content: none; }
 
-@media (prefers-reduced-transparency: reduce) {
-  :root, [data-icen-flavor] { --icen-token-flavor-glass: 0; --icen-token-flavor-blur: 0px; }
-}
-:where([data-icen-transparency='reduced']) [data-icen-flavor] { --icen-token-flavor-glass: 0; --icen-token-flavor-blur: 0px; }
 @media (forced-colors: active), print {
-  :root, [data-icen-flavor] { --icen-token-flavor-content: none; --icen-token-flavor-glass: 0; --icen-token-flavor-blur: 0px; }
+  :root, [data-icen-flavor] { --icen-token-flavor-content: none; --icen-token-flavor-transmission: 0; }
 }

@@ -3,16 +3,16 @@
  * Strength is resolved at each surface, never prematurely at the scope root. */
 :root {
   --icen-flavor-strength: .35;
-  --icen-flavor-weight: 1;
+  --icen-flavor-weight: initial;
   --icen-token-flavor-layer: -1;
+  --icen-token-flavor-transmission: 1;
   --icen-token-flavor-texture-size: 192px;
   --icen-token-flavor-light: #ffffff;
   --icen-token-flavor-shade: #151c18;
-  --icen-token-flavor-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h192v192H0z'/%3E%3C/svg%3E");
-  --icen-token-flavor-leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.34 .44' numOctaves='3' seed='8' stitchTiles='stitch' result='grain'/%3E%3CfeDiffuseLighting in='grain' lighting-color='%23fff' surfaceScale='1.2' diffuseConstant='.7'%3E%3CfeDistantLight azimuth='225' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h192v192H0z'/%3E%3C/svg%3E");
-  /* Anisotropic noise follows the long cut of the wood; the transfer curve
-     separates growth rings without a visibly repeating stripe. */
-  --icen-token-flavor-wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .12' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='.22 .78 .35 .9 .28 .8'/%3E%3CfeFuncG type='table' tableValues='.13 .63 .24 .76 .18 .67'/%3E%3CfeFuncB type='table' tableValues='.07 .48 .16 .58 .1 .5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath filter='url(%23w)' d='M0 0h192v192H0z'/%3E%3C/svg%3E");
+  --icen-token-flavor-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h192v192H0z'/%3E%3C/svg%3E");
+  --icen-token-flavor-leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.34 .44' numOctaves='3' seed='8' stitchTiles='stitch' result='grain'/%3E%3CfeDiffuseLighting in='grain' lighting-color='%23fff' surfaceScale='1.2' diffuseConstant='.7'%3E%3CfeDistantLight azimuth='225' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h192v192H0z'/%3E%3C/svg%3E");
+  /* Closed growth lines meet across the tile; fine longitudinal fibers sit underneath. */
+  --icen-token-flavor-wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192'%3E%3Cdefs%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .31' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpattern id='g' width='192' height='64' patternUnits='userSpaceOnUse'%3E%3Cg fill='none' stroke='%23754b2c' stroke-linecap='round'%3E%3Cpath opacity='.42' d='M-1 8C29 8 46 17 78 15S147 8 193 8M-1 43C39 43 56 35 99 38S163 43 193 43'/%3E%3Cpath opacity='.29' stroke-width='.65' d='M-1 12C30 12 47 22 86 18S150 12 193 12M-1 48C37 48 57 39 100 42S160 48 193 48M-1 29C46 29 74 31 105 26S160 29 193 29'/%3E%3Cpath opacity='.25' d='M54 21Q72 27 97 21Q73 24 54 21Z'/%3E%3C/g%3E%3C/pattern%3E%3C/defs%3E%3Crect width='192' height='192' fill='%23c8a37b' opacity='.35'/%3E%3Crect width='192' height='192' filter='url%28%23n%29' opacity='.32'/%3E%3Crect width='192' height='192' fill='url%28%23g%29'/%3E%3C/svg%3E");
 }
 :root, [data-icen-flavor] {
   --icen-token-flavor-content: none;
@@ -22,6 +22,7 @@
   --icen-token-flavor-glass: 0;
   --icen-token-flavor-blur: 0px;
   --icen-token-flavor-rim: 0;
+  --icen-token-flavor-relief: inset 0 0 transparent;
 }
 [data-icen-flavor='paper'] {
   --icen-token-flavor-content: '';
@@ -36,6 +37,7 @@
   --icen-token-flavor-wash: linear-gradient(128deg, #e9b289a1, transparent 46%, #452618a8);
   --icen-token-flavor-gain: .3;
   --icen-token-flavor-rim: .25;
+  --icen-token-flavor-relief: inset 0 0 0 1px #54361f70, inset 0 2px 3px #ffe0b63d;
 }
 [data-icen-flavor='metal'] {
   --icen-token-flavor-content: '';
@@ -57,6 +59,7 @@
   --icen-token-flavor-wash: radial-gradient(ellipse at 32% 0%, #ffffffa6, transparent 70%), linear-gradient(165deg, #b2b6b32e 58%, #303f4142);
   --icen-token-flavor-gain: .62;
   --icen-token-flavor-rim: .36;
+  --icen-token-flavor-relief: inset 0 3px 5px #ffffff80, inset 0 -4px 7px #3347405e;
 }
 [data-icen-flavor='frosted'] {
   --icen-token-flavor-content: '';
@@ -79,12 +82,16 @@
   --icen-token-flavor-content: '';
   --icen-token-flavor-gain: 1;
   --icen-token-flavor-wash: radial-gradient(ellipse at 14% -35%, #ffffffa8, transparent 54%), radial-gradient(ellipse at 93% 125%, #d7f6ff8a, transparent 46%);
-  --icen-token-flavor-glass: .28;
-  --icen-token-flavor-blur: 14px;
+  --icen-token-flavor-glass: .54;
+  --icen-token-flavor-blur: 8px;
   --icen-token-flavor-rim: .6;
+  --icen-token-flavor-relief: inset 0 0 0 1px #effcffb0, inset 2px 3px 5px #ffffffb8, inset -2px -3px 6px #6894ac70;
 }
 /* Explicit opt-in glass never overrides a reduced-transparency preference. */
-[data-icen-transparency='reduced'] { --icen-token-flavor-glass: 0; --icen-token-flavor-blur: 0px; }
+[data-icen-transparency='reduced'] { --icen-token-flavor-transmission: 0; }
+@media (prefers-reduced-transparency: reduce) {
+  :root { --icen-token-flavor-transmission: 0; }
+}
 
 /* A finish describes the reflected light across the grain. Geometry is a
  * direction and two stops, e.g. a broad soft lobe or a narrow brushed band.
@@ -98,25 +105,27 @@
   --icen-token-flavor-coat-glass: 152deg;
   --icen-token-flavor-coat-liquid: 124deg;
   --icen-token-flavor-coat-silicone: 168deg;
+  --icen-token-flavor-exposure: 1;
+}
+:root, [data-icen-style] {
   --icen-token-flavor-plane-angle: var(--icen-token-flavor-coat-glass);
   --icen-token-flavor-plane-band: 44% 48%;
   --icen-token-flavor-plane-color: #d9e9fa;
   --icen-token-flavor-gloss: 1;
-  --icen-token-flavor-exposure: 1;
 }
-:root[data-icen-theme='dark'] { --icen-token-flavor-exposure: .65; }
-:root[data-icen-style='chinese'] {
+[data-icen-theme='dark'] { --icen-token-flavor-exposure: .65; }
+[data-icen-style='chinese'] {
   --icen-token-flavor-plane-angle: var(--icen-token-flavor-coat-paper);
   --icen-token-flavor-plane-band: 18% 75%;
   --icen-token-flavor-plane-color: #e9d6ad;
   --icen-token-flavor-gloss: .82;
 }
-:root[data-icen-style='soviet'] {
+[data-icen-style='soviet'] {
   --icen-token-flavor-plane-angle: var(--icen-token-flavor-coat-metal);
   --icen-token-flavor-plane-band: 24% 34%;
   --icen-token-flavor-plane-color: #cbd1d4;
 }
-:root[data-icen-style='pixel'] {
+[data-icen-style='pixel'] {
   --icen-token-flavor-plane-angle: 0deg;
   --icen-token-flavor-plane-band: 49% 50%;
   --icen-token-flavor-plane-color: var(--icen-token-surface-raised);

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const css = readFileSync('dist/ui.css', 'utf8');
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('about:blank');
   await page.setContent(`<html><head></head><body><main id="scope" data-icen-flavor="paper" style="--icen-flavor-strength:.4">
     <article class="icen-card" id="card" style="padding:24px;width:300px">贝叶诗 <button>关注</button></article>
     <section data-icen-flavor="none"><div class="icen-card" id="disabled">无风味</div><div data-icen-flavor="leather"><div class="icen-card" id="resume">恢复</div></div></section>
@@ -32,8 +32,8 @@ test('zero strength returns to original paint and glass respects reduced transpa
   expect(await page.locator('#card').screenshot()).toEqual(original);
   await page.locator('#scope').evaluate(el => { el.setAttribute('data-icen-flavor', 'liquid'); (el as HTMLElement).style.setProperty('--icen-flavor-strength', '1'); });
   const before = await page.locator('#card').evaluate(el => ({ blur: getComputedStyle(el).backdropFilter, color: getComputedStyle(el).backgroundColor, opacity: getComputedStyle(el, '::before').opacity }));
-  expect(before.blur).toBe('blur(14px)');
-  expect(before.color).toContain('0.72');
+  expect(before.blur).toBe('blur(8px)');
+  expect(before.color).toContain('0.46');
   expect(before.opacity).toBe('1');
   await page.locator('html').evaluate(el => el.setAttribute('data-icen-transparency', 'reduced'));
   expect(await page.locator('#card').evaluate(el => getComputedStyle(el).backdropFilter)).toBe('blur(0px)');
@@ -75,4 +75,67 @@ test('auto finish responds to the primitive and part, and manual glass finishes 
   expect(await paint('#card')).not.toBe(layers);
   await page.locator('#card button').focus();
   await expect(page.locator('#card button')).toBeFocused();
+});
+
+test('a scope on the surface itself uses the same paint as a wrapping scope', async ({ page }) => {
+  await page.locator('#scope').evaluate(el => el.setAttribute('data-icen-flavor', 'glass'));
+  const card = page.locator('#card');
+  const paint = () => card.evaluate(el => {
+    const face = getComputedStyle(el), coat = getComputedStyle(el, '::before');
+    return [face.backgroundColor, face.backdropFilter, coat.content, coat.opacity, coat.backgroundImage, coat.boxShadow];
+  });
+  const before = await paint();
+  await card.evaluate(el => el.setAttribute('data-icen-flavor', 'glass'));
+  expect(await card.evaluate(el => getComputedStyle(el, '::before').content)).toBe('""');
+  expect(await paint()).toEqual(before);
+});
+
+test('custom glass on a surface and zero strength respect the original component paint', async ({ page }) => {
+  const card = page.locator('#card');
+  await card.evaluate(el => el.classList.add('icen-card--glass'));
+  const optics = () => card.evaluate(el => [getComputedStyle(el).backgroundColor, getComputedStyle(el).backdropFilter]);
+  const original = await optics();
+  await page.addStyleTag({ content: "[data-icen-flavor='test-glass'] { --icen-token-flavor-content:''; --icen-token-flavor-glass:.4; --icen-token-flavor-blur:10px; }" });
+  await card.evaluate(el => { el.setAttribute('data-icen-flavor', 'test-glass'); el.style.setProperty('--icen-flavor-strength', '1'); });
+  expect((await optics())[1]).toBe('blur(10px)');
+  await card.evaluate(el => el.style.setProperty('--icen-flavor-strength', '0'));
+  expect(await optics()).toEqual(original);
+});
+
+test('kit CSS and the full bundle render all material pairs across light, dark and all primitives', async ({ page }) => {
+  const kits = ['tokens.css', 'components/card.css', 'components/btn.css', 'components/switch.css'];
+  for (const bundle of [css, kits.map(path => readFileSync('dist/' + path, 'utf8')).join('\n')]) {
+    await page.setContent('<article class="icen-card"><button class="icen-btn icen-btn-primary">Go</button><span class="icen-input-wrap"><input class="icen-input"></span><button class="icen-switch"><span class="icen-switch-thumb"></span></button></article>');
+    await page.addStyleTag({ content: bundle });
+    const errors = await page.evaluate(() => {
+      const materials = ['paper','leather','metal','wood','frosted','glass','liquid','silicone'];
+      const html = document.documentElement;
+      const card = document.querySelector<HTMLElement>('.icen-card')!;
+      const failures: string[] = [];
+      for (const primitive of ['modern','chinese','soviet','pixel']) {
+        html.dataset.icenStyle = primitive;
+        for (const dark of [false, true]) {
+          if (dark) html.dataset.icenTheme = 'dark'; else delete html.dataset.icenTheme;
+          for (const material of materials) {
+            card.dataset.icenFlavor = material;
+            const paints = new Set<string>();
+            for (const finish of materials) {
+              card.dataset.icenFlavorFinish = finish;
+              paints.add(getComputedStyle(card, '::before').backgroundImage);
+            }
+            if (paints.has('none') || paints.size !== materials.length) failures.push([primitive, dark, material].join('/'));
+          }
+        }
+      }
+      return failures;
+    });
+    expect(errors).toEqual([]);
+    await expect(page.locator('.icen-switch-thumb')).toHaveCSS('position', 'absolute');
+    expect(await page.locator('.icen-input-wrap').evaluate(el => getComputedStyle(el, '::before').maskComposite.split(', ')[0])).toBe('exclude');
+    await page.locator('.icen-input').fill('Material');
+    await expect(page.locator('.icen-input')).toHaveValue('Material');
+    await page.emulateMedia({ media: 'print' });
+    expect(await page.locator('.icen-card').evaluate(el => getComputedStyle(el, '::before').content)).toBe('none');
+    await page.emulateMedia({ media: 'screen' });
+  }
 });

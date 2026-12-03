@@ -18,6 +18,8 @@
  * disposer；dispose 摘除委托并关闭本作用域打开的浮层。SSR 下为 no-op。
  */
 
+import { preservePortalFlavor } from '../internal/flavor-portal';
+
 /** 布局锚矩形（视口坐标，宽高齐全，元素锚或手工锚共用此形状）。 */
 export interface PopoverRect {
   left: number;
@@ -312,6 +314,7 @@ interface OpenState {
   opts: PopoverLayoutOptions;
   onClose?: () => void;
   placeholder: Comment;
+  restoreFlavor?: () => void;
   /* 新版 lib.dom 中 hidden 为 string | boolean（'until-found' 等字符串值） */
   wasHidden: string | boolean;
   prevVisibility: string;
@@ -455,7 +458,7 @@ export function openPopover(panel: HTMLElement, options: OpenPopoverOptions): vo
     return;
   }
 
-  if (openPanels.has(panel)) closePopover(panel);
+  if (openPanels.has(panel)) closePopover(panel, { immediate: true });
 
   const { anchor, onClose, sizing, initialFocus, restoreFocus, ...rest } = options;
   /* 尺寸契约：opts.sizing > 面板元素 data-panel-* > 上方直接尺寸字段 */
@@ -473,6 +476,7 @@ export function openPopover(panel: HTMLElement, options: OpenPopoverOptions): vo
     opts: layoutOpts,
     onClose,
     placeholder,
+    restoreFlavor: preservePortalFlavor(panel, anchor instanceof Element ? anchor : undefined),
     wasHidden,
     prevVisibility,
     returnFocus: restoreFocus === false ? null : anchor instanceof HTMLElement ? anchor : document.activeElement instanceof HTMLElement ? document.activeElement : null,
@@ -496,6 +500,7 @@ export function openPopover(panel: HTMLElement, options: OpenPopoverOptions): vo
 
 /* 退场 finalize：还原门户位置、hidden、尺寸与可见性（在 DOM 已拆除时安全跳过） */
 function finalizeClose(panel: HTMLElement, state: OpenState): void {
+  state.restoreFlavor?.();
   delete panel.dataset.icenState;
   panel.style.visibility = state.prevVisibility;
   /* hidden 还原：字符串值（如 until-found）走 setAttribute，布尔走属性赋值 */

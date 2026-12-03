@@ -19,6 +19,7 @@
 
 import { applyPanelSizing, readPanelSizing } from './popover';
 import { emitIcen } from './events';
+import { preservePortalFlavor } from '../internal/flavor-portal';
 import { createIcon } from './icons';
 import { t } from './i18n';
 import { focusableWithin, isAvailableForFocus } from './focus';
@@ -43,7 +44,7 @@ let initialized = false;
 let disposeInit: (()=>void) | null = null;
 let activeBackdrop: HTMLElement | null = null;
 let removalObserver: MutationObserver | null = null;
-const portals=new Map<HTMLElement,Comment>();
+const portals = new Map<HTMLElement, { marker: Comment; restoreFlavor?: () => void }>();
 const restoreTimers=new Map<HTMLElement,ReturnType<typeof setTimeout>>();
 
 function normalizeControls(root: ParentNode): void {
@@ -58,7 +59,10 @@ function normalizeControls(root: ParentNode): void {
 }
 function restorePortal(backdrop: HTMLElement): void {
   clearTimeout(restoreTimers.get(backdrop));restoreTimers.delete(backdrop);
-  const marker=portals.get(backdrop);if(!marker)return;
+  const entry = portals.get(backdrop);
+  if (!entry) return;
+  const { marker, restoreFlavor } = entry;
+  restoreFlavor?.();
   if(backdrop.isConnected && marker.isConnected)marker.replaceWith(backdrop);
   else {marker.remove();backdrop.remove();}
   portals.delete(backdrop);
@@ -72,7 +76,9 @@ function portal(backdrop: HTMLElement): void {
   // 跳出祖先 stacking context（transform/filter 会让 fixed 失效）
   clearTimeout(restoreTimers.get(backdrop));restoreTimers.delete(backdrop);
   if (backdrop.parentElement !== document.body) {
-    const marker=document.createComment('icen-modal-anchor');backdrop.before(marker);portals.set(backdrop,marker);
+    const marker = document.createComment('icen-modal-anchor');
+    backdrop.before(marker);
+    portals.set(backdrop, { marker, restoreFlavor: preservePortalFlavor(backdrop) });
     document.body.appendChild(backdrop);
   }
 }

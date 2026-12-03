@@ -37,3 +37,26 @@ test('an inner popover owns Escape before its parent dialog, and restores focus 
   expect(pop.hidden).toBe(true);expect(backdrop.hidden).toBe(false);
   anchor.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));expect(backdrop.hidden).toBe(true);
 });
+
+test('portalled dialog and nested popover carry then release local finishes', () => {
+  const { host, backdrop, trigger } = fixture();
+  host.setAttribute('data-icen-flavor', 'wood');
+  host.setAttribute('data-icen-flavor-finish', 'liquid');
+  host.style.setProperty('--icen-flavor-strength', '.7');
+  backdrop.style.setProperty('--icen-flavor-mix', '.5');
+  host.setAttribute('data-icen-transparency', 'reduced');
+  trigger.click();
+  expect(backdrop.parentElement).toBe(document.body);
+  expect(backdrop.getAttribute('data-icen-flavor-finish')).toBe('liquid');
+  expect(backdrop.getAttribute('data-icen-transparency')).toBe('reduced');
+  const pop = document.createElement('div');
+  openPopover(pop, { anchor: backdrop });
+  expect(pop.getAttribute('data-icen-flavor')).toBe('wood');
+  expect(Number(pop.style.getPropertyValue('--icen-flavor-mix'))).toBe(.5);
+  closePopover(pop, { immediate: true });
+  expect(pop.hasAttribute('data-icen-flavor')).toBe(false);
+  pop.remove();
+  closeModal('focus-dialog');
+  expect(backdrop.hasAttribute('data-icen-flavor-finish')).toBe(false);
+  expect(backdrop.hasAttribute('data-icen-transparency')).toBe(false);
+});

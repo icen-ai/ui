@@ -1,28 +1,46 @@
 ---
 import { FLAVOR_PRESETS } from '../../../src/behaviors/flavor';
+import { iconHTML } from '../../../src/behaviors/icons';
 import CodeBlock from './CodeBlock.astro';
 import '../styles/flavor-workbench.css';
 ---
 <section class="fw" id="flavor-workbench" aria-labelledby="fw-title">
   <p class="fw-description">风味为下一版本能力，文档站先行预览；当前 npm 0.11.2 尚不包含风味 API。</p>
-  <div class="fw-heading"><div><h2 id="fw-title">风味调配台</h2><p>选一种材质，调一点浓度，留出干净的部分。</p></div><span class="fw-heading-note">配色 × 原语 × 风味</span></div>
+  <div class="fw-heading"><div><h2 id="fw-title">风味调配台</h2><p>选择主材，比较自动饰面与自己的调配。</p></div><span class="fw-heading-note">配色 × 原语 × 风味</span></div>
   <div class="fw-layout">
     <div class="fw-controls">
       <fieldset class="fw-field"><legend>选底味</legend><div class="fw-recipes">
-        {FLAVOR_PRESETS.filter(p => p.flavor !== 'none').map(p => <button type="button" class="fw-recipe" data-fw-recipe={p.flavor} aria-pressed={p.flavor === 'paper' ? 'true' : 'false'}><span class="fw-swatch" data-icen-flavor={p.flavor} data-icen-flavor-surface="cover" style="--icen-flavor-strength:.7" aria-hidden="true"></span><span>{p.label}</span></button>)}
+        {FLAVOR_PRESETS.filter(p => p.flavor !== 'none').map(p => <button type="button" class="fw-recipe" data-fw-recipe={p.flavor} aria-pressed={p.flavor === 'paper' ? 'true' : 'false'}><span class="fw-swatch" aria-hidden="true"><span data-icen-flavor={p.flavor} data-icen-flavor-surface="cover"></span></span><span>{p.label}</span></button>)}
       </div><p class="fw-description" data-fw-description>细纤维、哑光与轻压印</p></fieldset>
       <fieldset class="fw-field"><legend>调浓度</legend><div class="fw-strength-line"><label for="fw-strength">风味强度</label><output for="fw-strength" data-fw-strength-output>35%</output></div><input id="fw-strength" data-fw-strength type="range" min="0" max="1" step=".01" value=".35"/><div class="fw-doses"><button type="button" data-fw-dose=".15">轻一点</button><button type="button" data-fw-dose=".35">刚刚好</button><button type="button" data-fw-dose=".65">浓一些</button><button type="button" data-fw-dose="0">无风味</button></div></fieldset>
-      <fieldset class="fw-field"><legend>留在哪里</legend><label class="fw-check"><input type="checkbox" data-fw-part="cover" checked/> 名片封面</label><label class="fw-check"><input type="checkbox" data-fw-part="gift" checked/> 礼品卡纸面</label><label class="fw-check"><input type="checkbox" data-fw-part="attachment" checked/> 文档附件</label><p class="fw-description">头像、按钮与正文区保持干净。你也可以只关闭一个部位。</p></fieldset>
+      <fieldset class="fw-field fw-blend">
+        <legend>饰面调配</legend>
+        <label for="fw-finish">饰面材质</label>
+        <select id="fw-finish" data-fw-finish>
+          <option value="auto">随原语与部位自动调配</option>
+          {FLAVOR_PRESETS.filter(p => p.flavor !== 'none').map(p => <option value={p.flavor}>{p.label}</option>)}
+        </select>
+        <div class="fw-strength-line"><label for="fw-mix">饰面浓度</label><output for="fw-mix" data-fw-mix-output>35%</output></div>
+        <input id="fw-mix" data-fw-mix type="range" min="0" max="1" step=".01" value=".35"/>
+      </fieldset>
+      <fieldset class="fw-field"><legend>留在哪里</legend><label class="fw-check"><input type="checkbox" data-fw-part="cover" checked/> 名片封面</label><label class="fw-check"><input type="checkbox" data-fw-part="gift" checked/> 礼品卡纸面</label><label class="fw-check"><input type="checkbox" data-fw-part="attachment" checked/> 文档附件</label><p class="fw-description">按钮采用轻饰面，输入框只处理边缘。</p></fieldset>
       <div class="fw-actions"><button type="button" class="icen-btn icen-btn-primary" data-fw-apply>设为全站默认</button><button type="button" class="icen-btn icen-btn-ghost" data-fw-reset>恢复原味</button></div>
       <p class="fw-status" data-fw-status role="status" aria-live="polite"></p>
     </div>
     <div class="fw-stage" data-fw-stage data-icen-flavor="paper" style="--icen-flavor-strength:.35">
+      <div class="fw-comparison">
+        <figure><div class="fw-sample-mount"><div class="fw-sample" data-icen-flavor-surface="cover" style="--icen-flavor-mix:0"></div></div><figcaption>仅主材</figcaption></figure>
+        <figure><div class="fw-sample-mount"><div class="fw-sample" data-icen-flavor-surface="cover"></div></div><figcaption>调配后</figcaption></figure>
+      </div>
       <article class="icen-card fw-profile" data-icen-flavor-surface="off">
         <header class="fw-cover" data-fw-surface="cover" data-icen-flavor-surface="cover"><span>独立创作者</span><span aria-hidden="true">✳</span></header>
         <div class="fw-profile-content"><div class="fw-identity"><img src="/favicon.svg" alt="ICEN Logo" width="52" height="52"/><div><h3>贝叶诗 <small>Bayes</small></h3><span>@bayes</span></div></div><p class="fw-profile-bio">做一些认真、好用，<br/>也好看的东西。</p><div class="fw-profile-footer"><span>12 件作品</span><button type="button" class="icen-btn icen-btn-sm" data-fw-follow aria-pressed="false">关注贝叶诗</button></div></div>
       </article>
-      <article class="fw-gift" data-fw-surface="gift" data-icen-flavor-surface="cover"><div class="fw-gift-top"><span>森间选物</span><em>Gift card</em></div><h3>把喜欢的日常，<br/>慢慢收集起来。</h3><div class="fw-gift-value"><span>¥</span>500</div><footer><span>For Bayes</span><span>N° 0087</span></footer></article>
-      <article class="fw-document" data-fw-surface="attachment" data-icen-flavor-surface="trim"><span class="fw-document-icon" aria-hidden="true">↳</span><div><strong>设计笔记 · 十二月</strong><p>Bayes · 一份认真整理的文档</p></div><span class="fw-filetype">MD</span></article>
+      <article class="fw-gift" data-fw-surface="gift" data-icen-flavor-surface="cover"><div class="fw-gift-top"><span>森间选物</span><em>Gift card</em></div><h3>把喜欢的日常，<br/>慢慢收集起来。</h3><div class="fw-gift-value"><span>¥</span>500</div><footer><span>For <span data-fw-recipient>Bayes</span></span><span>N° 0087</span></footer></article>
+      <article class="fw-document" data-fw-surface="attachment" data-icen-flavor-surface="trim"><span class="fw-document-icon" aria-hidden="true" set:html={iconHTML('file', {size:24})} /><div><strong>设计笔记 · 十二月</strong><p>Bayes · 一份认真整理的文档</p></div><span class="fw-filetype">MD</span></article>
+      <label class="fw-recipient">礼品卡收件人
+        <span class="icen-input-wrap"><input class="icen-input" data-fw-recipient-input value="Bayes" maxlength="28" /></span>
+      </label>
       <p class="fw-stage-note">礼品卡与附件使用通用表面标记，也适用于你自己的组件。</p>
     </div>
   </div>

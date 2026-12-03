@@ -75,7 +75,7 @@
 
 高对比度和打印模式移除装饰纹理。减少透明度时玻璃回到不透明表面；不透明背景也是不支持 backdrop-filter 浏览器的降级。默认不产生动画。材质伪元素位于内容下面且不参与点击，不覆盖已有焦点环。
 
-全局设置挂 html，body portal 自动继承。局部 portal 用 `inheritFlavor(source, portal)` 在创建时传递快照，销毁时调用返回的清理函数；需要跟随源设置变化时重新同步。`applyFlavor` 也提供可恢复的局部设置。全局变更派发类型化事件。默认不写存储；仅显式 persist 保存偏好，`initFlavor` 恢复并监听跨标签页变化。
+全局设置挂 html，body portal 自动继承。内置 modal 与 popover 在搬到 body 前会保留局部配方，关闭后恢复。自定义 portal 用 `inheritFlavor(source, portal)` 在创建时传递快照，销毁时调用返回的清理函数；需要跟随源设置变化时重新同步。`applyFlavor` 也提供可恢复的局部设置。全局变更派发类型化事件。默认不写存储；仅显式 persist 保存偏好，`initFlavor` 恢复并监听跨标签页变化。
 
 ## 验收
 

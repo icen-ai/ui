@@ -1,5 +1,16 @@
 /** Editorial decisions, shared by the component previews and the workbench. */
 export const FLAVOR_NOTES: Record<string, string> = {
+  btn: '实体按钮使用柔和高光，主按钮只处理边缘，按下后饰面减弱。',
+  input: '饰面沿输入框边唇铺开，编辑区和错误提示保持清晰。',
+  select: '触发器使用柔和饰面，选项保持清晰。',
+  switch: '窄高光随握持钮移动，轨道颜色表达开关状态。',
+  slider: '滑块握持钮带窄高光，刻度和轨道保持清晰。',
+  segmented: '饰面落在选中段，外侧焦点环保持清晰。',
+  toolbar: '材质落在工具条底板上，成组操作沿用透明按钮。',
+  popover: '标题承载轻量材质，操作区沿用原有底色。',
+  modal: '标题区使用轻量饰面，长正文和遮罩保持干净。',
+  panel: '面板底承载主材，标题中的操作使用控件饰面。',
+  stat: '指标卡使用完整底纹，数值沿用语义颜色。',
   card: '卡片按内容选择落点：礼品卡满版、名片封面、AI 文档附件。前景按钮与头像保持清晰。',
   empty: '材质只落在空态图标的底座，说明和操作保持清晰。',
   avatar: '仅文字头像的底座使用轻风味；照片和 Logo 图像不叠加纹理。',

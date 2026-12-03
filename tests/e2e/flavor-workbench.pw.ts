@@ -46,6 +46,7 @@ test('recipe export and import roundtrip preserves part choices and rejects inva
 });
 
 test('all data display previews expose curated flavor controls; phone layout stays within viewport', async ({ page }) => {
+  test.slow(); // Each documented adapter is exercised on its own route.
   for (const slug of Object.keys(FLAVOR_NOTES)) {
     await page.goto(`/components/${slug}/`);
     await expect(page.locator('[data-flavor-preview-controls]')).toBeVisible();
@@ -57,4 +58,43 @@ test('all data display previews expose curated flavor controls; phone layout sta
     await page.goto(route);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
+});
+
+test('manual blends round-trip and the comparison separates finish from body', async ({ page }) => {
+  await page.goto('/customize/');
+  await page.locator('[data-fw-recipe="wood"]').click();
+  await page.locator('[data-fw-finish]').selectOption('liquid');
+  const mix = page.locator('[data-fw-mix]');
+  await mix.focus();
+  await mix.press('End');
+  await expect(page.locator('[data-fw-mix-output]')).toHaveText('100%');
+  await expect(page.locator('[data-fw-code]')).toContainText('data-icen-flavor-finish="liquid"');
+  const paint = await page.locator('.fw-sample').evaluateAll(nodes => nodes.map(el => getComputedStyle(el, '::before').backgroundImage));
+  expect(paint[0]).not.toBe(paint[1]);
+  const downloadEvent = page.waitForEvent('download');
+  await page.locator('[data-fw-download]').click();
+  const file = await (await downloadEvent).path();
+  await page.locator('[data-fw-finish]').selectOption('auto');
+  await page.locator('[data-fw-import]').setInputFiles(file!);
+  await expect(page.locator('[data-fw-finish]')).toHaveValue('liquid');
+  await expect(mix).toHaveValue('1');
+  await page.locator('[data-fw-apply]').click();
+  await page.reload();
+  await expect(page.locator('[data-fw-stage]')).toHaveAttribute('data-icen-flavor-finish', 'liquid');
+  await expect(mix).toHaveValue('1');
+  await page.locator('[data-fw-recipient-input]').fill('Mira');
+  await expect(page.locator('[data-fw-recipient]')).toHaveText('Mira');
+});
+
+test('the component preview carries its local blend through the popover portal', async ({ page }) => {
+  await page.goto('/components/popover/');
+  await page.locator('[data-flavor-select]').selectOption('wood');
+  await page.locator('[data-flavor-finish]').selectOption('liquid');
+  await page.locator('[data-icen-popover-target="popover-demo-panel"]').click();
+  const panel = page.locator('body > #popover-demo-panel');
+  await expect(panel).toHaveAttribute('data-icen-flavor-finish', 'liquid');
+  expect(await panel.locator('.icen-popover-header').evaluate(el => getComputedStyle(el, '::before').backgroundImage)).toContain('124deg');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.demo-stage #popover-demo-panel')).toBeHidden();
+  await expect(page.locator('.demo-stage #popover-demo-panel')).not.toHaveAttribute('data-icen-flavor-finish', 'liquid');
 });
