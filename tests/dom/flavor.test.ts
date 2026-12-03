@@ -1,8 +1,9 @@
 import { afterEach, expect, test } from 'bun:test';
 import { applyFlavor, getFlavor, inheritFlavor, initFlavor, listFlavorPresets, registerFlavorPreset, setFlavor } from '../../src/behaviors/flavor';
+import { mount, unmountAll } from '../helpers/dom';
 
 afterEach(() => {
-  document.body.replaceChildren();
+  unmountAll();
   document.documentElement.removeAttribute('data-icen-flavor');
   document.documentElement.style.removeProperty('--icen-flavor-strength');
   localStorage.removeItem('icen.flavor.v1');
@@ -20,7 +21,7 @@ test('invalid selections are rejected atomically and local settings never persis
 test('nested scope cleanup restores inline priority and portal snapshots independently', () => {
   const scope = document.createElement('section');
   const portal = document.createElement('aside');
-  document.body.append(scope, portal);
+  mount('').append(scope, portal);
   scope.style.setProperty('--icen-flavor-strength', '.7', 'important');
   const cleanup = applyFlavor(scope, { flavor: 'leather', strength: .2 });
   const disposePortal = inheritFlavor(scope, portal);
