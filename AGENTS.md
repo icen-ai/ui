@@ -36,7 +36,7 @@ bunx @icen.ai/ui add btn toast    # 打印正确的一行引入
 
 ## 主题与原语
 
-风味是独立的材质轴：`data-icen-flavor="paper|leather|frosted|liquid|none"` 可挂全局或局部，`--icen-flavor-strength: .35` 控制 0–1 浓度。组件自带精选部位适配；第三方元素加 `data-icen-flavor-surface` 即可。`data-icen-flavor-surface="off"` 仅关闭当前表面，`data-icen-flavor="none"` 关闭子树。配方事实源 `src/tokens/flavor.css`，适配 `src/components/flavor.css`，运行时与扩展入口 `behaviors/flavor`；完整边界见 `docs/spec/flavors.md`。
+风味是独立的材质轴：`data-icen-flavor="paper|leather|metal|wood|silicone|frosted|glass|liquid|none"` 可挂全局或局部，`--icen-flavor-strength: .35` 控制 0–1 浓度。组件自带精选部位适配；第三方元素加 `data-icen-flavor-surface` 即可。`data-icen-flavor-surface="off"` 仅关闭当前表面，`data-icen-flavor="none"` 关闭子树。配方事实源 `src/tokens/flavor.css`，适配 `src/components/flavor.css`，运行时与扩展入口 `behaviors/flavor`；完整边界见 `docs/spec/flavors.md`。
 
 配色预设与原语两轴独立，全部挂在 `<html>` data 属性上；默认 = 现代配色 + 现代原语。自建品牌 = 在自家 CSS 写一块 `[data-icen-preset="<name>"]` token 面（明暗两块），组件代码一行不动；或用 `createDesign` 编译完整配方（文档站 `/customize/` 有实时工作台）。配色目录事实源 `src/tokens/themes.json`。
 

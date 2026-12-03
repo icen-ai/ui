@@ -10,6 +10,9 @@
   --icen-token-flavor-shade: #151c18;
   --icen-token-flavor-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h192v192H0z'/%3E%3C/svg%3E");
   --icen-token-flavor-leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.34 .44' numOctaves='3' seed='8' stitchTiles='stitch' result='grain'/%3E%3CfeDiffuseLighting in='grain' lighting-color='%23fff' surfaceScale='1.2' diffuseConstant='.7'%3E%3CfeDistantLight azimuth='225' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h192v192H0z'/%3E%3C/svg%3E");
+  /* Anisotropic noise follows the long cut of the wood; the transfer curve
+     separates growth rings without a visibly repeating stripe. */
+  --icen-token-flavor-wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .12' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='.22 .78 .35 .9 .28 .8'/%3E%3CfeFuncG type='table' tableValues='.13 .63 .24 .76 .18 .67'/%3E%3CfeFuncB type='table' tableValues='.07 .48 .16 .58 .1 .5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath filter='url(%23w)' d='M0 0h192v192H0z'/%3E%3C/svg%3E");
 }
 :root, [data-icen-flavor] {
   --icen-token-flavor-content: none;
@@ -23,30 +26,59 @@
 [data-icen-flavor='paper'] {
   --icen-token-flavor-content: '';
   --icen-token-flavor-texture: var(--icen-token-flavor-paper);
-  --icen-token-flavor-wash: linear-gradient(125deg, #ffffff12, transparent 50%, #77704408);
+  --icen-token-flavor-wash: linear-gradient(107deg, #fff4d38c, transparent 48%, #7965374a);
   --icen-token-flavor-gain: .22;
   --icen-token-flavor-rim: .12;
 }
 [data-icen-flavor='leather'] {
   --icen-token-flavor-content: '';
   --icen-token-flavor-texture: var(--icen-token-flavor-leather);
-  --icen-token-flavor-wash: linear-gradient(135deg, #ffffff0c, transparent 40%, #21130a12);
+  --icen-token-flavor-wash: linear-gradient(128deg, #e9b289a1, transparent 46%, #452618a8);
   --icen-token-flavor-gain: .3;
   --icen-token-flavor-rim: .25;
+}
+[data-icen-flavor='metal'] {
+  --icen-token-flavor-content: '';
+  --icen-token-flavor-texture: repeating-linear-gradient(0deg, #27344542 0 1px, #f9fcff40 1px 2px, transparent 2px 4px);
+  --icen-token-flavor-wash: linear-gradient(108deg, #4b607785, #f3faffba 24%, #788da66b 43%, #ffffffc9 66%, #53657885);
+  --icen-token-flavor-gain: .76;
+  --icen-token-flavor-rim: .53;
+}
+[data-icen-flavor='wood'] {
+  --icen-token-flavor-content: '';
+  --icen-token-flavor-texture: var(--icen-token-flavor-wood);
+  --icen-token-flavor-wash: linear-gradient(7deg, #9e64387a, #e8c59391 46%, #9a603185);
+  --icen-token-flavor-gain: .68;
+  --icen-token-flavor-rim: .32;
+}
+[data-icen-flavor='silicone'] {
+  --icen-token-flavor-content: '';
+  --icen-token-flavor-texture: none;
+  --icen-token-flavor-wash: radial-gradient(ellipse at 32% 0%, #ffffffa6, transparent 70%), linear-gradient(165deg, #b2b6b32e 58%, #303f4142);
+  --icen-token-flavor-gain: .62;
+  --icen-token-flavor-rim: .36;
 }
 [data-icen-flavor='frosted'] {
   --icen-token-flavor-content: '';
   --icen-token-flavor-texture: var(--icen-token-flavor-paper);
   --icen-token-flavor-wash: linear-gradient(125deg, #ffffff80, #ffffff05 65%);
-  --icen-token-flavor-gain: .055;
-  --icen-token-flavor-glass: .2;
+  --icen-token-flavor-gain: .24;
+  --icen-token-flavor-glass: .42;
   --icen-token-flavor-blur: 24px;
   --icen-token-flavor-rim: .35;
+}
+[data-icen-flavor='glass'] {
+  --icen-token-flavor-content: '';
+  --icen-token-flavor-wash: linear-gradient(154deg, #ffffff9c, #deedff26 46%, transparent 47%, #869cac21 82%, #ffffff60);
+  --icen-token-flavor-gain: .52;
+  --icen-token-flavor-glass: .56;
+  --icen-token-flavor-blur: 18px;
+  --icen-token-flavor-rim: .48;
 }
 [data-icen-flavor='liquid'] {
   --icen-token-flavor-content: '';
   --icen-token-flavor-gain: 1;
-  --icen-token-flavor-wash: linear-gradient(135deg, #ffffffbb, #ffffff08 32%, transparent 68%, #ffffff66);
+  --icen-token-flavor-wash: radial-gradient(ellipse at 14% -35%, #ffffffa8, transparent 54%), radial-gradient(ellipse at 93% 125%, #d7f6ff8a, transparent 46%);
   --icen-token-flavor-glass: .28;
   --icen-token-flavor-blur: 14px;
   --icen-token-flavor-rim: .6;

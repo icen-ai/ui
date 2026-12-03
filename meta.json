@@ -26,7 +26,7 @@
   },
   "presets": 6,
   "primitives": 4,
-  "tokens": 808,
+  "tokens": 830,
   "kb": {
     "domains": 7,
     "components": 31
@@ -43,33 +43,33 @@
     },
     "cases": {
       "bun": 925,
-      "e2e": 181
+      "e2e": 182
     }
   },
   "size": {
     "ui": {
-      "raw": 956562,
-      "gzip": 182384
+      "raw": 935566,
+      "gzip": 182009
     },
     "tokens": {
-      "raw": 133785,
-      "gzip": 25648
+      "raw": 135025,
+      "gzip": 26244
     },
     "base": {
-      "raw": 28183,
-      "gzip": 7753
+      "raw": 27615,
+      "gzip": 7722
     },
     "index": {
-      "raw": 1276497,
-      "gzip": 294415
+      "raw": 1277073,
+      "gzip": 293666
     },
     "react": {
       "raw": 354445,
-      "gzip": 84872
+      "gzip": 84447
     },
     "vue": {
       "raw": 339072,
-      "gzip": 81068
+      "gzip": 80695
     }
   }
 }

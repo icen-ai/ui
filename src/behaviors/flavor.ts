@@ -10,7 +10,11 @@ export const FLAVOR_PRESETS: readonly Readonly<FlavorPreset>[] = Object.freeze([
   { flavor: 'none', label: '原味', description: '保持组件原本的表面', strength: 0 },
   { flavor: 'paper', label: '纸张', description: '细纤维、哑光与轻压印', strength: .35 },
   { flavor: 'leather', label: '皮革', description: '细皮纹与温润的边缘', strength: .28 },
+  { flavor: 'metal', label: '金属', description: '细密拉丝与定向反光', strength: .42 },
+  { flavor: 'wood', label: '木头', description: '顺切木纹与温暖的生长线', strength: .46 },
+  { flavor: 'silicone', label: '硅胶', description: '柔软倒边与宽幅哑光', strength: .38 },
   { flavor: 'frosted', label: '磨砂玻璃', description: '柔和透光与漫反射', strength: .4 },
+  { flavor: 'glass', label: '拟态玻璃', description: '层叠透色与平直的镜面高光', strength: .36 },
   { flavor: 'liquid', label: '液态玻璃', description: '通透表面与克制的折光边缘', strength: .3 },
 ].map(preset => Object.freeze(preset)));
 const custom = new Map<string, Readonly<FlavorPreset>>();

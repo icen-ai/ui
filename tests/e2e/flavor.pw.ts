@@ -40,3 +40,18 @@ test('zero strength returns to original paint and glass respects reduced transpa
   await page.emulateMedia({ forcedColors: 'active' });
   expect(await page.locator('#card').evaluate(el => getComputedStyle(el, '::before').content)).toBe('none');
 });
+
+test('each built-in has its own paint and solid scopes preserve the host backing', async ({ page }) => {
+  const scope = page.locator('#scope');
+  const paint = new Set<string>();
+  for (const id of ['paper', 'leather', 'metal', 'wood', 'silicone', 'frosted', 'glass', 'liquid']) {
+    await scope.evaluate((el, value) => el.setAttribute('data-icen-flavor', value), id);
+    paint.add(await page.locator('#card').evaluate(el => getComputedStyle(el, '::before').backgroundImage));
+  }
+  expect(paint.size).toBe(8);
+  for (const id of ['none', 'paper', 'wood', 'not-registered']) {
+    await page.locator('#third').evaluate((el, value) => el.setAttribute('data-icen-flavor', value), id);
+    await expect(page.locator('#third')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(page.locator('#third')).toHaveCSS('backdrop-filter', 'none');
+  }
+});

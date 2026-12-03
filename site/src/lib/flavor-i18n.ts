@@ -1,5 +1,8 @@
 export const flavorCopy: Record<string,string> = {
   '风味':'Flavor', '风味调配台':'Flavor studio', '原味':'Original', '纸张':'Paper', '皮革':'Leather', '磨砂玻璃':'Frosted glass', '液态玻璃':'Liquid glass',
+  '金属':'Metal', '木头':'Wood', '硅胶':'Silicone', '拟态玻璃':'Layered glass',
+  '细密拉丝与定向反光':'Fine brushing and directional reflections', '顺切木纹与温暖的生长线':'Long grain and warm growth rings',
+  '柔软倒边与宽幅哑光':'Soft shoulders and broad matte highlights', '层叠透色与平直的镜面高光':'Tinted layers and a planar reflection',
   '选一种材质，调一点浓度，留出干净的部分。':'Choose a material, tune its strength, and leave room for clean surfaces.',
   '配色 × 原语 × 风味':'Palette × Primitive × Flavor', '选底味':'Choose a material', '调浓度':'Tune the strength', '风味强度':'Flavor strength',
   '轻一点':'Light', '刚刚好':'Balanced', '浓一些':'Rich', '无风味':'No flavor', '留在哪里':'Choose the surfaces', '名片封面':'Profile cover', '礼品卡纸面':'Gift card', '文档附件':'Document attachment',

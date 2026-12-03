@@ -11,6 +11,8 @@
 :where([data-icen-flavor]):where(.icen-card,.icen-panel,.icen-stat,.icen-list,.icen-accordion-trigger,.icen-desc-item dt,.icen-timeline-dot,.icen-tree-icon,.icen-kbd,.icen-badge,.icen-empty-icon,.icen-avatar:not(:has(img)),.icen-media-card-overlay,.icen-carousel-index,.icen-code-block-head,.icen-table th,.icen-dt-toolbar,.icen-dt-footer,.icen-dt-cell--head,.icen-scroll-area),
 :where([data-icen-flavor-surface]) {
   --flavor-level: clamp(0, calc(var(--icen-flavor-strength, .35) * var(--icen-flavor-weight, 1)), 1);
+  --flavor-pane: color-mix(in srgb, var(--icen-flavor-surface-color, var(--icen-token-surface)) calc(100% - var(--icen-token-flavor-glass) * var(--flavor-level) * 100%), transparent);
+  --flavor-filter: blur(calc(var(--icen-token-flavor-blur) * var(--flavor-level)));
   position: relative;
   isolation: isolate;
 }
@@ -28,16 +30,24 @@
   opacity: calc(var(--flavor-level) * var(--icen-token-flavor-gain));
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--icen-token-flavor-light) calc(var(--icen-token-flavor-rim) * 100%), transparent), inset 0 -1px 2px color-mix(in srgb, var(--icen-token-flavor-shade) calc(var(--icen-token-flavor-rim) * 60%), transparent);
 }
-/* Glass needs a translucent base. Keep this off semantic badges, selected rows,
- * photos, inputs and code. Opaque fallback is retained without filter support. */
-@supports (backdrop-filter: blur(1px)) {
-  :root[data-icen-flavor] :is(.icen-card,.icen-panel),
-  :root [data-icen-flavor] :is(.icen-card,.icen-panel),
-  :root [data-icen-flavor]:is(.icen-card,.icen-panel),
-  :root [data-icen-flavor-surface]:not([data-icen-flavor-surface='off']) {
-    background-color: color-mix(in srgb, var(--icen-flavor-surface-color, var(--icen-token-surface)) calc(100% - var(--icen-token-flavor-glass) * var(--flavor-level) * 100%), transparent);
-    backdrop-filter: blur(calc(var(--icen-token-flavor-blur) * var(--flavor-level)));
-    -webkit-backdrop-filter: blur(calc(var(--icen-token-flavor-blur) * var(--flavor-level)));
+/* Only optical recipes change the backing of a pane. The scope boundary
+ * also protects a solid or disabled island inside a glass application. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @scope ([data-icen-flavor='frosted'], [data-icen-flavor='glass'], [data-icen-flavor='liquid']) to ([data-icen-flavor]) {
+    :scope :is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor-surface='off']),
+    :scope:is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor-surface='off']) {
+      background-color: var(--flavor-pane);
+      -webkit-backdrop-filter: var(--flavor-filter);
+      backdrop-filter: var(--flavor-filter);
+    }
+  }
+  /* A brand recipe supplying optical channels also works inside its scope. */
+  @container not style(--icen-token-flavor-glass: 0) {
+    :root :is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor],[data-icen-flavor-surface='off']) {
+      background-color: var(--flavor-pane);
+      -webkit-backdrop-filter: var(--flavor-filter);
+      backdrop-filter: var(--flavor-filter);
+    }
   }
 }
 /* Trim is quiet by default; a consumer can tune a particular surface in CSS. */
