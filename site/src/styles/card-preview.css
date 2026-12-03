@@ -52,7 +52,7 @@ html[lang^='en'] .icen-card-samples .cs-zh { display: none; }
 .cs-column { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 .cs-example { min-width: 0; }
 .cs-example figcaption { display: flex; flex-wrap: wrap; gap: 3px 12px; align-items: baseline; justify-content: space-between; padding: 13px 3px 0; font-size: 11px; color: var(--cs-muted); }
-.cs-example figcaption > span:last-child { font-size: 9px; color: #777b70; }
+.cs-example figcaption > span:last-child { font-size: 9px; color: var(--cs-muted); }
 .cs-feedback { grid-column: 1 / -1; min-height: 0; font-size: 11px; color: var(--cs-green); text-align: center; }
 .cs-feedback:empty { display: none; }
 
