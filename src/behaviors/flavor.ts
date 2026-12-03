@@ -1,7 +1,14 @@
 import { emitIcen } from './events';
 
-export interface FlavorSelection { flavor: string; strength?: number; }
-export interface FlavorState { flavor: string; strength: number; }
+export interface FlavorSelection {
+  flavor: string;
+  strength?: number;
+  /** Omit for a finish chosen by the primitive and the component part. */
+  finish?: string;
+  /** Reflected-light contribution, independent of base material strength. */
+  mix?: number;
+}
+export interface FlavorState extends FlavorSelection { strength: number; }
 export interface FlavorPreset extends FlavorState { label: string; description: string; }
 export interface FlavorOptions { target?: HTMLElement; persist?: boolean; }
 
@@ -21,6 +28,8 @@ const custom = new Map<string, Readonly<FlavorPreset>>();
 const NAME = /^[a-z][a-z0-9-]{0,47}$/;
 const STORAGE_KEY = 'icen.flavor.v1';
 const STRENGTH = '--icen-flavor-strength';
+const MIX = '--icen-flavor-mix';
+const DEFAULT_MIX = .35;
 
 /** Custom CSS identifiers work without registration; registration adds picker metadata. */
 export function listFlavorPresets(): readonly Readonly<FlavorPreset>[] { return [...FLAVOR_PRESETS, ...custom.values()]; }
@@ -28,7 +37,13 @@ function normalize(selection: FlavorSelection): FlavorState {
   if (!selection || typeof selection.flavor !== 'string' || !NAME.test(selection.flavor)) throw new TypeError('Invalid flavor name.');
   const strength = selection.strength ?? listFlavorPresets().find(p => p.flavor === selection.flavor)?.strength ?? .35;
   if (typeof strength !== 'number' || !Number.isFinite(strength) || strength < 0 || strength > 1) throw new RangeError('Flavor strength must be between 0 and 1.');
-  return { flavor: selection.flavor, strength };
+  const { finish, mix = DEFAULT_MIX } = selection;
+  if (finish !== undefined && (typeof finish !== 'string' || !NAME.test(finish))) throw new TypeError('Invalid finish name.');
+  if (typeof mix !== 'number' || !Number.isFinite(mix) || mix < 0 || mix > 1) throw new RangeError('Finish mix must be between 0 and 1.');
+  const state: FlavorState = { flavor: selection.flavor, strength };
+  if (finish && finish !== 'auto') state.finish = finish;
+  if (state.finish || mix !== DEFAULT_MIX) state.mix = mix;
+  return state;
 }
 /** Register trusted CSS recipe metadata. Returns an idempotent unregister function. */
 export function registerFlavorPreset(preset: FlavorPreset): () => void {
@@ -47,6 +62,10 @@ export function setFlavor(selection: FlavorSelection, options: FlavorOptions = {
   if (options.persist && target !== document.documentElement) throw new Error('Only the global flavor can be persisted.');
   target.setAttribute('data-icen-flavor', state.flavor);
   target.style.setProperty(STRENGTH, String(state.strength));
+  if (state.finish) target.setAttribute('data-icen-flavor-finish', state.finish);
+  else target.removeAttribute('data-icen-flavor-finish');
+  if (state.mix !== undefined) target.style.setProperty(MIX, String(state.mix));
+  else target.style.removeProperty(MIX);
   if (options.persist) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, ...state })); } catch { /* Storage is optional. */ }
   }
@@ -57,22 +76,33 @@ export function getFlavor(target?: HTMLElement): FlavorState {
   if (typeof document === 'undefined') return { flavor: 'none', strength: 0 };
   const element = target ?? document.documentElement;
   const flavor = element.closest('[data-icen-flavor]')?.getAttribute('data-icen-flavor') ?? 'none';
-  const raw = getComputedStyle(element).getPropertyValue(STRENGTH).trim();
+  const style = getComputedStyle(element);
+  const raw = style.getPropertyValue(STRENGTH).trim();
   const value = raw === '' ? (listFlavorPresets().find(p => p.flavor === flavor)?.strength ?? .35) : Number(raw);
-  return { flavor, strength: Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : .35 };
+  const state: FlavorState = { flavor, strength: Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : .35 };
+  const finish = element.closest('[data-icen-flavor],[data-icen-flavor-finish]')?.getAttribute('data-icen-flavor-finish');
+  if (finish && finish !== 'auto') state.finish = finish;
+  const mix = Number(style.getPropertyValue(MIX).trim() || DEFAULT_MIX);
+  if (state.finish || mix !== DEFAULT_MIX) state.mix = Number.isFinite(mix) ? Math.min(1, Math.max(0, mix)) : DEFAULT_MIX;
+  return state;
 }
 /** Reversible scope settings for framework effects and temporary previews. */
 export function applyFlavor(target: HTMLElement, selection: FlavorSelection): () => void {
   const attribute = target.getAttribute('data-icen-flavor');
-  const value = target.style.getPropertyValue(STRENGTH);
-  const priority = target.style.getPropertyPriority(STRENGTH);
+  const finish = target.getAttribute('data-icen-flavor-finish');
+  const inline = [STRENGTH, MIX].map(property => ({
+    property, value: target.style.getPropertyValue(property), priority: target.style.getPropertyPriority(property),
+  }));
   setFlavor(selection, { target });
   let active = true;
   return () => {
     if (!active) return;
     active = false;
     if (attribute === null) target.removeAttribute('data-icen-flavor'); else target.setAttribute('data-icen-flavor', attribute);
-    if (value) target.style.setProperty(STRENGTH, value, priority); else target.style.removeProperty(STRENGTH);
+    if (finish === null) target.removeAttribute('data-icen-flavor-finish'); else target.setAttribute('data-icen-flavor-finish', finish);
+    for (const { property, value, priority } of inline) {
+      if (value) target.style.setProperty(property, value, priority); else target.style.removeProperty(property);
+    }
   };
 }
 /** Snapshot local appearance onto a body portal; call cleanup when it is removed. */

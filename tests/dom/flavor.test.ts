@@ -6,6 +6,8 @@ afterEach(() => {
   unmountAll();
   document.documentElement.removeAttribute('data-icen-flavor');
   document.documentElement.style.removeProperty('--icen-flavor-strength');
+  document.documentElement.removeAttribute('data-icen-flavor-finish');
+  document.documentElement.style.removeProperty('--icen-flavor-mix');
   localStorage.removeItem('icen.flavor.v1');
 });
 test('invalid selections are rejected atomically and local settings never persist', () => {
@@ -68,4 +70,22 @@ test('saved preferences are versioned and repeated init has one cross-tab subscr
   window.dispatchEvent(new StorageEvent('storage', { key: 'icen.flavor.v1', newValue: null }));
   expect(events).toBe(1);
   document.removeEventListener('icen:flavor-change', listener);
+});
+
+test('a mixed finish is validated atomically, persisted and restored with its scope', () => {
+  const clear = initFlavor();
+  const blend = { flavor: 'wood', strength: .6, finish: 'liquid', mix: .45 };
+  setFlavor(blend, { persist: true });
+  for (const selection of [{ ...blend, finish: 'invalid"]' }, { ...blend, mix: NaN }, { ...blend, mix: -1 }]) {
+    expect(() => setFlavor(selection, { persist: true })).toThrow();
+  }
+  expect(getFlavor()).toEqual(blend);
+  const restore = applyFlavor(document.documentElement, { flavor: 'metal', mix: 0 });
+  expect(getFlavor()).toEqual({ flavor: 'metal', strength: .42, mix: 0 });
+  restore();
+  expect(getFlavor()).toEqual(blend);
+  setFlavor({ flavor: 'paper' });
+  const stop = initFlavor();
+  expect(getFlavor()).toEqual(blend);
+  stop(); clear();
 });

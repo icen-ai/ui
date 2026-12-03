@@ -85,3 +85,87 @@
 }
 /* Explicit opt-in glass never overrides a reduced-transparency preference. */
 [data-icen-transparency='reduced'] { --icen-token-flavor-glass: 0; --icen-token-flavor-blur: 0px; }
+
+/* A finish describes the reflected light across the grain. Geometry is a
+ * direction and two stops, e.g. a broad soft lobe or a narrow brushed band.
+ * Keep the stops separate from opacity so each component resolves its dose. */
+:root {
+  --icen-token-flavor-coat-paper: 108deg;
+  --icen-token-flavor-coat-leather: 134deg;
+  --icen-token-flavor-coat-metal: 102deg;
+  --icen-token-flavor-coat-wood: 6deg;
+  --icen-token-flavor-coat-frosted: 155deg;
+  --icen-token-flavor-coat-glass: 152deg;
+  --icen-token-flavor-coat-liquid: 124deg;
+  --icen-token-flavor-coat-silicone: 168deg;
+  --icen-token-flavor-plane-angle: var(--icen-token-flavor-coat-glass);
+  --icen-token-flavor-plane-band: 44% 48%;
+  --icen-token-flavor-plane-color: #d9e9fa;
+  --icen-token-flavor-gloss: 1;
+  --icen-token-flavor-exposure: 1;
+}
+:root[data-icen-theme='dark'] { --icen-token-flavor-exposure: .65; }
+:root[data-icen-style='chinese'] {
+  --icen-token-flavor-plane-angle: var(--icen-token-flavor-coat-paper);
+  --icen-token-flavor-plane-band: 18% 75%;
+  --icen-token-flavor-plane-color: #e9d6ad;
+  --icen-token-flavor-gloss: .82;
+}
+:root[data-icen-style='soviet'] {
+  --icen-token-flavor-plane-angle: var(--icen-token-flavor-coat-metal);
+  --icen-token-flavor-plane-band: 24% 34%;
+  --icen-token-flavor-plane-color: #cbd1d4;
+}
+:root[data-icen-style='pixel'] {
+  --icen-token-flavor-plane-angle: 0deg;
+  --icen-token-flavor-plane-band: 49% 50%;
+  --icen-token-flavor-plane-color: var(--icen-token-surface-raised);
+  --icen-token-flavor-gloss: .65;
+}
+/* Optional finish overrides are local to the nearest base recipe. */
+:where(:root, [data-icen-flavor]) {
+  --icen-token-flavor-coat-angle: initial;
+  --icen-token-flavor-coat-band: initial;
+  --icen-token-flavor-coat-color: initial;
+  --icen-flavor-mix: .35;
+}
+[data-icen-flavor-finish='paper'] {
+  --icen-token-flavor-coat-angle: var(--icen-token-flavor-coat-paper);
+  --icen-token-flavor-coat-band: 18% 75%;
+  --icen-token-flavor-coat-color: #e9d6ad;
+}
+[data-icen-flavor-finish='leather'] {
+  --icen-token-flavor-coat-angle: var(--icen-token-flavor-coat-leather);
+  --icen-token-flavor-coat-band: 20% 62%;
+  --icen-token-flavor-coat-color: #b57c55;
+}
+[data-icen-flavor-finish='metal'] {
+  --icen-token-flavor-coat-angle: var(--icen-token-flavor-coat-metal);
+  --icen-token-flavor-coat-band: 24% 34%;
+  --icen-token-flavor-coat-color: #d6e1eb;
+}
+[data-icen-flavor-finish='wood'] {
+  --icen-token-flavor-coat-angle: var(--icen-token-flavor-coat-wood);
+  --icen-token-flavor-coat-band: 32% 58%;
+  --icen-token-flavor-coat-color: #c49364;
+}
+[data-icen-flavor-finish='frosted'] {
+  --icen-token-flavor-coat-angle: var(--icen-token-flavor-coat-frosted);
+  --icen-token-flavor-coat-band: 0% 68%;
+  --icen-token-flavor-coat-color: #e4eeeb;
+}
+[data-icen-flavor-finish='glass'] {
+  --icen-token-flavor-coat-angle: var(--icen-token-flavor-coat-glass);
+  --icen-token-flavor-coat-band: 44% 48%;
+  --icen-token-flavor-coat-color: #d9e9fa;
+}
+[data-icen-flavor-finish='liquid'] {
+  --icen-token-flavor-coat-angle: var(--icen-token-flavor-coat-liquid);
+  --icen-token-flavor-coat-band: 9% 16%;
+  --icen-token-flavor-coat-color: #c4edfd;
+}
+[data-icen-flavor-finish='silicone'] {
+  --icen-token-flavor-coat-angle: var(--icen-token-flavor-coat-silicone);
+  --icen-token-flavor-coat-band: 12% 84%;
+  --icen-token-flavor-coat-color: #dbddd6;
+}

@@ -55,3 +55,24 @@ test('each built-in has its own paint and solid scopes preserve the host backing
     await expect(page.locator('#third')).toHaveCSS('backdrop-filter', 'none');
   }
 });
+
+test('auto finish responds to the primitive and part, and manual glass finishes preserve a solid body', async ({ page }) => {
+  await page.locator('#scope').evaluate(el => {
+    el.setAttribute('data-icen-flavor', 'wood');
+    el.querySelector('button')!.className = 'icen-btn';
+  });
+  const paint = (selector: string) => page.locator(selector).evaluate(el => getComputedStyle(el, '::before').backgroundImage);
+  const modern = await paint('#card');
+  expect(await paint('#card button')).not.toBe(modern);
+  await page.locator('html').evaluate(el => el.setAttribute('data-icen-style', 'chinese'));
+  expect(await paint('#card')).not.toBe(modern);
+  await page.locator('#scope').evaluate(el => el.setAttribute('data-icen-flavor-finish', 'liquid'));
+  const layers = await paint('#card');
+  expect(layers).toContain('124deg');
+  expect(layers).toContain('data:image/svg+xml');
+  await expect(page.locator('#card')).toHaveCSS('backdrop-filter', 'none');
+  await page.locator('#scope').evaluate(el => (el as HTMLElement).style.setProperty('--icen-flavor-mix', '0'));
+  expect(await paint('#card')).not.toBe(layers);
+  await page.locator('#card button').focus();
+  await expect(page.locator('#card button')).toBeFocused();
+});

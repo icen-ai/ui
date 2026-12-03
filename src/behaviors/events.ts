@@ -150,7 +150,7 @@ export interface IcenEventMap {
   'icen:tree-toggle': { node: HTMLElement; open: boolean };
   'icen:carousel-change': { index: number; count: number };
   'icen:theme-change': { preset: string; dark: boolean; style: string };
-  'icen:flavor-change': { flavor: string; strength: number };
+  'icen:flavor-change': { flavor: string; strength: number; finish?: string; mix?: number };
 
   /* 数据表（datatable.ts；与 handle 回调双通道） */
   'icen:table-sort-change': { key: string; dir: 'asc' | 'desc' };

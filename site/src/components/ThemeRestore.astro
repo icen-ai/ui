@@ -6,8 +6,12 @@
     var root = document.documentElement;
     try {
       var flavor = JSON.parse(localStorage.getItem('icen.flavor.v1') || 'null');
-      if (flavor && flavor.version === 1 && typeof flavor.flavor === 'string' && /^[a-z][a-z0-9-]{0,47}$/.test(flavor.flavor) && typeof flavor.strength === 'number' && Number.isFinite(flavor.strength) && flavor.strength >= 0 && flavor.strength <= 1) {
+      if (flavor && flavor.version === 1 && typeof flavor.flavor === 'string' && /^[a-z][a-z0-9-]{0,47}$/.test(flavor.flavor) && typeof flavor.strength === 'number' && Number.isFinite(flavor.strength) && flavor.strength >= 0 && flavor.strength <= 1 &&
+          (flavor.finish === undefined || (typeof flavor.finish === 'string' && /^[a-z][a-z0-9-]{0,47}$/.test(flavor.finish))) &&
+          (flavor.mix === undefined || (Number.isFinite(flavor.mix) && flavor.mix >= 0 && flavor.mix <= 1))) {
         root.setAttribute('data-icen-flavor', flavor.flavor);
+        if (flavor.finish && flavor.finish !== 'auto') root.setAttribute('data-icen-flavor-finish', flavor.finish);
+        if (flavor.mix !== undefined) root.style.setProperty('--icen-flavor-mix', String(flavor.mix));
         root.style.setProperty('--icen-flavor-strength', String(flavor.strength));
       }
     } catch (_) {}
