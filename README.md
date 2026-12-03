@@ -4,9 +4,10 @@
 [![CI](https://github.com/icen-ai/ui/actions/workflows/ci.yml/badge.svg)](https://github.com/icen-ai/ui/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-icen.ai 的设计系统：<!-- meta:components -->122<!-- /meta:components --> 个组件入口、<!-- meta:charts.total -->14<!-- /meta:charts.total --> 种图表与 AI 原生组件族共用一套设计令牌——换肤不改代码，UI 可直接交给模型调用。无框架、零运行时依赖（`dependencies` 为空，可验证）、SSR 安全，MIT。
+icen.ai 的设计系统：<!-- meta:components -->123<!-- /meta:components --> 个组件入口、<!-- meta:charts.total -->14<!-- /meta:charts.total --> 种图表与 AI 原生组件族共用一套设计令牌——换肤不改代码，UI 可直接交给模型调用。无框架、零运行时依赖（`dependencies` 为空，可验证）、SSR 安全，MIT。
 
 - 文档与实时演示：<https://ui.icen.ai>
+- 风味调配台：<https://ui.icen.ai/customize/#flavor-workbench>（下一版本预览）。纸张、皮革与两种玻璃可独立于配色调配，支持全局默认、局部关闭、0–1 强度和自定义配方；规格见 `docs/spec/flavors.md`。
 - 安装：`bun add @icen.ai/ui`（或 `npm i`）
 
 ## 快速开始

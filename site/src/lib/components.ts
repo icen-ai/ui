@@ -8,6 +8,8 @@ import { iconHTML, iconPath } from '../../../src/behaviors/icons';
  */
 
 import { ICON_DOC } from './icon-docs';
+import { CARD_DOC } from './card-docs';
+import { FLAVOR_DOC } from './flavor-docs';
 import { THEME_SWITCHER_DOC } from './theme-switcher-docs';
 import { cssOf } from '../../../scripts/slugs.mjs';
 import { META } from './meta';
@@ -125,6 +127,7 @@ const avatarImg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/sv
 export const COMPONENTS: ComponentDoc[] = [
   ICON_DOC,
   THEME_SWITCHER_DOC,
+  FLAVOR_DOC,
   /* ══════════ 基础 ══════════ */
   {
     slug: 'btn',
@@ -1667,62 +1670,7 @@ document.querySelectorAll('#demo-cp, .icen-command-palette-backdrop[data-icen-co
 
 /* ══════════ 数据 ══════════ */
 COMPONENTS.push(
-  {
-    slug: 'card',
-    name: '卡片',
-    group: '数据展示',
-    desc: '内容卡片：四种表面变体 + 悬停浮起与选中态。',
-    detail: {
-      features: [
-        '**变体**：默认 / `icen-card--elevated` 浮起 / `--outlined` 描边 / `--glass` 玻璃',
-        '**结构**：`icen-card-head`（`icen-card-title` + `icen-card-desc`）+ `icen-card-body` + `icen-card-foot`',
-        '**交互**：`icen-card--interactive` 悬停加边界与底色；`is-selected` accent 边 + 接触影选中',
-      ],
-    },
-    demo: `<div class="demo-row">
-  <div class="icen-card" style="width:230px">
-    <div class="icen-card-head">
-      <div>
-        <h3 class="icen-card-title">默认卡片</h3>
-        <p class="icen-card-desc">surface 底 + hairline 边</p>
-      </div>
-    </div>
-    <div class="icen-card-body">纸面质感的基础容器，适合承载一组相关信息。</div>
-    <div class="icen-card-foot">
-      <span class="icen-card-meta">更新于 2 小时前</span>
-      <span class="icen-card-action"><button class="icen-btn icen-btn-sm">查看</button></span>
-    </div>
-  </div>
-  <div class="icen-card icen-card--elevated" style="width:230px">
-    <div class="icen-card-head"><div><h3 class="icen-card-title">浮起卡片</h3><p class="icen-card-desc">shadow-card 接触影</p></div></div>
-    <div class="icen-card-body">比默认更靠前一级，用于强调。</div>
-  </div>
-  <div class="icen-card icen-card--outlined" style="width:230px">
-    <div class="icen-card-head"><div><h3 class="icen-card-title">描边卡片</h3><p class="icen-card-desc">粗描边、无阴影</p></div></div>
-    <div class="icen-card-body">低噪声场景使用，如嵌套在面板里。</div>
-  </div>
-  <div style="padding:18px;border-radius:var(--icen-radius-lg);background:linear-gradient(135deg,var(--icen-token-glow),var(--icen-token-glow-cold))">
-    <div class="icen-card icen-card--glass" style="width:210px">
-      <div class="icen-card-head"><div><h3 class="icen-card-title">玻璃卡片</h3><p class="icen-card-desc">surface-glass + 背景模糊</p></div></div>
-      <div class="icen-card-body">叠在彩色背景上呈现磨砂质感。</div>
-    </div>
-  </div>
-  <div class="icen-card icen-card--interactive" style="width:230px">
-    <div class="icen-card-head"><div><h3 class="icen-card-title">可交互卡片</h3><p class="icen-card-desc">hover 边界 + 底色</p></div></div>
-    <div class="icen-card-body">鼠标悬停试试：不位移，只加深边界与表面。</div>
-  </div>
-  <div class="icen-card is-selected" style="width:230px">
-    <div class="icen-card-head"><div><h3 class="icen-card-title">选中态</h3><p class="icen-card-desc">.is-selected 持久选中</p></div></div>
-    <div class="icen-card-body">accent 边 + 接触影，不改变布局尺寸。</div>
-  </div>
-</div>`,
-    usage: `<div class="icen-card">
-  <div class="icen-card-head"><h3 class="icen-card-title">标题</h3></div>
-  <div class="icen-card-body">内容</div>
-  <div class="icen-card-foot"><span class="icen-card-meta">元信息</span></div>
-</div>
-<!-- 变体：card--elevated / card--outlined / card--glass / card--interactive；选中态 .is-selected -->`,
-  },
+  CARD_DOC,
   {
     slug: 'empty',
     name: '空状态',

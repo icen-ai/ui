@@ -1,0 +1,36 @@
+---
+interface Props { kind?: 'ink' | 'night' | 'garden' }
+const { kind = 'ink' } = Astro.props;
+---
+{kind === 'ink' && <svg class="demo-landscape ink-landscape" viewBox="0 0 1200 220" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+  <defs><linearGradient id="ink-fade" x2="0" y2="1"><stop stop-color="#969b8b" stop-opacity=".4"/><stop offset="1" stop-color="#f1f0e5" stop-opacity="0"/></linearGradient></defs>
+  <path d="M0 132Q28 133 60 105T95 65Q114 91 140 108T185 96Q217 109 248 143Q280 137 320 107T374 39Q385 56 401 68T430 57Q456 81 481 105T520 118Q557 125 585 93T636 23Q654 56 685 82Q703 90 714 60Q735 93 763 106Q788 103 806 74Q836 103 857 102Q891 94 936 50Q967 83 988 76Q1019 93 1045 107Q1083 96 1120 58Q1160 103 1200 104V220H0Z" fill="url(#ink-fade)"/>
+  <path d="M0 170Q52 131 86 151T150 154L215 102 252 138 286 130 329 170 381 141 435 169 470 152 521 174 563 120 603 144 646 109 696 154 751 139 798 171 843 135 889 152 938 103 971 142 1006 135 1051 157 1086 116 1132 158 1200 132V220H0Z" fill="url(#ink-fade)"/>
+  <path d="M0 184Q54 161 101 178T193 185Q221 155 258 178T339 190Q402 171 448 190T529 181Q565 158 601 185T698 188Q740 161 792 183T891 183Q932 162 984 185T1095 174L1200 182V220H0Z" fill="#969b8b" opacity=".14"/>
+  <circle cx="1038" cy="85" r="15" fill="#bc705b" opacity=".7"/>
+  <path d="m830 74 8-5 8 5m-14 3h12m-12 7h12m-10 4h8m-8-19v25m8-25v25m-4-39v39m-10 0h20" stroke="#6e7666" stroke-width="1.6" opacity=".55"/>
+  <path d="m123 184 7-56-5-29m5 43 19-17m-20 11-20-10m16-16 16-10" stroke="#6e7666" stroke-width="3" opacity=".6"/>
+  <path d="M108 104q19-15 35-1m-43 24q10-9 24 0m12-7q15-11 28-2" stroke="#6e7666" stroke-width="5" opacity=".5"/>
+</svg>}
+{kind === 'night' && <svg class="demo-landscape night-landscape" viewBox="0 0 1200 220" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+  <path fill="#182c3d" d="M0 0h1200v220H0z"/>
+  {Array.from({length:64},(_,i)=><rect x={(i*137+31)%1200} y={(i*29+7)%135} width={i%7===0?3:1.5} height={i%7===0?3:1.5} fill="#e1dfc1" opacity={i%3===0?.8:.3}/>)}
+  <path d="m0 166 38-13 23-24 42 11 35-32 21 25 44-10 36 33 44-20 56 37 61-13 23-24 40 6 57-24 41 27 28-8 65 26 37-6 67 28H0Z" fill="#263b4d"/>
+  <path d="M0 184h1200v36H0z" fill="#223942"/>
+  <path d="M0 190h150m60 8h210m120-8h130m94 14h260m30-14h146" stroke="#5c7881" opacity=".4"/>
+  <circle cx="1042" cy="48" r="17" fill="#e5e2bd"/><circle cx="1051" cy="41" r="17" fill="#182c3d"/>
+  <path d="M198 174h20l-4-80h-12z" fill="#e3d9bf"/><path d="M201 110h14v12h-14zm-2-22h18v9h-18z" fill="#a35e4b"/>
+  <path d="m208 78-13 10h26Z" fill="#b16a51"/><rect x="204" y="91" width="8" height="6" fill="#f8dfa0"/>
+  <path d="m211 92 420-32v65Z" fill="#e8d592" opacity=".1"/>
+  <path d="M149 174v-16h30v16" fill="#a8b8ad"/><path d="m145 158 19-13 19 13" fill="#a35e4b"/>
+</svg>}
+{kind === 'garden' && <svg class="demo-landscape garden-landscape" viewBox="0 0 800 300" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <path fill="#dfecdc" d="M0 0h800v300H0z"/><circle cx="650" cy="53" r="37" fill="#fff9d9"/>
+  <path d="M0 220Q170 88 350 183T800 150V300H0Z" fill="#afcbaa"/><path d="M0 288Q230 118 460 202T800 168V300H0Z" fill="#86b793"/>
+  <path d="M0 300Q330 220 530 261T800 223V300Z" fill="#639f7a"/>
+  <path d="M479 300q-90-60 69-103" stroke="#eff1d7" stroke-width="24"/>
+  <path d="M688 226V99m0 58-25-23m25 0 21-25" stroke="#50795d" stroke-width="6"/>
+  <circle cx="680" cy="85" r="48" fill="#79a882"/><circle cx="711" cy="104" r="38" fill="#86b78d"/><circle cx="650" cy="115" r="38" fill="#8bb692"/>
+  {Array.from({length:32},(_,i)=><circle cx={330+(i*47)%460} cy={214+(i*17)%80} r={i%3===0?2.4:1.5} fill={i%2?'#fff1bb':'#e4efdb'}/>)}
+  <path d="m532 117 6 5 6-5m-47-21 5 4 5-4" stroke="#578267" stroke-width="2"/>
+</svg>}

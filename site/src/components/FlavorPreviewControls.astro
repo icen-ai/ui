@@ -1,0 +1,50 @@
+---
+import { FLAVOR_PRESETS } from '../../../src/behaviors/flavor';
+import { FLAVOR_NOTES } from '../lib/flavor-adapters';
+const { slug } = Astro.props;
+---
+<div class="fp-controls" data-flavor-preview-controls>
+  <label>风味 <select data-flavor-select aria-label="预览风味"><option value="inherit">跟随全站</option>{FLAVOR_PRESETS.map(p => <option value={p.flavor}>{p.label}</option>)}</select></label>
+  <label class="fp-strength">浓度 <input data-flavor-strength aria-label="预览风味浓度" type="range" min="0" max="1" step=".01" value=".35"/><output data-flavor-output>35%</output></label>
+  <a href="/customize/#flavor-workbench">调配风味</a>
+  <p>{FLAVOR_NOTES[slug] ?? '选择适合这个组件的材质部位。'}</p>
+</div>
+<style>
+  .fp-controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; padding:14px 20px; border-bottom:1px solid var(--icen-token-separator-soft); font-size:12px; }
+  .fp-controls label { display:flex; align-items:center; gap:9px; }
+  .fp-controls select { max-width:140px; background:var(--icen-token-surface); color:var(--icen-token-text); border:1px solid var(--icen-token-separator); border-radius:var(--icen-radius-sm); padding:5px 8px; font:inherit; }
+  .fp-strength input { width:100px; accent-color:var(--icen-token-accent); }
+  .fp-controls output { width:32px; font-variant-numeric:tabular-nums; }
+  .fp-controls p { flex-basis:100%; margin:0; color:var(--icen-token-text-muted); line-height:1.7; font-size:11px; }
+  .fp-controls :is(select,input,a):focus-visible { outline:2px solid var(--icen-token-accent); outline-offset:3px; }
+</style>
+<script>
+  import { getFlavor, setFlavor } from '../../../src/behaviors/flavor';
+  let cleanup: (() => void) | undefined;
+  document.addEventListener('astro:page-load', () => {
+    cleanup?.();
+    const controls = document.querySelector<HTMLElement>('[data-flavor-preview-controls]');
+    const stage = controls?.parentElement?.querySelector<HTMLElement>('.demo-stage');
+    if (!controls || !stage) return;
+    const abort = new AbortController(); cleanup = () => abort.abort();
+    const select = controls.querySelector<HTMLSelectElement>('[data-flavor-select]')!;
+    const slider = controls.querySelector<HTMLInputElement>('[data-flavor-strength]')!;
+    const output = controls.querySelector<HTMLOutputElement>('[data-flavor-output]')!;
+    const global = getFlavor();
+    const hasGlobalPreference = document.documentElement.hasAttribute('data-icen-flavor');
+    select.value = hasGlobalPreference ? 'inherit' : 'paper';
+    slider.value = String(hasGlobalPreference ? global.strength : .35);
+    const apply = () => {
+      const inherited = select.value === 'inherit';
+      slider.disabled = inherited || select.value === 'none';
+      if (inherited) { stage.removeAttribute('data-icen-flavor'); stage.style.removeProperty('--icen-flavor-strength'); slider.value = String(getFlavor().strength); }
+      else setFlavor({ flavor:select.value, strength:Number(slider.value) }, { target:stage });
+      output.value = `${Math.round(Number(slider.value) * 100)}%`;
+    };
+    select.addEventListener('change', apply, { signal:abort.signal });
+    slider.addEventListener('input', apply, { signal:abort.signal });
+    document.documentElement.addEventListener('icen:flavor-change', event => { if (event.target === document.documentElement && select.value === 'inherit') apply(); }, { signal:abort.signal });
+    apply();
+  });
+  document.addEventListener('astro:before-swap', () => cleanup?.());
+</script>

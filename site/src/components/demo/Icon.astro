@@ -1,0 +1,16 @@
+---
+import { iconHTML } from '../../../../src/behaviors/icons';
+interface Props { name: string; size?: number }
+const { name, size = 18 } = Astro.props;
+const local: Record<string, string> = {
+  clock: 'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM10 5v5l3 2',
+  cup: 'M4 5h10v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4ZM14 6h2a2.5 2.5 0 0 1 0 5h-2M3 18h13M7 1v2M11 1v2',
+  pin: 'M16 8c0 5-6 10-6 10S4 13 4 8a6 6 0 1 1 12 0ZM12 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+  bookmark: 'M5 3h10v15l-5-4-5 4Z',
+  expand: 'M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4',
+  'shopping-bag': 'M4 6h12l1 11H3ZM7 6V5a3 3 0 0 1 6 0v1',
+  heart: 'M10 17 3.8 10.7C-.5 6.4 6 1 10 6c4-5 10.5.4 6.2 4.7Z',
+  user: 'M14 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM3 18a7 7 0 0 1 14 0',
+};
+---
+{local[name] ? <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={local[name]}/></svg> : <Fragment set:html={iconHTML(name, { size })} />}

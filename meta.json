@@ -1,8 +1,8 @@
 {
   "version": "0.11.2",
-  "components": 122,
-  "componentCss": 76,
-  "behaviors": 90,
+  "components": 123,
+  "componentCss": 77,
+  "behaviors": 91,
   "charts": {
     "published": 12,
     "extensions": 2,
@@ -26,7 +26,7 @@
   },
   "presets": 6,
   "primitives": 4,
-  "tokens": 770,
+  "tokens": 808,
   "kb": {
     "domains": 7,
     "components": 31
@@ -36,32 +36,32 @@
     "method": "static-scan(test/it call sites; runner 实跑数以 bun test / playwright 输出为准)",
     "files": {
       "unit": 29,
-      "dom": 55,
+      "dom": 56,
       "conformance": 3,
       "root": 2,
-      "e2e": 43
+      "e2e": 47
     },
     "cases": {
-      "bun": 921,
-      "e2e": 167
+      "bun": 925,
+      "e2e": 181
     }
   },
   "size": {
     "ui": {
-      "raw": 948609,
-      "gzip": 180490
+      "raw": 956562,
+      "gzip": 182384
     },
     "tokens": {
-      "raw": 125875,
-      "gzip": 23881
+      "raw": 133785,
+      "gzip": 25648
     },
     "base": {
       "raw": 28183,
       "gzip": 7753
     },
     "index": {
-      "raw": 1271494,
-      "gzip": 292903
+      "raw": 1276497,
+      "gzip": 294415
     },
     "react": {
       "raw": 354445,

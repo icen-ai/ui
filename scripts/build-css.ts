@@ -16,7 +16,7 @@ const SRC = join(ROOT, 'src');
 const DIST = join(ROOT, 'dist');
 
 // 进 tokens.css 拼合的核心 token 文件（按此顺序串接）
-const TOKEN_ORDER = ['colors.css', 'scrollbars.css', 'style-profiles.css', 'typography.css', 'motion.css', 'design.css', 'chinese.css', 'soviet.css', 'pixel.css', 'icon-masks.css'];
+const TOKEN_ORDER = ['colors.css', 'scrollbars.css', 'style-profiles.css', 'typography.css', 'motion.css', 'design.css', 'chinese.css', 'soviet.css', 'pixel.css', 'icon-masks.css', 'flavor.css'];
 // 可选 token 文件：单独拷贝、暴露 exports，但不进 tokens.css / ui.css 默认拼合
 const TOKEN_EXTRAS: string[] = [];
 
@@ -44,7 +44,7 @@ for (const f of TOKEN_ORDER) {
 // Opt-in material adapters accompany tokens even for individual kit imports.
 // Input is a foundation, including fields composed inside portalled components.
 // Shipping the same CSS here prevents kit-only consumers from getting naked inner inputs.
-const materialCss = (await Promise.all(['material.css', 'material-chinese.css', 'material-soviet.css', 'icon.css', 'input.css'].map(f => readSrc(`components/${f}`)))).join('\n');
+const materialCss = (await Promise.all(['material.css', 'material-chinese.css', 'material-soviet.css', 'icon.css', 'input.css', 'flavor.css'].map(f => readSrc(`components/${f}`)))).join('\n');
 const tokensOut = `/* @icen.ai/ui — tokens + opt-in design materials */\n${LAYER_ORDER}\n${inLayer('icen.tokens', tokensBody)}\n${inLayer('icen.components', materialCss)}`;
 const bundledTokens = tokensOut.replaceAll("url('../fonts/", "url('./fonts/");
 await writeFile(join(DIST, 'tokens.css'), bundledTokens);

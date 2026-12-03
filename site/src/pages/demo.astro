@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/demo/Text.astro';
+import I from '../components/demo/Icon.astro';
+import Pulse from '../components/demo/Pulse.astro';
+import Tasks from '../components/demo/Tasks.astro';
+import Writing from '../components/demo/Writing.astro';
+import Coffee from '../components/demo/Coffee.astro';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/demo.css';
+import '../../../src/components/charts.css';
+import '../../../src/components/chart-line.css';
+const demos = [
+  { id: 'pulse', name: '知识脉冲', en: 'Knowledge pulse', icon: 'activity', note: '让投入，留下形状。', enNote: 'Give your everyday effort a shape.' },
+  { id: 'tempo', name: '任务工作台', en: 'Daily tempo', icon: 'check', note: '专注此刻，事情自有节奏。', enNote: 'A little structure. Room to focus.' },
+  { id: 'writing', name: '写作空间', en: 'Writing room', icon: 'edit', note: '为下一个好想法，留一张书桌。', enNote: 'A quiet desk for your next good idea.' },
+  { id: 'coffee', name: '咖啡旅程', en: 'Coffee ritual', icon: 'cup', note: '从一支当季豆，到一本风味护照。', enNote: 'From a seasonal bean to a personal tasting passport.' },
+];
+---
+<Base title="小样 · ICEN UI" description="四组可亲手体验的界面小样：知识脉冲、任务工作台、写作空间与咖啡旅程。">
+  <div class="demo-gallery" data-demo-gallery data-i18n-skip>
+    <header class="demo-intro">
+      <div><p class="demo-edition">ICEN UI <span>/</span> <T zh="交互小样集" en="Interactive collection" /></p><h1><T zh="好界面，值得细看。" en="Interfaces worth exploring." /></h1></div>
+      <p class="demo-intro-note"><T zh="四种日常，四种设计表达。" en="Four everyday worlds. Four distinct perspectives." /><br/><T zh="选一个，亲手试试。" en="Choose one. Make yourself at home." /></p>
+    </header>
+    <div class="demo-selector" role="tablist" aria-label="小样 / Demo">
+      {demos.map((demo,i)=><button id={`demo-tab-${demo.id}`} type="button" role="tab" aria-selected={i===0?'true':'false'} aria-controls={`demo-panel-${demo.id}`} tabindex={i===0?0:-1} data-demo-tab={demo.id}><I name={demo.icon}/><T zh={demo.name} en={demo.en}/><span class="demo-tab-dot" aria-hidden="true"></span></button>)}
+    </div>
+    {demos.map((demo,i)=><section id={`demo-panel-${demo.id}`} role="tabpanel" aria-labelledby={`demo-tab-${demo.id}`} tabindex="0" data-demo-panel={demo.id} hidden={i!==0}>
+      <div class="demo-caption"><p><T zh={demo.note} en={demo.enNote}/></p><span><span class="demo-live-dot"></span><T zh="可交互小样 · 示例数据" en="Live prototype · Sample data"/></span></div>
+      {demo.id==='pulse' && <Pulse/>}{demo.id==='tempo' && <Tasks/>}{demo.id==='writing' && <Writing/>}{demo.id==='coffee' && <Coffee/>}
+    </section>)}
+    <footer class="demo-colophon"><span>ICEN <span aria-hidden="true">/</span> <T zh="把组件，放回生活里。" en="Components, in context."/></span><span><T zh="为鼠标，也为指尖。" en="Made for cursors. And fingertips."/></span></footer>
+  </div>
+</Base>
+<script>
+  import { initDemoGallery } from '../lib/demo-gallery';
+  let dispose = () => {};
+  const mount = () => { dispose(); dispose = initDemoGallery(); };
+  document.addEventListener('astro:page-load', mount);
+  document.addEventListener('astro:before-swap', () => dispose());
+  mount();
+</script>

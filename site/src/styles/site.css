@@ -104,6 +104,7 @@ a:hover { text-decoration: none; }
 .brand:hover .brand-ver { color: var(--icen-token-accent-text); }
 
 /* 导航链接：墨条是唯一位置指示——hover 只提字色，预览时墨条滑到悬停链接 */
+.nav-demo-mobile { display: none; }
 .nav-links { display: flex; align-items: center; gap: 2px; position: relative; padding: 4px 0; }
 .nav-links a {
   font-size: 12.5px;
@@ -924,6 +925,7 @@ a:hover { text-decoration: none; }
 }
 @media (max-width: 640px) {
   .nav-links { display: none; }
+  .nav-demo-mobile { display: inline-flex; margin-inline-start: auto; padding: 6px 10px; border-inline-start: 1px solid var(--icen-token-line); font-size: 12px; color: var(--icen-token-text); }
   .brand-ver { display: none; }
 }
 

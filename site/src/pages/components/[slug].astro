@@ -2,6 +2,7 @@
 import Docs from '../../layouts/Docs.astro';
 import CodeBlock from '../../components/CodeBlock.astro';
 import PmInstall from '../../components/PmInstall.astro';
+import FlavorPreviewControls from '../../components/FlavorPreviewControls.astro';
 import { COMPONENTS, cssFor, tierOf, type ComponentDoc } from '../../lib/components';
 import { inlineMd } from '../../lib/doc-text';
 import { SLUGS } from '../../../../scripts/slugs.mjs';
@@ -109,6 +110,7 @@ const bootData = JSON.stringify({
         <code>{doc.slug}</code>
       </div>
     </div>
+    {doc.group === '数据展示' && <FlavorPreviewControls slug={doc.slug} />}
     <div class="demo-stage" data-demo-layout={doc.demoLayout} set:html={doc.demo} />
     <CodeBlock code={doc.demo} lang="html" collapsible />
   </section>

@@ -1,0 +1,5 @@
+---
+interface Props { zh: string; en: string }
+const { zh, en } = Astro.props;
+---
+<span class="demo-zh">{zh}</span><span class="demo-en" lang="en">{en}</span>

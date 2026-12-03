@@ -1,0 +1,296 @@
+/* Consumer-side card compositions. All rules stay inside this Preview. */
+.demo-stage:has(.icen-card-samples) {
+  container-type: inline-size;
+  padding: 30px 24px;
+  background: #efeee8;
+}
+.icen-card-samples {
+  --cs-paper: #fffef9;
+  --cs-ink: #30352f;
+  --cs-muted: #696e63;
+  --cs-line: #e4e4da;
+  --cs-green: #476755;
+  --cs-blue: #4d6bfe;
+  --cs-ai-paper: #fff;
+  --cs-ai-tint: #f4f6fb;
+  --cs-ai-line: #e7eaf1;
+  --cs-paper-light: #ffffff70;
+  --cs-paper-shade: #59604408;
+  --cs-edge-light: #ffffff8f;
+  --cs-edge-shade: #4a513410;
+  --cs-stock-edge: #7f896327;
+  --cs-contact-shadow: #323b280c;
+  --cs-cast-shadow: #323b280b;
+  --cs-serif: Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  --cs-mono: var(--site-font-mono, ui-monospace, monospace);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  align-self: stretch;
+  gap: 24px;
+  color: var(--cs-ink);
+  font: 13px/1.6 var(--site-font-sans, sans-serif);
+}
+.icen-card-samples *, .icen-card-samples *::before, .icen-card-samples *::after { box-sizing: border-box; }
+.icen-card-samples [hidden] { display: none !important; }
+.icen-card-samples .cs-en { display: none; }
+html[lang^='en'] .icen-card-samples .cs-en { display: inline; }
+html[lang^='en'] .icen-card-samples .cs-zh { display: none; }
+.icen-card-samples :is(h3,p,figure,dl) { margin: 0; }
+.icen-card-samples :is(button,summary) { -webkit-tap-highlight-color: transparent; }
+.icen-card-samples button { cursor: pointer; font: inherit; }
+.icen-card-samples :is(button,summary):focus-visible { outline: 2px solid var(--cs-green); outline-offset: 4px; }
+.icen-card-samples .icen-card {
+  border: 1px solid var(--cs-line);
+  border-radius: 20px;
+  background-color: var(--cs-paper);
+  color: var(--cs-ink);
+  box-shadow: inset 0 1px 0 var(--cs-edge-light), inset 0 -1px 0 var(--cs-edge-shade), 0 1px 2px var(--cs-stock-edge), 0 4px 10px -3px var(--cs-contact-shadow), 0 13px 28px -12px var(--cs-cast-shadow);
+}
+.icen-card-samples .icen-card-title { font-family: var(--cs-serif); font-size: 26px; font-weight: 400; line-height: 1.3; color: inherit; letter-spacing: -.035em; }
+.icen-card-samples .icen-card-body { font-size: 13px; color: inherit; line-height: inherit; }
+.cs-column { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.cs-example { min-width: 0; }
+.cs-example figcaption { display: flex; flex-wrap: wrap; gap: 3px 12px; align-items: baseline; justify-content: space-between; padding: 13px 3px 0; font-size: 11px; color: var(--cs-muted); }
+.cs-example figcaption > span:last-child { font-size: 9px; color: #777b70; }
+.cs-feedback { grid-column: 1 / -1; min-height: 0; font-size: 11px; color: var(--cs-green); text-align: center; }
+.cs-feedback:empty { display: none; }
+
+/* A receipt has a narrow reading axis, aligned amounts and a physical edge. */
+.icen-card-samples .cs-receipt {
+  overflow: visible;
+  border-radius: 6px 6px 0 0;
+  border-bottom: 0;
+  margin-bottom: 6px;
+  box-shadow: inset 1px 0 0 var(--cs-edge-light), inset -1px 0 0 var(--cs-edge-light), 0 3px 7px -2px var(--cs-contact-shadow), 0 11px 22px -10px var(--cs-cast-shadow);
+}
+.cs-receipt::after {
+  content: '';
+  position: absolute;
+  inset-inline: -1px;
+  bottom: -6px;
+  height: 7px;
+  background: var(--cs-paper);
+  clip-path: polygon(0 0,100% 0,100% 100%,95% 0,90% 100%,85% 0,80% 100%,75% 0,70% 100%,65% 0,60% 100%,55% 0,50% 100%,45% 0,40% 100%,35% 0,30% 100%,25% 0,20% 100%,15% 0,10% 100%,5% 0,0 100%);
+}
+.cs-receipt .cs-receipt-head { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 27px 23px 0; }
+.cs-stationery-mark { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid var(--cs-line); border-radius: 50%; color: var(--cs-green); margin-bottom: 13px; }
+.cs-receipt .icen-card-title { font-size: 23px; letter-spacing: .08em; }
+html[lang^='en'] .cs-receipt .icen-card-title { font-size: 22px; letter-spacing: -.04em; text-align: center; }
+.cs-receipt-tagline { font-size: 10px; color: var(--cs-muted); padding-top: 7px; text-align: center; }
+.cs-receipt-reference { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; align-self: stretch; border-top: 1px dashed var(--cs-line); border-bottom: 1px dashed var(--cs-line); padding: 11px 0; margin-top: 23px; font: 8px/1.6 var(--cs-mono); color: var(--cs-muted); }
+.cs-receipt .cs-receipt-body { padding: 0 23px 0; }
+.cs-receipt-items { border-collapse: collapse; width: 100%; font-size: 12px; }
+.cs-receipt-items :is(th,td) { text-align: start; padding: 10px 0; border: 0; background: none; vertical-align: top; }
+.cs-receipt-items thead th { font-size: 9px; color: var(--cs-muted); font-weight: 400; padding-top: 15px; padding-bottom: 5px; }
+.cs-receipt-items tbody th { font-weight: 500; }
+.cs-receipt-items th small { display: block; font-size: 9px; color: var(--cs-muted); font-weight: 400; padding-top: 3px; }
+.cs-receipt-items :is(th,td):nth-child(2) { text-align: center; width: 16%; }
+.cs-receipt-items :is(th,td):last-child { text-align: end; width: 26%; }
+.cs-receipt-items td { font: 10px/1.9 var(--cs-mono); }
+.cs-receipt-totals { border-top: 1px dashed var(--cs-line); margin-top: 9px; padding-block: 14px 6px; }
+.cs-receipt-totals p { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: var(--cs-muted); margin-bottom: 6px; }
+.cs-receipt-totals p > span:last-child { font: 10px/1.7 var(--cs-mono); }
+.cs-receipt-paid { display: flex; justify-content: space-between; align-items: center; margin-block: 6px 12px; }
+.cs-receipt-paid > span { font-size: 12px; }
+.cs-receipt-paid > span > small { display: block; font: 8px/2 var(--cs-mono); color: var(--cs-muted); letter-spacing: .08em; }
+.cs-receipt-paid strong { font: 45px/1.2 var(--cs-serif); letter-spacing: -.065em; }
+.cs-receipt-paid strong small { font-size: 22px; vertical-align: top; position: relative; top: 6px; padding-right: 4px; }
+.cs-receipt-paid strong span { font-size: 25px; letter-spacing: -.05em; }
+.cs-receipt-payment { display: flex; align-items: center; gap: 5px; font-size: 9px; color: var(--cs-green); }
+.cs-receipt-payment > span:last-child { margin-inline-start: auto; color: var(--cs-muted); font: 8px var(--cs-mono); }
+.cs-receipt-details { margin-top: 18px; border-block: 1px dashed var(--cs-line); }
+.cs-receipt-details summary { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; font-size: 10px; color: var(--cs-muted); cursor: pointer; list-style: none; }
+.cs-receipt-details summary::-webkit-details-marker { display: none; }
+.cs-receipt-details[open] summary svg { transform: rotate(180deg); }
+.cs-receipt-details dl { padding: 0 0 11px; font-size: 9px; }
+.cs-receipt-details dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; margin-top: 5px; }
+.cs-receipt-details dd { margin: 0; }
+.cs-receipt-foot { padding: 20px 20px 22px; text-align: center; }
+.cs-receipt-foot .cs-receipt-barcode { display: block; width: 78%; max-width: 210px; height: 30px; margin: 0 auto 4px; opacity: .68; }
+.cs-receipt-foot > span { font: 8px/2 var(--cs-mono); letter-spacing: .15em; color: var(--cs-muted); }
+.cs-receipt-foot > p { font-size: 9px; color: var(--cs-muted); margin-top: 13px; }
+
+/* Forest green stock, fine gold ink and a handwritten note on the reverse. */
+.icen-card-samples .cs-gift { background-color: #294a3d; border-color: #375746; color: #f0e8cc; --cs-edge-light: #ddd5a532; --cs-edge-shade: #0b201c47; --cs-stock-edge: #162b1f38; --cs-contact-shadow: #18281b1f; --cs-cast-shadow: #18281b1a; }
+.cs-gift-face, .cs-gift-back { position: relative; min-height: 300px; padding: 23px; isolation: isolate; }
+.cs-gift-face::after { content: ''; position: absolute; inset: 9px; z-index: -1; border: 1px solid #102e2666; border-radius: 12px; box-shadow: 0 1px 0 #e5d8a524, inset 0 1px 0 #e5d8a524; pointer-events: none; }
+.cs-gift-brand { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; }
+.cs-gift-type { font: italic 13px var(--cs-serif); opacity: .8; }
+.cs-gift-face .cs-gift-botanical { position: absolute; bottom: 44px; right: -4px; height: 205px; width: 155px; color: #c8bc8a; opacity: .7; z-index: -1; }
+.cs-gift-face .icen-card-title { max-width: 210px; margin-top: 35px; font-size: 25px; line-height: 1.45; }
+.cs-gift-dedication { font: italic 12px/1.5 var(--cs-serif); color: #c4c9af; margin-top: 6px !important; }
+.cs-gift-value { display: flex; align-items: baseline; gap: 5px; margin-top: 24px; }
+.cs-gift-value > span:first-child { font: 21px var(--cs-serif); align-self: start; margin-top: 5px; }
+.cs-gift-value strong { font: 61px/.95 var(--cs-serif); letter-spacing: -.05em; }
+.cs-gift-value > span:last-child { font: 8px var(--cs-mono); margin-left: 3px; color: #c4c9af; }
+.cs-gift-serial { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; border-top: 1px solid #d2c39233; padding-top: 12px; margin-top: 23px; font: 8px/1.8 var(--cs-mono); color: #c7c9af; }
+.cs-gift-serial > span:last-child { font: 9px/1.8 var(--site-font-sans,sans-serif); }
+.cs-gift-foot { border-top: 1px solid #d2c39233; background: #234134; padding: 13px 23px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cs-gift-foot > span { font-size: 9px; color: #bbc3a9; }
+.cs-gift-foot button { display: flex; align-items: center; gap: 7px; font-size: 11px; background: none; border: 0; padding: 2px 0; color: #f0e8cc; }
+.cs-gift-foot button:hover { color: #fff; }
+.cs-gift-foot button:focus-visible { outline-color: #f0e8cc; }
+.cs-gift-back { background: #f2eddb; color: #405443; }
+.cs-gift-back .cs-gift-brand { color: #7b836c; font-size: 9px; }
+.cs-gift-back h3 { margin-top: 30px; font: 25px/1.5 var(--cs-serif); letter-spacing: -.035em; }
+.cs-gift-back > p { font-size: 12px; line-height: 2; margin-top: 17px; max-width: 260px; color: #737b65; }
+.cs-gift-signature { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 23px; padding-top: 17px; border-top: 1px solid #d9dbc8; font-size: 10px; color: #78846c; }
+.cs-gift-signature em { color: #3c5b43; font: italic 22px var(--cs-serif); }
+.cs-gift-back-note { display: block; margin-top: 13px; font: 8px var(--cs-mono); color: #858a78; }
+
+/* A digital note: more white space, a precise blue accent, useful content. */
+.icen-card-samples .cs-ai { border-color: var(--cs-ai-line); background-color: var(--cs-ai-paper); border-radius: 22px; box-shadow: 0 2px 6px #242b210b, 0 10px 22px -10px #242b2108; }
+.cs-ai .cs-ai-head { padding: 22px 22px 0; align-items: center; gap: 12px; }
+.cs-ai-head img { width: 113px; height: auto; }
+.cs-ai-state { display: flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 8px; color: var(--cs-muted); }
+.cs-ai-state i { height: 4px; width: 4px; border-radius: 50%; background: var(--cs-blue); }
+.cs-ai .cs-ai-body { padding: 23px 22px 20px; }
+.cs-ai .icen-card-title { font: 23px/1.45 var(--cs-serif); margin-bottom: 7px; }
+.cs-ai-intro { font-size: 10px; line-height: 1.8; color: var(--cs-muted); }
+.cs-ai-question { background: var(--cs-ai-tint); border: 1px solid var(--cs-ai-line); padding: 15px; border-radius: 12px 12px 3px 12px; margin-block: 20px 13px; }
+.cs-ai-question > span { font-size: 9px; color: var(--cs-muted); }
+.cs-ai-question > p { margin-top: 7px; font-size: 12px; line-height: 1.9; }
+.cs-ai-document { display: flex; align-items: center; gap: 9px; border: 1px solid var(--cs-ai-line); padding: 12px 10px; border-radius: 9px; background: var(--cs-ai-paper); }
+.cs-ai-document-icon { width: 30px; height: 35px; border-radius: 5px; background: var(--cs-ai-tint); display: grid; place-items: center; color: var(--cs-blue); flex-shrink: 0; }
+.cs-ai-document > div { min-width: 0; }
+.cs-ai-document strong { display: block; font-size: 11px; font-weight: 500; }
+.cs-ai-document > div > span { display: block; font-size: 8px; color: var(--cs-muted); margin-top: 3px; }
+.cs-ai-document-type { margin-left: auto; font: 8px var(--cs-mono); color: var(--cs-muted); }
+.cs-ai .cs-ai-open { display: flex; align-items: center; justify-content: space-between; gap: 9px; width: 100%; background: #eef1ff; color: #455cbd; border: 1px solid #dfe5fe; padding: 10px 13px; border-radius: 7px; font-size: 11px; margin-top: 15px; }
+.cs-ai-open:hover { background: #e5eaff; }
+.cs-ai-open[aria-expanded='true'] svg { transform: rotate(-90deg); }
+.cs-ai :is(button):focus-visible { outline-color: var(--cs-blue); }
+.cs-ai-answer { margin-block: 18px; }
+.cs-ai-answer-line { display: flex; gap: 11px; margin-top: 16px; }
+.cs-ai-answer-line > span { padding-top: 2px; font: 9px/2 var(--cs-mono); color: var(--cs-blue); }
+.cs-ai-answer-line p { font-size: 11px; line-height: 1.9; color: var(--cs-muted); }
+.cs-ai-answer-line strong { display: block; font-size: 12px; font-weight: 500; color: var(--cs-ink); margin-bottom: 3px; }
+.cs-ai .cs-ai-foot { padding: 12px 22px; background: none; border-color: var(--cs-ai-line); justify-content: space-between; }
+.cs-ai-foot > span { display: flex; gap: 5px; align-items: center; font-size: 9px; color: var(--cs-muted); }
+.cs-ai-foot > span > svg { color: #8290bc; }
+.cs-ai-copy { border: 0; background: none; color: var(--cs-muted); display: flex; align-items: center; gap: 5px; padding: 3px; font-size: 10px !important; }
+.cs-ai-copy:hover { color: var(--cs-blue); }
+
+/* A printed cover and a detachable admission stub. */
+.icen-card-samples .cs-ticket { border-radius: 18px; }
+.cs-ticket-cover { position: relative; isolation: isolate; overflow: hidden; padding: 23px 22px 17px; background: #553a39; color: #f5e8d4; }
+.cs-ticket-cover .cs-exhibition-art { position: absolute; inset: 0 0 auto auto; width: 100%; height: 220px; opacity: .32; color: #e1bb98; z-index: -1; }
+.cs-ticket-museum { font-size: 10px; opacity: .85; }
+.cs-ticket-cover .icen-card-title { font-size: 38px; line-height: 1.12; letter-spacing: -.06em; margin-top: 27px; max-width: 200px; }
+.cs-ticket-edition { font: 8px/1.7 var(--cs-mono); color: #d4bb9f; margin-top: 9px !important; }
+.cs-ticket-cover-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 10px; margin-top: 28px; font-size: 9px; color: #dfcbb3; }
+.cs-ticket-cover-foot > span:last-child { font: 8px/1.9 var(--cs-mono); }
+.cs-ticket-admission { display: grid; grid-template-columns: 1fr 1fr; padding: 20px 22px; gap: 16px; }
+.cs-ticket-admission > div + div { border-left: 1px solid var(--cs-line); padding-left: 19px; }
+.cs-ticket-admission span { display: block; font-size: 9px; color: var(--cs-muted); }
+.cs-ticket-admission strong { display: block; font: 22px/1.5 var(--cs-serif); margin-top: 4px; white-space: nowrap; }
+.cs-ticket-admission small { font: 8px var(--site-font-sans,sans-serif); color: var(--cs-muted); }
+.cs-ticket-perforation { position: relative; border-top: 1px dashed #cfcec0; margin-inline: 16px; }
+.cs-ticket-perforation::before, .cs-ticket-perforation::after { content: ''; position: absolute; top: -8px; width: 15px; height: 15px; border: 1px solid var(--cs-line); border-radius: 50%; background: #efeee8; }
+.cs-ticket-perforation::before { left: -24px; }.cs-ticket-perforation::after { right: -24px; }
+.cs-ticket .cs-ticket-stub { border: 0; background: none; padding: 14px 22px 18px; align-items: end; justify-content: space-between; }
+.cs-ticket-stub > div > span { display: block; font-size: 9px; color: var(--cs-muted); }
+.cs-ticket-stub strong { display: block; font: 47px/1.1 var(--cs-serif); letter-spacing: -.07em; margin-top: 4px; }
+.cs-ticket-save { display: flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid var(--cs-line); border-radius: 6px; font-size: 10px !important; background: none; color: var(--cs-muted); margin-bottom: 3px; }
+.cs-ticket-save:hover, .cs-ticket-save[aria-pressed='true'] { color: var(--cs-green); background: color-mix(in srgb, var(--cs-green) 6%, transparent); border-color: color-mix(in srgb, var(--cs-green) 25%, var(--cs-line)); }
+.cs-ticket-save[aria-pressed='true'] svg { fill: currentColor; }
+
+/* A personal card pairs the ICEN mark with a quiet cover and useful actions. */
+.icen-card-samples .cs-user { background-color: var(--cs-paper); border-radius: 21px; }
+.cs-user-cover { position: relative; height: 78px; padding: 17px 21px; overflow: hidden; background: #e5e9df; color: #66806a; }
+.cs-user-cover > span { font: 9px var(--site-font-sans,sans-serif); }
+.cs-user-cover > svg { position: absolute; right: 0; bottom: 0; height: 90px; width: 300px; opacity: .6; }
+.cs-user .cs-user-head { position: relative; align-items: end; gap: 12px; padding: 0 21px; margin-top: -23px; }
+.cs-user-avatar { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 69px; height: 69px; border: 5px solid var(--cs-paper); border-radius: 23px; background: #f2f4eb; box-shadow: inset 0 0 0 1px #dde3d6; }
+.cs-user-avatar img { display: block; width: 41px; height: 41px; }
+.cs-user-avatar > span { position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border: 3px solid var(--cs-paper); border-radius: 50%; background: #608063; }
+.cs-user-identity { padding-bottom: 2px; }
+.cs-user .cs-user-identity .icen-card-title { font: 24px/1.25 var(--cs-serif); letter-spacing: -.04em; }
+.cs-user-identity > span { display: block; margin-top: 5px; font: 9px var(--cs-mono); color: var(--cs-muted); }
+.cs-user-member { margin-inline-start: auto; margin-bottom: 6px; border: 1px solid var(--cs-line); border-radius: 4px; padding: 2px 5px; font-size: 8px; white-space: nowrap; color: var(--cs-green); }
+.cs-user-tabs { display: flex; gap: 21px; margin: 22px 21px 0; border-bottom: 1px solid var(--cs-line); }
+.cs-user-tabs button { position: relative; color: var(--cs-muted); border: 0; background: none; padding: 0 0 9px; font-size: 10px; }
+.cs-user-tabs button[aria-selected='true'] { color: var(--cs-green); }
+.cs-user-tabs button[aria-selected='true']::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; border-radius: 2px; background: var(--cs-green); }
+.cs-user .cs-user-body { padding: 19px 21px 20px; }
+.cs-user-body [role='tabpanel'] { min-height: 105px; }
+.cs-user-bio { font: 20px/1.65 var(--cs-serif); letter-spacing: -.025em; }
+.cs-user-interests { display: flex; gap: 6px; margin-top: 12px; }
+.cs-user-interests > span { border-radius: 4px; padding: 2px 7px; background: color-mix(in srgb, var(--cs-green) 7%, transparent); font-size: 9px; color: var(--cs-green); }
+.cs-user-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 21px; }
+.cs-user-stats > div { padding-inline: 13px; border-left: 1px solid var(--cs-line); }
+.cs-user-stats > div:first-child { padding-left: 0; border: 0; }
+.cs-user-stats strong { display: block; font: 24px/1.15 var(--cs-serif); letter-spacing: -.04em; }
+.cs-user-stats span { display: block; color: var(--cs-muted); font-size: 9px; margin-top: 7px; }
+.cs-user .cs-user-foot { display: flex; gap: 9px; background: none; padding: 15px 21px; border-color: var(--cs-line); }
+.cs-user-follow { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1; border: 1px solid #3d604d; border-radius: 7px; background: #3d604d; color: #f6f6eb; min-height: 35px; padding: 8px 10px; font-size: 11px !important; }
+.cs-user-follow[aria-pressed='true'] { color: var(--cs-green); background: color-mix(in srgb, var(--cs-green) 8%, var(--cs-paper)); border-color: var(--cs-line); }
+.cs-user-follow > svg:nth-child(2), .cs-user-follow[aria-pressed='true'] > svg:first-child { display: none; }
+.cs-user-follow[aria-pressed='true'] > svg:nth-child(2) { display: block; }
+.cs-user-copy { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 35px; border: 1px solid var(--cs-line); border-radius: 7px; background: none; color: var(--cs-muted); padding: 8px 10px; font-size: 10px !important; }
+.cs-user-follow:hover { filter: brightness(1.06); }.cs-user-copy:hover { color: var(--cs-green); border-color: var(--cs-green); }
+.cs-user-project { display: flex; align-items: center; gap: 10px; padding-block: 5px 10px; color: var(--cs-ink); border-radius: 4px; }
+.cs-user-project + .cs-user-project { padding-top: 10px; border-top: 1px solid var(--cs-line); }
+.cs-project-symbol { display: grid; place-items: center; width: 30px; height: 34px; border-radius: 5px; background: color-mix(in srgb, var(--cs-green) 7%, transparent); color: var(--cs-green); }
+.cs-user-project strong { display: block; font-size: 11px; font-weight: 500; }.cs-user-project small { display: block; color: var(--cs-muted); font-size: 9px; padding-top: 3px; }
+.cs-user-project > svg { margin-left: auto; color: var(--cs-muted); }
+
+/* Material is supplied by the shared flavor system; each part opts in below. */
+.icen-card-samples :is(.cs-gift,.cs-ticket-cover) { --cs-paper-light: #e2d9ad0d; --cs-paper-shade: #0c231a1f; }
+.icen-card-samples .cs-gift-back { --cs-paper-light: #fffdf35c; --cs-paper-shade: #6469470a; }
+.icen-card-samples .cs-gift-face { background-color: #294a3d; }
+.icen-card-samples .cs-gift-face :is(.icen-card-title,.cs-gift-value,.cs-gift-brand) { text-shadow: 0 1px 1px #071d2399; }
+.icen-card-samples .cs-gift-face .cs-gift-botanical { filter: drop-shadow(0 1px 0 #0c241aa6); }
+.icen-card-samples .cs-gift-foot { box-shadow: inset 0 1px 0 #e5d8a512; }
+.icen-card-samples .cs-ticket-cover { box-shadow: inset 0 1px 0 #e5d0b329, inset 0 -1px 0 #281c232e; }
+.icen-card-samples .cs-user-cover { box-shadow: inset 0 1px 0 var(--cs-edge-light), inset 0 -1px 0 var(--cs-edge-shade); }
+.icen-card-samples .cs-user-cover > svg { filter: drop-shadow(0 1px 0 var(--cs-edge-light)); }
+.icen-card-samples .cs-stationery-mark { box-shadow: inset 0 1px 1px var(--cs-edge-shade), 0 1px 0 var(--cs-edge-light); }
+/* Only the attached document is paper; the conversation and actions are UI. */
+.icen-card-samples .cs-ai-question { box-shadow: inset 0 1px 2px #28395708, 0 1px 0 var(--cs-edge-light); }
+.icen-card-samples .cs-ai-document { box-shadow: 0 1px 0 var(--cs-ai-line); }
+
+/* The samples retain their print identities while the surfaces follow night mode. */
+[data-icen-theme='dark'] .demo-stage:has(.icen-card-samples) { background: #252925; }
+[data-icen-theme='dark'] .icen-card-samples { --cs-paper: #30352f; --cs-ink: #e8eadf; --cs-muted: #adb4a5; --cs-line: #484f45; --cs-green: #b0c6a8; --cs-blue: #a5b7ff; --cs-ai-paper: #2c313c; --cs-ai-tint: #333a48; --cs-ai-line: #454d5d; --cs-paper-light: #e4ead00a; --cs-paper-shade: #030a061c; --cs-edge-light: #e4ead01c; --cs-edge-shade: #070e0840; --cs-stock-edge: #101a1266; --cs-contact-shadow: #0000001c; --cs-cast-shadow: #0000001a; }
+[data-icen-theme='dark'] .cs-ticket-perforation::before, [data-icen-theme='dark'] .cs-ticket-perforation::after { background: #252925; }
+[data-icen-theme='dark'] .cs-ai-head img { filter: brightness(1.6); }
+[data-icen-theme='dark'] .cs-ai .cs-ai-open { background: #374363; color: #c7d4ff; border-color: #4b5d85; }
+[data-icen-theme='dark'] .cs-gift-back { background-color: #dcdac7; }
+[data-icen-theme='dark'] .cs-user-cover { background-color: #3d4c3f; color: #a4b39a; }
+[data-icen-theme='dark'] .cs-user-avatar { background-color: #e8eadf; box-shadow: inset 0 0 0 1px #d1d6c8; }
+@container (max-width: 530px) {
+  .icen-card-samples { grid-template-columns: minmax(0, 1fr); max-width: 365px; margin-inline: auto; gap: 28px; }
+}
+@media (max-width: 650px) {
+  .demo-stage:has(.icen-card-samples) { padding: 24px 15px; }
+  .icen-card-samples { grid-template-columns: minmax(0, 1fr); max-width: 365px; margin-inline: auto; }
+  .cs-gift-face .icen-card-title { max-width: 205px; }
+}
+@media (max-width: 380px) {
+  .demo-stage:has(.icen-card-samples) { padding: 22px 10px; }
+  .cs-receipt .cs-receipt-head { padding-inline: 17px; }
+  .cs-receipt .cs-receipt-body { padding-inline: 17px; }
+  .cs-gift-face, .cs-gift-back { padding-inline: 19px; }
+  .cs-gift-face .cs-gift-botanical { opacity: .45; width: 130px; }
+  .cs-ai .cs-ai-head, .cs-ai .cs-ai-body, .cs-ai .cs-ai-foot { padding-inline: 17px; }
+  .cs-ai-head img { width: 100px; }
+  .cs-ticket-admission { padding-inline: 18px; gap: 8px; }
+  .cs-ticket-admission > div + div { padding-left: 12px; }
+  .cs-ticket-admission strong { font-size: 20px; }
+  .cs-user .cs-user-head { padding-inline: 17px; gap: 9px; }.cs-user-avatar { width: 61px; height: 61px; border-radius: 20px; }.cs-user .cs-user-identity .icen-card-title { font-size: 22px; }.cs-user .cs-user-body,.cs-user .cs-user-foot { padding-inline: 17px; }.cs-user-tabs { margin-inline: 17px; }.cs-user-member { font-size: 7px; padding: 2px 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .icen-card-samples *, .icen-card-samples *::before, .icen-card-samples *::after { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .icen-card-samples .icen-card { border: 1px solid CanvasText; } .icen-card-samples *, .icen-card-samples *::before, .icen-card-samples *::after { background-image: none !important; box-shadow: none !important; text-shadow: none !important; filter: none !important; } .cs-receipt::after, .cs-ticket-perforation::before, .cs-ticket-perforation::after { display: none; } .icen-card-samples :is(button,summary):focus-visible { outline-color: Highlight; } }
+
+/* Palette stays local; texture, strength and transparency come from flavor. */
+.icen-card-samples { --icen-flavor-surface-color: var(--cs-paper); }
+.icen-card-samples .cs-gift, .icen-card-samples .cs-gift-face { --icen-flavor-surface-color: #294a3d; }
+.icen-card-samples .cs-gift-foot { --icen-flavor-surface-color: #234134; }
+.icen-card-samples .cs-gift-back { --icen-flavor-surface-color: #f2eddb; }
+.icen-card-samples .cs-ticket-cover { --icen-flavor-surface-color: #553a39; }
+.icen-card-samples .cs-user-cover { --icen-flavor-surface-color: #e5e9df; }
+.icen-card-samples .cs-ai, .icen-card-samples .cs-ai-document { --icen-flavor-surface-color: var(--cs-ai-paper); }
+[data-icen-theme='dark'] .icen-card-samples .cs-user-cover { --icen-flavor-surface-color: #3d4c3f; }
+[data-icen-theme='dark'] .icen-card-samples .cs-gift-back { --icen-flavor-surface-color: #dcdac7; }

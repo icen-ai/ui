@@ -2,7 +2,7 @@
   "core": [
     "autocomplete", "back-top", "badge", "breadcrumb", "btn", "card", "cascader",
     "code-block", "command-palette", "content", "copy", "datatable", "date-picker",
-    "empty", "feedback", "form", "form-validate", "icon", "input", "layout",
+    "empty", "feedback", "flavor", "form", "form-validate", "icon", "input", "layout",
     "material", "material-chinese", "material-soviet", "media", "mentions", "menu",
     "modal", "nav", "notification", "pagination", "panel", "pill", "popover",
     "scroll-area", "segmented", "select", "sidebar", "slider", "split-pane", "stat",

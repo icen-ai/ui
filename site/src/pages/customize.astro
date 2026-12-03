@@ -2,6 +2,7 @@
 import themes from '../../../src/tokens/themes.json';
 import Docs from '../layouts/Docs.astro';
 import CodeBlock from '../components/CodeBlock.astro';
+import FlavorWorkbench from '../components/FlavorWorkbench.astro';
 ---
 
 <Docs title="定制 · ICEN UI" description="主题工作台：色彩 × 明暗 × 原语 × 密度 × 品牌色 × 圆角实时预览，一键生成覆盖 CSS">
@@ -128,6 +129,7 @@ import CodeBlock from '../components/CodeBlock.astro';
     <pre class="tw-pre"><code id="tw-out"></code></pre>
   </div>
 
+  <FlavorWorkbench />
   <h2 class="doc-h2">挂载与运行时</h2>
   <p class="doc-note">色彩、明暗、原语三轴全部挂在 <code>&lt;html&gt;</code> 的 data 属性上；密度是容器级。</p>
   <CodeBlock lang="html" code={`<html data-icen-preset="piano" data-icen-theme="dark" data-icen-style="modern">

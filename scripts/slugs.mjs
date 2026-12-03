@@ -6,7 +6,7 @@
 /** 全部组件 slug（顺序即文档站侧栏顺序，仅供 CLI list 展示）。 */
 export const SLUGS = [
   // 基础
-  'icon', 'theme-switcher', 'btn', 'panel', 'pill', 'tag', 'tabs', 'stat', 'toast', 'toolbar', 'split-pane',
+  'icon', 'theme-switcher', 'flavor', 'btn', 'panel', 'pill', 'tag', 'tabs', 'stat', 'toast', 'toolbar', 'split-pane',
   // 表单
   'form', 'input', 'select', 'slider', 'tag-input', 'switch', 'segmented', 'upload', 'date-picker', 'form-validate',
   'cascader', 'tree-select', 'mentions', 'autocomplete',

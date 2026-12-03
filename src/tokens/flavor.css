@@ -1,0 +1,55 @@
+/* Flavor recipe channels v1. Recipes are independent of palette and geometry.
+ * New brands may define these channels on [data-icen-flavor="brand-material"].
+ * Strength is resolved at each surface, never prematurely at the scope root. */
+:root {
+  --icen-flavor-strength: .35;
+  --icen-flavor-weight: 1;
+  --icen-token-flavor-layer: -1;
+  --icen-token-flavor-texture-size: 192px;
+  --icen-token-flavor-light: #ffffff;
+  --icen-token-flavor-shade: #151c18;
+  --icen-token-flavor-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h192v192H0z'/%3E%3C/svg%3E");
+  --icen-token-flavor-leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.34 .44' numOctaves='3' seed='8' stitchTiles='stitch' result='grain'/%3E%3CfeDiffuseLighting in='grain' lighting-color='%23fff' surfaceScale='1.2' diffuseConstant='.7'%3E%3CfeDistantLight azimuth='225' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h192v192H0z'/%3E%3C/svg%3E");
+}
+:root, [data-icen-flavor] {
+  --icen-token-flavor-content: none;
+  --icen-token-flavor-texture: none;
+  --icen-token-flavor-wash: none;
+  --icen-token-flavor-gain: 0;
+  --icen-token-flavor-glass: 0;
+  --icen-token-flavor-blur: 0px;
+  --icen-token-flavor-rim: 0;
+}
+[data-icen-flavor='paper'] {
+  --icen-token-flavor-content: '';
+  --icen-token-flavor-texture: var(--icen-token-flavor-paper);
+  --icen-token-flavor-wash: linear-gradient(125deg, #ffffff12, transparent 50%, #77704408);
+  --icen-token-flavor-gain: .22;
+  --icen-token-flavor-rim: .12;
+}
+[data-icen-flavor='leather'] {
+  --icen-token-flavor-content: '';
+  --icen-token-flavor-texture: var(--icen-token-flavor-leather);
+  --icen-token-flavor-wash: linear-gradient(135deg, #ffffff0c, transparent 40%, #21130a12);
+  --icen-token-flavor-gain: .3;
+  --icen-token-flavor-rim: .25;
+}
+[data-icen-flavor='frosted'] {
+  --icen-token-flavor-content: '';
+  --icen-token-flavor-texture: var(--icen-token-flavor-paper);
+  --icen-token-flavor-wash: linear-gradient(125deg, #ffffff80, #ffffff05 65%);
+  --icen-token-flavor-gain: .055;
+  --icen-token-flavor-glass: .2;
+  --icen-token-flavor-blur: 24px;
+  --icen-token-flavor-rim: .35;
+}
+[data-icen-flavor='liquid'] {
+  --icen-token-flavor-content: '';
+  --icen-token-flavor-gain: 1;
+  --icen-token-flavor-wash: linear-gradient(135deg, #ffffffbb, #ffffff08 32%, transparent 68%, #ffffff66);
+  --icen-token-flavor-glass: .28;
+  --icen-token-flavor-blur: 14px;
+  --icen-token-flavor-rim: .6;
+}
+/* Explicit opt-in glass never overrides a reduced-transparency preference. */
+[data-icen-transparency='reduced'] { --icen-token-flavor-glass: 0; --icen-token-flavor-blur: 0px; }
