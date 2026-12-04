@@ -4,9 +4,9 @@ import { FLAVOR_NOTES } from '../lib/flavor-adapters';
 const { slug } = Astro.props;
 ---
 <div class="fp-controls" data-flavor-preview-controls>
-  <label>风味 <select data-flavor-select aria-label="预览风味"><option value="inherit">跟随全站</option>{FLAVOR_PRESETS.map(p => <option value={p.flavor}>{p.label}</option>)}</select></label>
-  <label>饰面 <select data-flavor-finish aria-label="预览饰面"><option value="auto">自动调配</option>{FLAVOR_PRESETS.filter(p => p.flavor !== 'none').map(p => <option value={p.flavor}>{p.label}</option>)}</select></label>
-  <label class="fp-strength">浓度 <input data-flavor-strength aria-label="预览风味浓度" type="range" min="0" max="1" step=".01" value=".35"/><output data-flavor-output>35%</output></label>
+  <label>风味 <select data-flavor-select disabled aria-label="预览风味"><option value="inherit">跟随全站</option>{FLAVOR_PRESETS.map(p => <option value={p.flavor}>{p.label}</option>)}</select></label>
+  <label>饰面 <select data-flavor-finish disabled aria-label="预览饰面"><option value="auto">自动调配</option>{FLAVOR_PRESETS.filter(p => p.flavor !== 'none').map(p => <option value={p.flavor}>{p.label}</option>)}</select></label>
+  <label class="fp-strength">浓度 <input data-flavor-strength disabled aria-label="预览风味浓度" type="range" min="0" max="1" step=".01" value=".35"/><output data-flavor-output>35%</output></label>
   <a data-flavor-studio href="/customize/#flavor-workbench">调配风味</a>
   <p>{FLAVOR_NOTES[slug] ?? '选择适合这个组件的材质部位。'}</p>
 </div>
@@ -62,6 +62,7 @@ const { slug } = Astro.props;
     slider.addEventListener('input', apply, { signal:abort.signal });
     document.documentElement.addEventListener('icen:flavor-change', event => { if (event.target === document.documentElement && select.value === 'inherit') apply(); }, { signal:abort.signal });
     apply();
+    select.disabled = false;
   });
   document.addEventListener('astro:before-swap', () => cleanup?.());
 </script>

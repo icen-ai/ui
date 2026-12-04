@@ -161,3 +161,16 @@ test('the material atlas opens a local sample and links to the adapted component
   await expect(page.locator('[data-fw-finish]')).toHaveValue('auto');
   await expect(page.locator('[data-fw-strength]')).toHaveValue('0.35');
 });
+
+test('component controls accept edits only after the preview has initialized', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto('/components/upload/');
+    const controls = page.locator('[data-flavor-preview-controls]');
+    for (const editor of await controls.locator('select, input').all()) await expect(editor).toBeDisabled();
+    await expect(controls.getByRole('link')).toHaveAttribute('href', '/customize/#flavor-workbench');
+  } finally {
+    await context.close();
+  }
+});
