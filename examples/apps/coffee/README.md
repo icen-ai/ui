@@ -1,6 +1,6 @@
 # 月黑客 · 手机咖啡馆
 
-在手机上全屏点单，在桌面上体验同一台可操作的手机。首页、点单、商城、订单和我的随时可以切换。界面以纸张为主材，会员卡使用局部皮革。菜单、商城、收银台和卡包共用本地账户。[在线体验](https://ui.icen.ai/demo/?demo=coffee) · [独立打开](https://ui.icen.ai/clients/apps/coffee/) · [下载源码](https://ui.icen.ai/clients/source/coffee.zip)
+在手机上全屏点单，在桌面上体验同一台可操作的手机。首页、点单、商城、订单和我的随时可以切换。首页以墨绿会员区和三枚点单服务插画引导浏览，门店菜单使用纸白底、分类侧栏和圆幅饮品照，商城使用双列货架，会员卡保留局部皮革。菜单、商城、收银台和卡包共用本地账户。[在线体验](https://ui.icen.ai/demo/?demo=coffee) · [独立打开](https://ui.icen.ai/clients/apps/coffee/) · [直接看菜单](https://ui.icen.ai/clients/apps/coffee/?tab=menu) · [下载源码](https://ui.icen.ai/clients/source/coffee.zip)
 
 ## 可以怎样逛
 

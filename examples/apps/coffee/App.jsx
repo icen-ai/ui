@@ -12,6 +12,7 @@ import {
   UserRound,
   ScanLine,
   Check,
+  ChevronRight,
 } from 'lucide-react';
 import { mount, useStored, useText, IconButton, Dialog } from '@shared/ui.jsx';
 import { stores, cartLine, mergeLines, byId } from './menu';
@@ -19,6 +20,7 @@ import {
   initialAccount,
   readAccount,
   bag,
+  bill,
   getStore,
   place,
   reorder,
@@ -41,7 +43,10 @@ function App() {
   const t = useText(),
     [saved, save] = useStored('coffee.account', initialAccount),
     a = useMemo(() => readAccount(saved), [saved]);
-  const [view, setView] = useState('home'),
+  const [view, setView] = useState(() => {
+      const tab = new URLSearchParams(window.location.search).get('tab');
+      return nav.some(([id]) => id === tab) ? tab : 'home';
+    }),
     [panel, show] = useState(''),
     [product, setProduct] = useState(null),
     [channel, setChannel] = useState('cafe'),
@@ -69,6 +74,12 @@ function App() {
     setNotice('');
     positions.current[view] = scroll.current?.scrollTop || 0;
     setView(v);
+    if (window.parent === window && nav.some(([id]) => id === v)) {
+      const url = new URL(window.location.href);
+      if (v === 'home') url.searchParams.delete('tab');
+      else url.searchParams.set('tab', v);
+      window.history.replaceState(window.history.state, '', url);
+    }
   }
   useLayoutEffect(() => {
     scroll.current?.scrollTo(0, positions.current[view] || 0);
@@ -133,30 +144,73 @@ function App() {
     setChannel(o.channel);
   }
   const active = a.orders.find((o) => o.id === ticket);
+  const store = getStore(a.store);
+  const isMenu = view === 'menu';
+  const dockChannel = isMenu ? 'cafe' : bag(a, 'parcel').length ? 'parcel' : 'digital';
+  const dock = (isMenu || view === 'mall') && bill(a, dockChannel, false);
   return (
-    <div className="moon-stage">
+    <div className="moon-stage" data-view={view}>
       <div className="moon-phone">
         <div className="moon-shell" data-icen-flavor-surface="cover">
           <header className="moon-header">
-            <div className="identity">
-              {view === 'bag' ? (
-                <IconButton icon={ChevronLeft} label={t('返回', 'Back')} onClick={() => go(bagFrom)} />
-              ) : (
-                <span className="moon-seal">
-                  <Moon size={20} fill="currentColor" />
-                </span>
-              )}
-              <h1>
-                月黑客<small>MOONHACKER</small>
-              </h1>
-            </div>
+            {isMenu ? (
+              <div className="order-heading">
+                <button
+                  className="store-heading"
+                  onClick={() => show('stores')}
+                  aria-label={t('切换门店', 'Change store') + ' · ' + t(...store.name)}
+                >
+                  <span>
+                    <MapPin size={17} />
+                    <b>{t(...store.name)}</b>
+                    <ChevronDown size={14} />
+                  </span>
+                  <small>
+                    {a.delivery === 'pickup'
+                      ? t('约 ' + store.minutes + ' 分钟后可取', 'Ready in about ' + store.minutes + ' min')
+                      : t(...store.address)}
+                  </small>
+                </button>
+                <div className="fulfilment" role="group" aria-label={t('履约方式', 'Order method')}>
+                  {[
+                    ['pickup', '自提', 'Pickup'],
+                    ['delivery', '外送', 'Delivery'],
+                  ].map(([id, zh, en]) => (
+                    <button key={id} aria-pressed={a.delivery === id} onClick={() => edit({ delivery: id })}>
+                      {t(zh, en)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="identity">
+                {view === 'bag' ? (
+                  <IconButton icon={ChevronLeft} label={t('返回', 'Back')} onClick={() => go(bagFrom)} />
+                ) : (
+                  <span className="moon-seal">
+                    <Moon size={20} fill="currentColor" />
+                  </span>
+                )}
+                <h1>
+                  月黑客<small>MOONHACKER</small>
+                </h1>
+              </div>
+            )}
             <div className="header-actions">
-              <button className="location" onClick={() => show('stores')}>
-                <MapPin size={13} />
-                {t(...getStore(a.store).name)}
-                <ChevronDown size={12} />
-              </button>
-              <IconButton icon={ScanLine} label={t('会员码', 'Member code')} onClick={() => show('member')} />
+              {!isMenu && (
+                <>
+                  <button className="location" onClick={() => show('stores')}>
+                    <MapPin size={13} />
+                    {t(...getStore(a.store).name)}
+                    <ChevronDown size={12} />
+                  </button>
+                  <IconButton
+                    icon={ScanLine}
+                    label={t('会员码', 'Member code')}
+                    onClick={() => show('member')}
+                  />
+                </>
+              )}
               <button
                 className="bag-button"
                 aria-label={t('购物车', 'Shopping bag') + ' · ' + total}
@@ -177,14 +231,6 @@ function App() {
                 mall={view === 'mall'}
                 account={a}
                 open={open}
-                changeMode={(v) => edit({ delivery: v })}
-                showStore={() => show('stores')}
-                bagCount={a.cart
-                  .filter((l) => (byId[l.id].channel === 'cafe') === (view === 'menu'))
-                  .reduce((s, l) => s + l.qty, 0)}
-                onBag={() =>
-                  openBag(view === 'menu' ? 'cafe' : bag(a, 'parcel').length ? 'parcel' : 'digital')
-                }
               />
             )}
             {view === 'bag' && (
@@ -201,6 +247,23 @@ function App() {
             {view === 'orders' && <Orders a={a} onOrder={setTicket} again={again} go={go} />}
             {view === 'me' && <Member a={a} go={go} show={show} />}
           </main>
+          {dock && dock.qty > 0 && (
+            <div className="bag-dock">
+              <button onClick={() => openBag(dockChannel)}>
+                <span className="dock-icon">
+                  <ShoppingBag size={20} />
+                  <i>{dock.qty}</i>
+                </span>
+                <span className="dock-total">
+                  <small>{t('商品小计', 'Subtotal')}</small>
+                  <b>¥{dock.subtotal}</b>
+                </span>
+                <span className="dock-action">
+                  {t('查看购物车', 'View bag')} <ChevronRight size={15} />
+                </span>
+              </button>
+            </div>
+          )}
           <div className="moon-toast" role="status">
             {notice}
           </div>

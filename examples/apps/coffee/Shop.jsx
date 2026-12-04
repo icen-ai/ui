@@ -1,20 +1,5 @@
-import React, { useState } from 'react';
-import {
-  Heart,
-  Plus,
-  Minus,
-  Gift,
-  Ticket,
-  MapPin,
-  ChevronRight,
-  Search,
-  ShoppingBag,
-  CupSoda,
-  Truck,
-  Moon,
-  ScanLine,
-  X,
-} from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { Heart, Plus, Minus, Ticket, ArrowUpRight, Star, ChevronRight, Search, Moon, X } from 'lucide-react';
 import { Dialog, IconButton, useText } from '@shared/ui.jsx';
 import {
   products,
@@ -29,10 +14,8 @@ import {
   byId,
   menuBoardPrice,
 } from './menu';
-import { getStore } from './account';
-import hero from './assets/moon-flat.webp';
 const pictures = import.meta.glob('./assets/*.webp', { eager: true, import: 'default' });
-export function Art({ product: p }) {
+export function Art({ product: p, loading = 'lazy' }) {
   if (p.channel === 'digital')
     return (
       <span aria-hidden="true" className={'gift-art ' + p.id}>
@@ -40,7 +23,7 @@ export function Art({ product: p }) {
         <i>MOONHACKER</i>
       </span>
     );
-  return <img src={pictures['./assets/' + p.image + '.webp']} alt="" loading="lazy" />;
+  return <img src={pictures['./assets/' + p.image + '.webp']} alt="" loading={loading} />;
 }
 export function Row({ icon: Icon, children, end, onClick }) {
   return (
@@ -52,18 +35,25 @@ export function Row({ icon: Icon, children, end, onClick }) {
     </button>
   );
 }
-export function ProductRow({ p, open, prefs }) {
+export function ProductRow({ p, open, prefs, loading }) {
   const t = useText();
+  const options = standard(p, prefs);
+  const size = fields(p, options)
+    .find((field) => field.key === 'size')
+    ?.choices.find((choice) => choice.id === options.size);
   return (
     <button className="product-row" onClick={() => open(p)}>
-      <Art product={p} />
-      <span>
+      <Art product={p} loading={loading} />
+      <span className="product-copy">
         <b>{t(...p.name)}</b>
         <small>{t(...p.notes)}</small>
-        <strong>¥{unitPrice(p, standard(p, prefs))}</strong>
+        <span className="product-price">
+          <strong>¥{unitPrice(p, options)}</strong>
+          {size && p.channel === 'cafe' && <em>{t(size.zh, size.en)}</em>}
+        </span>
       </span>
-      <span className="add-dot">
-        <Plus size={14} />
+      <span className="add-dot" aria-hidden="true">
+        <Plus size={15} strokeWidth={2.1} />
       </span>
     </button>
   );
@@ -72,125 +62,103 @@ export function Home({ account, open, go, mode, show }) {
   const t = useText();
   return (
     <div className="home-content">
-      <button
-        className="moon-hero"
-        style={{ backgroundImage: 'url(' + hero + ')' }}
-        onClick={() => open(byId.flat)}
-      >
-        <span className="hero-series">MOONHACKER COFFEE</span>
-        <span className="hero-name">{t('馥芮白', 'Flat white')}</span>
-        <span className="hero-note">{t('精萃浓缩，绵密微奶泡。', 'Ristretto, folded into silky milk.')}</span>
-        <span className="hero-link">
-          {t('选这一杯', 'Choose this cup')} <ChevronRight size={13} />
-        </span>
-      </button>
-      <div className="service-pair">
-        <button onClick={() => mode('pickup')}>
-          <CupSoda />
-          <b>{t('到店自提', 'Pick up')}</b>
-          <small>{t('提前点，到店取', 'Order ahead')}</small>
-          <ChevronRight size={15} />
+      <div className="home-member">
+        <button onClick={() => show('member')}>
+          <small>MOONHACKER CLUB</small>
+          <b>{t('你好，贝叶诗', 'Hello, Bayes')}</b>
         </button>
-        <button onClick={() => mode('delivery')}>
-          <Truck />
-          <b>{t('外送到家', 'Delivery')}</b>
-          <small>{t('咖啡送到身边', 'Delivered to you')}</small>
-          <ChevronRight size={15} />
+        <button className="member-points" onClick={() => show('rewards')}>
+          <Star size={15} fill="currentColor" /> {account.stars} {t('颗月星', 'stars')}{' '}
+          <ChevronRight size={13} />
         </button>
       </div>
-      <button
-        className="club-strip"
-        data-icen-flavor="leather"
-        data-icen-flavor-surface="cover"
-        onClick={() => show('member')}
-      >
-        <Moon />
-        <span>
-          <b>{t('月黑客会员', 'Moonhacker Club')}</b>
-          <small>
-            {account.stars} {t('颗月星', 'moon stars')} · {account.vouchers} {t('张礼券', 'vouchers')}
-          </small>
-        </span>
-        <ScanLine size={23} />
-      </button>
-      <div className="section-label">
-        <h2>{t('人气菜单', 'Café favourites')}</h2>
-        <button onClick={() => go('menu')}>
-          {t('全部菜单', 'Full menu')} <ChevronRight size={13} />
+      <div className="home-body">
+        <div className="service-tray">
+          {[
+            ['pickup', '到店自提', 'Pick up', () => mode('pickup')],
+            ['delivery', '外送到家', 'Delivery', () => mode('delivery')],
+            ['shop', '生活商城', 'Coffee shop', () => go('mall')],
+          ].map(([id, zh, en, action]) => (
+            <button key={id} onClick={action}>
+              <img src={pictures['./assets/service-' + id + '.webp']} alt="" />
+              <b>{t(zh, en)}</b>
+            </button>
+          ))}
+        </div>
+        <button className="moon-hero" onClick={() => open(byId.flat)}>
+          <span className="hero-series" lang="en">
+            Flat White
+          </span>
+          <span className="hero-name">{t('馥芮白', 'Ristretto & milk')}</span>
+          <span className="hero-note">{t('精萃浓缩 · 绵密微奶泡', 'Ristretto with silky microfoam')}</span>
+          <span className="hero-link">
+            {t('定制这一杯', 'Choose your cup')} <ChevronRight size={13} />
+          </span>
         </button>
-      </div>
-      <div className="picks">
-        {['latte', 'berry', 'croissant'].map((id) => (
-          <button key={id} onClick={() => open(byId[id])}>
-            <Art product={byId[id]} />
-            <b>{t(...byId[id].name)}</b>
-            <small>¥{unitPrice(byId[id], standard(byId[id], account.prefs))}</small>
+        <div className="section-label">
+          <h2>{t('人气菜单', 'Café favourites')}</h2>
+          <button onClick={() => go('menu')}>
+            {t('全部菜单', 'Full menu')} <ChevronRight size={14} />
           </button>
-        ))}
+        </div>
+        <div className="picks">
+          {['latte', 'berry', 'croissant'].map((id) => (
+            <button key={id} onClick={() => open(byId[id])}>
+              <Art product={byId[id]} loading="eager" />
+              <b>{t(...byId[id].name)}</b>
+              <small>¥{unitPrice(byId[id], standard(byId[id], account.prefs))}</small>
+            </button>
+          ))}
+        </div>
+        <button className="home-vouchers" onClick={() => show('wallet')}>
+          <Ticket size={21} />
+          <span>
+            <b>{t('我的礼券', 'My vouchers')}</b>
+            <small>{t('查看卡包与使用条件', 'Open wallet and view terms')}</small>
+          </span>
+          <strong>
+            {account.vouchers} <small>{t('张', 'available')}</small>
+          </strong>
+          <ChevronRight size={15} />
+        </button>
       </div>
-      <Row icon={Gift} onClick={() => go('mall')}>
-        {t('咖啡生活商城', 'Coffee lifestyle shop')}
-      </Row>
     </div>
   );
 }
-export function Catalogue({
-  mall,
-  selection,
-  select,
-  account,
-  open,
-  changeMode,
-  showStore,
-  bagCount,
-  onBag,
-}) {
+export function Catalogue({ mall, selection, select, account, open }) {
   const t = useText();
+  const grid = useRef(null);
   const { group, search } = selection;
   const cats = mall ? shopGroups : drinkGroups;
-  const all = products.filter((p) => cats.includes(p.group));
   const q = search.toLowerCase().trim();
-  const shown = all.filter((p) =>
-    q ? [...p.name, ...p.notes, ...groups[p.group]].join(' ').toLowerCase().includes(q) : p.group === group,
+  const shown = products.filter(
+    (p) =>
+      cats.includes(p.group) &&
+      (q
+        ? [...p.name, ...p.notes, ...groups[p.group]].join(' ').toLowerCase().includes(q)
+        : p.group === group),
   );
+  function chooseGroup(k) {
+    const main = grid.current?.closest('main');
+    if (main && grid.current.getBoundingClientRect().top < main.getBoundingClientRect().top) {
+      main.scrollTop += grid.current.getBoundingClientRect().top - main.getBoundingClientRect().top;
+    }
+    select({ group: k, search: '' });
+  }
   return (
-    <div className="catalogue">
-      <h2>{mall ? t('生活商城', 'Coffee shop') : t('门店菜单', 'Café menu')}</h2>
-      {mall && (
-        <button className="shop-feature" onClick={() => open(byId.mug)}>
-          <span>
-            <small>MOONHACKER OBJECTS</small>
-            <b>{t('月沿陶瓷杯', 'Lunar ceramic mug')}</b>
-            <em>320 mL · ¥128</em>
-          </span>
-          <Art product={byId.mug} />
-        </button>
-      )}
-      {!mall && (
-        <>
-          <div className="chips mode" aria-label={t('履约方式', 'Order method')}>
-            {[
-              ['pickup', '自提', 'Pickup'],
-              ['delivery', '外送', 'Delivery'],
-            ].map(([k, z, e]) => (
-              <button key={k} aria-pressed={account.delivery === k} onClick={() => changeMode(k)}>
-                {t(z, e)}
-              </button>
-            ))}
-          </div>
-          <button className="store-line" onClick={showStore}>
-            <MapPin size={15} />
-            <b>{t(...getStore(account.store).name)}</b>
-            <small>{t('切换门店', 'Change store')}</small>
-            <ChevronRight size={13} />
-          </button>
-        </>
-      )}
-      <label className="moon-search">
+    <div className={'catalogue ' + (mall ? 'shop-catalogue' : 'cafe-catalogue')}>
+      {!mall && <h1 className="screen-reader-title">{t('门店菜单', 'Café menu')}</h1>}
+      {mall && <h2>{t('生活商城', 'Coffee shop')}</h2>}
+      <div className="moon-search">
         <Search size={16} />
         <input
+          type="search"
           aria-label={t('搜索商品', 'Search products')}
-          placeholder={t('搜索商品', 'Search products')}
+          placeholder={
+            mall
+              ? t('搜索杯具、咖啡豆、礼卡', 'Find drinkware, beans, gifts')
+              : t('搜索饮品、风味或轻食', 'Find a drink, flavour or pastry')
+          }
           value={search}
           onChange={(e) => select({ search: e.target.value })}
         />
@@ -200,39 +168,61 @@ export function Catalogue({
             aria-label={t('清空搜索', 'Clear search')}
             onClick={() => select({ search: '' })}
           >
-            <X size={14} />
+            <X size={15} />
           </button>
         )}
-      </label>
-      <div className="menu-grid">
-        <div className="category-list" aria-label={t('商品分类', 'Categories')}>
+      </div>
+      {!q &&
+        (mall ? (
+          <button className="shop-feature" onClick={() => open(byId.mug)}>
+            <span>
+              <small lang="en">Moonhacker Objects</small>
+              <b>{t('月沿陶瓷杯', 'Lunar ceramic mug')}</b>
+              <em>320 mL · ¥128</em>
+            </span>
+          </button>
+        ) : (
+          <button className="menu-feature" onClick={() => open(byId.berry)}>
+            <span lang="en">Blackcurrant</span>
+            <b>{t('冰摇红莓黑加仑茶', 'Shaken berry tea')}</b>
+            <small>
+              {t('选择规格', 'Choose size')} <ArrowUpRight size={12} />
+            </small>
+          </button>
+        ))}
+      <div className="menu-grid" ref={grid}>
+        <div className="category-list" role="group" aria-label={t('商品分类', 'Categories')}>
           {cats.map((k) => (
-            <button
-              key={k}
-              aria-pressed={!q && k === group}
-              onClick={() => {
-                select({ group: k, search: '' });
-              }}
-            >
+            <button key={k} aria-pressed={!q && k === group} onClick={() => chooseGroup(k)}>
               {t(...groups[k])}
             </button>
           ))}
         </div>
         <section className="menu-results">
-          <h3>{q ? t('搜索结果', 'Results') : t(...groups[group])}</h3>
-          {shown.map((p) => (
-            <ProductRow key={p.id} p={p} open={open} prefs={account.prefs} />
-          ))}
-          {!shown.length && <p>{t('没有找到商品，试试其他关键词。', 'No matches. Try another word.')}</p>}
+          <div className="category-heading">
+            <h3>{q ? t('搜索结果', 'Results') : t(...groups[group])}</h3>
+            <small>
+              {shown.length} {t('款', 'items')}
+            </small>
+          </div>
+          <div className="product-list">
+            {shown.map((p, index) => (
+              <ProductRow
+                key={p.id}
+                p={p}
+                open={open}
+                prefs={account.prefs}
+                loading={index < 4 ? 'eager' : 'lazy'}
+              />
+            ))}
+          </div>
+          {!shown.length && (
+            <p className="no-matches">
+              {t('没有找到商品，试试其他关键词。', 'No matches. Try another word.')}
+            </p>
+          )}
         </section>
       </div>
-      {bagCount > 0 && (
-        <button className="floating-bag" onClick={onBag}>
-          <ShoppingBag size={17} />
-          {t('查看购物车', 'View bag')} · {bagCount}
-          <ChevronRight size={14} />
-        </button>
-      )}
     </div>
   );
 }
@@ -244,11 +234,18 @@ export function ProductSheet({ p, line, account, onClose, onSave, toggleFav }) {
   const fav = account.favourites.includes(p.id);
   return (
     <Dialog title={t(...p.name)} onClose={onClose}>
-      <div className="detail-image">
-        <Art product={p} />
+      <div className="detail-image" data-product={p.id}>
+        <div className="detail-caption">
+          <small>{t(...groups[p.group])}</small>
+          <b>{t(p.name[1], p.name[0])}</b>
+        </div>
+        {!['flat', 'berry', 'mug'].includes(p.id) && <Art product={p} loading="eager" />}
       </div>
       <div className="detail-note">
-        <p>{t(...p.notes)}</p>
+        <span>
+          <b>¥{unitPrice(p, options)}</b>
+          <small>{t(...p.notes)}</small>
+        </span>
         <IconButton
           icon={Heart}
           label={t('收藏商品', 'Save product')}

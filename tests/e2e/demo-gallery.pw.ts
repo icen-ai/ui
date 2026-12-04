@@ -20,7 +20,11 @@ test('Moonhacker opens first as a phone and keeps a custom café bag while visit
     nav = app.getByRole('navigation'),
     dialog = app.getByRole('dialog');
   await expect(app.getByRole('heading', { name: /月黑客/ })).toBeVisible();
+  await expect(app.locator('.service-tray button')).toHaveCount(3);
   await app.getByRole('button', { name: /到店自提/ }).click();
+  await app.getByRole('button', { name: /冰摇红莓黑加仑茶/ }).click();
+  await expect(dialog.getByRole('heading')).toHaveText('冰摇红莓黑加仑茶');
+  await dialog.getByRole('button', { name: '关闭' }).click();
   await app.getByRole('button', { name: /切换门店/ }).click();
   await dialog.getByRole('button', { name: /愚园路店/ }).click();
   await app.getByLabel('搜索商品').fill('拿铁');
@@ -32,6 +36,12 @@ test('Moonhacker opens first as a phone and keeps a custom café bag while visit
   await dialog.getByRole('button', { name: '冰饮', exact: true }).click();
   await dialog.getByRole('button', { name: '加一份浓缩 +¥4' }).click();
   await dialog.getByRole('button', { name: /加入购物车.*37/ }).click();
+  const dock = app.getByRole('button', { name: /商品小计.*查看购物车/ });
+  await expect(dock).toContainText('¥37');
+  await dock.click();
+  await expect(app.locator('.bag-line')).toContainText('拿铁');
+  await app.getByRole('button', { name: '返回', exact: true }).click();
+  await expect(app.getByLabel('搜索商品')).toHaveValue('拿铁');
   await nav.getByRole('button', { name: '我的' }).click();
   await app.getByRole('button', { name: /我的收藏/ }).click();
   await expect(dialog.locator('.product-row')).toContainText('拿铁');
