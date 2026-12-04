@@ -1,5 +1,15 @@
 [
   {
+    "id": "coffee",
+    "name": "月黑客",
+    "zh": "手机咖啡馆",
+    "en": "Mobile café",
+    "flavor": "paper",
+    "finish": "leather",
+    "color": "#793944",
+    "strength": 0.43
+  },
+  {
     "id": "mail",
     "name": "Postroom",
     "zh": "邮件客户端",
@@ -48,15 +58,5 @@
     "finish": "metal",
     "color": "#426d9c",
     "strength": 0.4
-  },
-  {
-    "id": "coffee",
-    "name": "Roast Lab",
-    "zh": "咖啡点单",
-    "en": "Coffee shop",
-    "flavor": "wood",
-    "finish": "leather",
-    "color": "#975537",
-    "strength": 0.58
   }
 ]

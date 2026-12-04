@@ -9,53 +9,146 @@ async function client(page: Page, id: string) {
   return frame;
 }
 
-test('coffee supports browsing, saved items, bag edits, delivery, tracking and ordering again', async ({
+test('Moonhacker opens first as a phone and keeps a custom café bag while visiting other screens', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  const app = await client(page, 'coffee');
-  const shop = app.getByRole('navigation');
-  const dialog = app.getByRole('dialog');
-  await app.locator('.bean-open').filter({ hasText: '赤霞' }).click();
-  await dialog.getByRole('button', { name: '收藏此咖啡' }).click();
-  await dialog.getByRole('button', { name: '加入购物车', exact: false }).click();
-  await shop.getByRole('button', { name: '我的' }).click();
-  await expect(app.locator('.bean-card')).toHaveCount(1);
-  await expect(app.locator('.bean-card')).toContainText('赤霞');
-  await shop.getByRole('button', { name: '订单' }).click();
-  await expect(app.locator('.coffee-empty')).toBeVisible();
-  await shop.getByRole('button', { name: '购物车' }).click();
-  await app.locator('.bag-product').click();
-  await dialog.getByRole('button', { name: '12 oz' }).click();
-  await dialog.getByRole('button', { name: '冰饮' }).click();
-  await dialog.getByRole('button', { name: '增加数量' }).click();
-  await dialog.getByRole('button', { name: /保存修改/ }).click();
-  await app.getByRole('button', { name: '继续逛' }).click();
-  await app.locator('.bean-open').filter({ hasText: '林野' }).click();
-  await dialog.getByRole('button', { name: /加入购物车/ }).click();
-  await shop.getByRole('button', { name: '购物车' }).click();
-  await expect(app.locator('.bag-line')).toHaveCount(2);
-  await expect(app.locator('.coffee-total')).toContainText('¥168');
-  await app.getByRole('button', { name: '去结算' }).click();
-  await dialog.getByRole('button', { name: '外送' }).click();
-  await dialog.getByLabel('送达地址').fill('武康路 56 号');
+  await page.goto('/demo/');
+  await expect(page.locator('[data-client]').first()).toHaveAttribute('data-client', 'coffee');
+  await expect(page.locator('[data-client-recipe]')).toHaveAttribute('href', /flavor=paper&finish=leather/);
+  const app = page.frameLocator('iframe[data-client-frame]'),
+    nav = app.getByRole('navigation'),
+    dialog = app.getByRole('dialog');
+  await expect(app.getByRole('heading', { name: /月黑客/ })).toBeVisible();
+  await app.getByRole('button', { name: /到店自提/ }).click();
+  await app.getByRole('button', { name: /切换门店/ }).click();
+  await dialog.getByRole('button', { name: /愚园路店/ }).click();
+  await app.getByLabel('搜索商品').fill('拿铁');
+  await app
+    .locator('.product-row')
+    .filter({ has: app.getByText('拿铁', { exact: true }) })
+    .click();
+  await dialog.getByRole('button', { name: '收藏商品' }).click();
+  await dialog.getByRole('button', { name: '冰饮', exact: true }).click();
+  await dialog.getByRole('button', { name: '加一份浓缩 +¥4' }).click();
+  await dialog.getByRole('button', { name: /加入购物车.*37/ }).click();
+  await nav.getByRole('button', { name: '我的' }).click();
+  await app.getByRole('button', { name: /我的收藏/ }).click();
+  await expect(dialog.locator('.product-row')).toContainText('拿铁');
   await dialog.getByRole('button', { name: '关闭' }).click();
-  await page.locator('[data-client="mail"]').click();
-  await page.locator('[data-client="coffee"]').click();
-  await shop.getByRole('button', { name: '购物车' }).click();
-  await app.getByRole('button', { name: '去结算' }).click();
-  await expect(dialog.getByLabel('送达地址')).toHaveValue('武康路 56 号');
-  await dialog.getByRole('button', { name: /确认下单.*174/ }).click();
-  await expect(dialog).toContainText('12 oz / 冰饮 ×2');
-  await dialog.getByRole('button', { name: '模拟店员更新进度' }).click();
-  await dialog.getByRole('button', { name: '模拟店员更新进度' }).click();
-  await dialog.getByRole('button', { name: '确认收货' }).click();
-  await dialog.getByRole('button', { name: '查看我的护照' }).click();
-  await expect(app.locator('.passport')).toContainText('3 杯已取 · 2 / 3');
+  await nav.getByRole('button', { name: '商城' }).click();
+  await app.getByRole('button', { name: /^购物车 · 1$/ }).click();
+  await app.locator('.bag-edit').click();
+  await dialog.getByRole('button', { name: '增加数量' }).click();
+  await dialog.getByRole('button', { name: /保存规格.*74/ }).click();
+  await app.getByRole('button', { name: /去结算/ }).click();
+  await dialog.getByRole('button', { name: '外送到家' }).click();
+  await dialog.getByLabel('送达地址').fill('愚园路 88 号');
+  await dialog.getByRole('button', { name: '关闭' }).click();
   await page.reload();
-  await shop.getByRole('button', { name: '订单' }).click();
+  await app.getByRole('button', { name: /^购物车 · 2$/ }).click();
+  await app.getByRole('button', { name: /去结算/ }).click();
+  await expect(dialog.getByLabel('送达地址')).toHaveValue('愚园路 88 号');
+  await dialog.getByRole('checkbox').check();
+  await dialog.getByRole('button', { name: /确认下单.*75/ }).click();
+  await expect(dialog).toContainText('加一份浓缩');
+  await dialog.getByRole('button', { name: '模拟商家更新进度' }).click();
+  await dialog.getByRole('button', { name: '模拟商家更新进度' }).click();
+  await dialog.getByRole('button', { name: '确认收货' }).click();
+  await dialog.getByRole('button', { name: '申请电子票据' }).click();
+  await dialog.getByLabel('票据抬头').fill('月度咖啡');
+  await dialog.getByRole('button', { name: '生成演示票据' }).click();
+  await expect(dialog).toContainText('月度咖啡');
+  await dialog.getByRole('button', { name: '关闭' }).click();
   await app.getByRole('button', { name: '再来一单' }).click();
-  await expect(app.locator('.coffee-total')).toContainText('¥168');
+  await expect(app.locator('.bag-line')).toContainText('¥74');
+});
+
+test('Moonhacker merchandise, digital gifts and café payment use separate fulfilment and one wallet', async ({
+  page,
+}) => {
+  const app = await client(page, 'coffee'),
+    nav = app.getByRole('navigation'),
+    dialog = app.getByRole('dialog');
+  const bounds = await app.locator('.moon-phone').boundingBox();
+  expect(bounds!.width).toBeLessThanOrEqual(414);
+  await nav.getByRole('button', { name: '商城' }).click();
+  await app.locator('.shop-feature').click();
+  await dialog.getByRole('button', { name: /加入购物车.*128/ }).click();
+  await app.getByRole('button', { name: '礼卡券包' }).click();
+  await app.locator('.product-row').filter({ hasText: '月光电子礼卡' }).click();
+  await dialog.getByRole('button', { name: '¥100', exact: true }).click();
+  await dialog.getByRole('button', { name: /加入购物车.*100/ }).click();
+  await app.getByRole('button', { name: /^购物车 · 2$/ }).click();
+  await app.getByRole('button', { name: /电子礼品/ }).click();
+  await app.getByRole('button', { name: /去结算/ }).click();
+  await dialog.getByRole('button', { name: /确认下单.*100/ }).click();
+  await expect(dialog).toContainText('已发放');
+  await dialog.getByRole('button', { name: '关闭' }).click();
+  await nav.getByRole('button', { name: '我的' }).click();
+  await expect(app.locator('.asset-grid')).toContainText('¥100');
+  await app.getByRole('button', { name: /^购物车 · 1$/ }).click();
+  await app.getByRole('button', { name: /去结算/ }).click();
+  await dialog.getByLabel('送达地址').fill('武康路 11 号');
+  await dialog.getByRole('button', { name: /确认下单.*128/ }).click();
+  await expect(dialog).toContainText('运输中');
+  await dialog.getByRole('button', { name: '关闭' }).click();
+  await nav.getByRole('button', { name: '首页' }).click();
+  await app.locator('.moon-hero').click();
+  await dialog.getByRole('button', { name: /加入购物车.*38/ }).click();
+  await app.getByRole('button', { name: /^购物车 · 1$/ }).click();
+  await app.getByRole('button', { name: /去结算/ }).click();
+  await dialog.getByLabel('支付方式').selectOption('wallet');
+  await dialog.getByRole('checkbox').check();
+  await dialog.getByRole('button', { name: /确认下单.*33/ }).click();
+  await expect(dialog.locator('.pickup-number')).toContainText('M');
+  await dialog.getByRole('button', { name: '取消订单', exact: true }).click();
+  await dialog.getByRole('button', { name: '确认取消订单' }).click();
+  await expect(dialog).toContainText('已取消');
+  await dialog.getByRole('button', { name: '关闭' }).click();
+  await nav.getByRole('button', { name: '我的' }).click();
+  await expect(app.locator('.asset-grid')).toContainText('¥100');
+  await expect(app.locator('.asset-grid button').last()).toContainText('1');
+});
+
+test('Moonhacker preserves earlier pour-over receipts, cart variants and member stamps', async ({ page }) => {
+  await page.addInitScript(() => {
+    const line = { id: 'dusk', qty: 2, temp: 'iced', size: 12, key: 'dusk/12/iced' };
+    localStorage.setItem(
+      'icen.examples.v1.coffee.account',
+      JSON.stringify({
+        cart: [line],
+        orders: [
+          {
+            id: 'previous',
+            ticket: '024',
+            date: '2026-11-01T08:00:00Z',
+            phase: 3,
+            total: 120,
+            delivery: 'pickup',
+            address: '',
+            lines: [{ ...line, price: 60 }],
+          },
+        ],
+        favourites: ['dusk'],
+        address: '',
+        delivery: 'pickup',
+      }),
+    );
+  });
+  const app = await client(page, 'coffee'),
+    nav = app.getByRole('navigation'),
+    dialog = app.getByRole('dialog');
+  await app.getByRole('button', { name: /^购物车 · 2$/ }).click();
+  await expect(app.locator('.bag-line')).toContainText('12 oz · 冰饮');
+  await nav.getByRole('button', { name: '我的' }).click();
+  await app.getByRole('button', { name: '咖啡护照' }).click();
+  await expect(dialog).toContainText('1/3');
+  await dialog.getByRole('button', { name: '关闭' }).click();
+  await nav.getByRole('button', { name: '订单' }).click();
+  await app.getByRole('button', { name: '再来一单' }).click();
+  await expect(app.locator('.bag-line')).toHaveCount(1);
+  await expect(app.locator('.bag-line')).toContainText('¥240');
 });
 
 test('MES inspection, bounded production reporting and shift history share the same work order', async ({
