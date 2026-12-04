@@ -47,6 +47,7 @@
 
 import { revealPopoverItem, applyPanelSizing, readPanelSizing } from './popover';
 import { emitIcen } from './events';
+import { preservePortalFlavor } from '../internal/flavor-portal';
 /* emitMenuSelect（菜单选中统一事件）与 FOCUSABLE（焦点陷阱选择器）收敛为
    context-menu / modal 的唯一定义点，此处 import 复用（消除三份逐字拷贝） */
 import { emitMenuSelect } from './context-menu';
@@ -84,6 +85,14 @@ let teardown: (() => void) | null = null;
 /* 退场结算（backdrop 的 hidden 延迟到淡出落定；焦点/滚动锁/事件立即结算） */
 let closingState: { id: string; backdrop: HTMLElement; timer: number; onEnd: (event: Event) => void } | null = null;
 const CP_EXIT_FALLBACK_MS = 240;
+// Palettes stay under body between openings. Read the authored scope again on each open.
+const paletteHosts = new WeakMap<HTMLElement, HTMLElement>();
+const paletteFinishes = new WeakMap<HTMLElement, () => void>();
+
+function clearPaletteFlavor(backdrop: HTMLElement): void {
+  paletteFinishes.get(backdrop)?.();
+  paletteFinishes.delete(backdrop);
+}
 
 /* 编程条目运行时登记：DOM → 命令定义（供自定义过滤）+ 防与 Enter/点击路径双派 menu-select */
 const programmaticCommands = new WeakMap<HTMLElement, CommandPaletteCommand>();
@@ -248,7 +257,15 @@ export function openCommandPalette(id: string, opts?: CommandPaletteOpenOptions)
   /* backdrop 首开 portal 到 body 后不再还原原位：palette 是单例 backdrop，
      常驻 body 让重开免重建/免回流；与 popover 的 placeholder 还原是两种策略——
      popover 面板多实例、需归还原宿主，palette 无此需求 */
-  if (backdrop.parentElement !== document.body) document.body.appendChild(backdrop);
+  clearPaletteFlavor(backdrop);
+  const host = backdrop.parentElement;
+  if (host && host !== document.body) paletteHosts.set(backdrop, host);
+  const origin = paletteHosts.get(backdrop);
+  const trigger = document.activeElement?.closest('[data-icen-command-palette-open]');
+  const anchor = origin?.isConnected ? origin : trigger?.getAttribute('data-icen-command-palette-open') === id ? trigger : undefined;
+  const restore = preservePortalFlavor(backdrop, anchor);
+  if (restore) paletteFinishes.set(backdrop, restore);
+  if (host !== document.body) document.body.appendChild(backdrop);
 
   restoreFocusTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   openId = id;
@@ -259,7 +276,10 @@ export function openCommandPalette(id: string, opts?: CommandPaletteOpenOptions)
     delete closingState.backdrop.dataset.icenState;
     /* 换开另一块 backdrop 时，被中断退场的那块必须立即落定 hidden，
        否则 finalize 被取消后它会以全屏遮罩形态滞留页面并吞掉下一次点击 */
-    if (closingState.backdrop !== backdrop) closingState.backdrop.hidden = true;
+    if (closingState.backdrop !== backdrop) {
+      closingState.backdrop.hidden = true;
+      clearPaletteFlavor(closingState.backdrop);
+    }
     closingState = null;
   }
   backdrop.hidden = false;
@@ -363,6 +383,7 @@ export function closeCommandPalette(id: string, opts?: { immediate?: boolean }):
   const calm = opts?.immediate || (typeof window.matchMedia === 'function'
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (calm || !backdrop.isConnected) {
+    clearPaletteFlavor(backdrop);
     backdrop.hidden = true;
     return;
   }
@@ -373,6 +394,7 @@ export function closeCommandPalette(id: string, opts?: { immediate?: boolean }):
     backdrop.removeEventListener('transitionend', closingState.onEnd);
     closingState = null;
     delete backdrop.dataset.icenState;
+    clearPaletteFlavor(backdrop);
     backdrop.hidden = true;
   };
   const onEnd = (event: Event): void => {

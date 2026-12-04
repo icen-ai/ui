@@ -37,4 +37,11 @@ export const flavorCopy: Record<string,string> = {
   '风味属于下一版本能力，本站先行预览；当前 npm 0.11.2 尚不包含风味 API。':'Preview of the next release. The current npm version 0.11.2 does not include the flavor API.',
   '跟随全站':'Site default', '浓度':'Strength', '调配风味':'Flavor studio', '预览风味':'Preview flavor', '预览风味浓度':'Preview flavor strength',
   '同一组件，不同风味。':'One component, different materials.', '进入调配台':'Open the studio',
+  '上传图标的底座带柔光，拖入高亮和文件预览各自清晰。': 'The upload icon has a soft finish. The drop target and file previews keep their own cues.',
+  '当前页码像一枚按键，翻页时饰面随它移动。': 'The current page carries a keycap finish that moves with the selection.',
+  '进行中的步骤沿圆点边缘反光，完成标记与错误色独立呈现。': 'A highlight follows the rim of the current step. Completion and error indicators keep their own colors.',
+  '快捷键提示栏承载轻量底纹，搜索和命令列表留出干净的阅读区。': 'The shortcut footer carries a light grain beneath the search field and command list.',
+  '工具图标的底座带窄高光，执行状态、审批和输出沿用各自的语义。': 'A narrow highlight picks out the tool icon. Status, approval and output retain their own semantics.',
+  '可访问来源的卡边像索引签，受限来源保留权限标记。': 'Accessible sources have an index-tab rim. Restricted sources retain their permission indicators.',
+  '菜单标题承载轻量底纹，命令和快捷键保留清晰的对齐。': 'The menu header carries a light grain above the aligned commands and shortcuts.',
 };

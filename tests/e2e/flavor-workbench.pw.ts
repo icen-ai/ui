@@ -98,3 +98,36 @@ test('the component preview carries its local blend through the popover portal',
   await expect(page.locator('.demo-stage #popover-demo-panel')).toBeHidden();
   await expect(page.locator('.demo-stage #popover-demo-panel')).not.toHaveAttribute('data-icen-flavor-finish', 'liquid');
 });
+
+test('working surfaces carry the finish alongside clear state and content', async ({ page }) => {
+  const cases = [
+    ['upload', '.icen-upload-icon', '.icen-upload-title'],
+    ['pagination', '.icen-page-btn.is-active', '.icen-page-btn:not(.is-active)'],
+    ['steps', '.icen-step--process .icen-step-dot', '.icen-step--wait .icen-step-dot'],
+    ['ai-tool-call', '.icen-ai-tool-head > .icen-ai-item-icon', '.icen-ai-tool-io-content'],
+    ['kb-sources', '.icen-kb-source:not(.is-restricted)', '.icen-kb-source.is-restricted'],
+  ];
+  for (const [slug, coated, clear] of cases) {
+    await page.goto(`/components/${slug}/`);
+    await page.locator('[data-flavor-select]').selectOption('metal');
+    const stage = page.locator('.demo-stage');
+    await expect(stage.locator(coated).first()).toHaveCSS('content', '""', { pseudo: 'before' });
+    await expect(stage.locator(clear).first()).toHaveCSS('content', 'none', { pseudo: 'before' });
+  }
+});
+
+test('reopening a command palette reads the current local recipe', async ({ page }) => {
+  await page.goto('/components/command-palette/');
+  const backdrop = page.locator('body > [data-icen-command-palette="demo-cp"]');
+  for (const recipe of ['wood', 'liquid']) {
+    await page.locator('[data-flavor-select]').selectOption(recipe);
+    await page.locator('[data-flavor-finish]').selectOption('metal');
+    await page.locator('[data-icen-command-palette-open="demo-cp"]').click();
+    await expect(backdrop).toHaveAttribute('data-icen-flavor', recipe);
+    await expect(backdrop).toHaveAttribute('data-icen-flavor-finish', 'metal');
+    await expect(backdrop.locator('.icen-command-palette-foot')).toHaveCSS('content', '""', { pseudo: 'before' });
+    await page.keyboard.press('Escape');
+    await expect(backdrop).toBeHidden();
+    await expect(backdrop).not.toHaveAttribute('data-icen-flavor', recipe);
+  }
+});
