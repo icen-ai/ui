@@ -1,3 +1,4 @@
+import axe from 'axe-core';
 import { expect, test, type Page } from '@playwright/test';
 
 async function client(page: Page, id: string) {
@@ -270,4 +271,28 @@ test('all six clients fit a 320px phone and provide a matching standalone source
     expect((await zip.body()).subarray(0, 4).toString('hex')).toBe('504b0304');
   }
   expect(errors).toEqual([]);
+});
+
+test('standalone applications retain accessible names and contrast in light and dark modes', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  for (const id of ['mail', 'music', 'assistant', 'mes', 'plm', 'coffee']) {
+    await page.goto('/clients/apps/' + id + '/');
+    await expect(page.locator('#root > div')).toBeVisible();
+    await page.addScriptTag({ content: axe.source });
+    for (const dark of [false, true]) {
+      const violations = await page.evaluate(async (dark) => {
+        if (dark) document.documentElement.setAttribute('data-icen-theme', 'dark');
+        const result = await (window as any).axe.run(document, {
+          runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'],
+        });
+        return result.violations.map((v: { id: string; nodes: { target: string[] }[] }) => [
+          v.id,
+          v.nodes.map((n) => n.target),
+        ]);
+      }, dark);
+      expect(violations, id + (dark ? ' dark' : ' light')).toEqual([]);
+    }
+  }
 });

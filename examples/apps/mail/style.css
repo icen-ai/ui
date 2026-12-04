@@ -202,7 +202,7 @@
     600 11px ui-monospace,
     monospace;
   letter-spacing: 0.06em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .letter h2 {
   font-family: Georgia, 'Songti SC', serif;
@@ -289,7 +289,7 @@
   padding: 6px 12px;
 }
 .post-reader .icon-button[aria-pressed='true'] {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--tint);
 }
 @media (max-width: 880px) and (min-width: 681px) {

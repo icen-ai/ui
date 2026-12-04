@@ -124,7 +124,7 @@
   font-size: 13px;
 }
 .prompt-grid svg {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .composer-wrap {
   padding: 10px max(20px, calc((100% - 685px) / 2)) 15px;
@@ -156,7 +156,7 @@
   max-width: 88%;
 }
 .turn > b {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 12px;
 }
 .turn p,

@@ -7,11 +7,13 @@
   --line: #dedfd8;
   --soft: #f0f1eb;
   --accent: #486148;
+  --accent-text: var(--accent);
   --on-accent: white;
   --tint: #e7eddf;
 }
 :root[data-icen-theme='dark'] {
   color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent), white 54%);
   --canvas: #191c1b;
   --panel: #232725;
   --ink: #f2f2ed;

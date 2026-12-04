@@ -205,7 +205,7 @@
   font:
     650 13px ui-monospace,
     monospace;
-  color: var(--accent);
+  color: var(--accent-text);
   padding: 0;
 }
 .order-panel td small {

@@ -329,7 +329,7 @@
   font-size: 12px;
 }
 .brew-steps [data-done='true'] {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 650;
 }
 @media (max-width: 700px) {
