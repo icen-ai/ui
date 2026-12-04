@@ -413,6 +413,10 @@ html[lang^='en'] .demo-gallery .demo-zh { display: none; }
 .writing-grid { display: grid; gap: 0; grid-template-columns: minmax(190px, .8fr) minmax(0, 1.7fr); }
 .writing-grid > section { grid-column: auto; grid-row: auto; margin: 0; padding: clamp(16px,3vw,40px); border-radius: 3px; }
 .writing-grid > .writing-calendar { background: #ebdfc3; border-inline-end: 4px double #b7a383; }
+.writing-profile { display: flex; align-items: center; gap: 10px; margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--demo-line); color: var(--demo-ink); }
+.writing-profile h2 { font: 600 17px/1.35 var(--demo-serif); }
+.writing-profile > div > span { font-size: 11px; color: var(--demo-muted); }
+.writing-avatar { display: inline-flex; }
 .writing-grid > .writing-notebook { background: #fcf4df; box-shadow: inset 12px 0 15px -14px #795b37, 3px 4px #ded0b0; }
 .writing-notebook textarea { width: 100%; border: 0; border-radius: 0; padding: 0; font: 16px/2 var(--demo-serif); color: var(--demo-ink); background: repeating-linear-gradient(transparent 0 31px, #bdae8b77 31px 32px); }
 .writing-notebook .demo-text-button { margin-block: 12px; }

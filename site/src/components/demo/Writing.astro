@@ -1,11 +1,17 @@
 ---
 import T from './Text.astro';
+import BrandMark from '../BrandMark.astro';
 import I from './Icon.astro';
 ---
 <article class="demo-canvas writing-app" data-writing>
   <header class="writing-header"><h2><T zh="日用手记" en="Daybook"/></h2><button class="demo-button" type="button" data-writing-new><I name="edit" size={15}/><T zh="写手记" en="Write an entry"/></button></header>
   <div class="writing-grid">
-  <section class="writing-calendar" data-icen-flavor-surface="cover"><header><strong data-calendar-title>2026 · 11</strong><div><button type="button" class="demo-icon-button" data-calendar-prev aria-label="上个月 / Previous month"><I name="chevron-left" size={16}/></button><button type="button" class="demo-text-button" data-calendar-today><T zh="今天" en="Today"/></button><button type="button" class="demo-icon-button" data-calendar-next aria-label="下个月 / Next month"><I name="chevron-right" size={16}/></button></div></header><div class="writing-weekdays">{['M','T','W','T','F','S','S'].map(d=><span>{d}</span>)}</div><div class="writing-days" data-calendar-days></div><p data-calendar-note>2026-11-10</p></section>
+  <section class="writing-calendar" data-icen-flavor-surface="cover"><header><strong data-calendar-title>2026 · 11</strong><div><button type="button" class="demo-icon-button" data-calendar-prev aria-label="上个月 / Previous month"><I name="chevron-left" size={16}/></button><button type="button" class="demo-text-button" data-calendar-today><T zh="今天" en="Today"/></button><button type="button" class="demo-icon-button" data-calendar-next aria-label="下个月 / Next month"><I name="chevron-right" size={16}/></button></div></header><div class="writing-weekdays">{['M','T','W','T','F','S','S'].map(d=><span>{d}</span>)}</div><div class="writing-days" data-calendar-days></div><p data-calendar-note>2026-11-10</p>
+    <aside class="writing-profile" aria-labelledby="daybook-author">
+      <span class="writing-avatar" aria-hidden="true"><BrandMark size={28}/></span>
+      <div><span><T zh="手记作者" en="Journal author"/></span><h2 id="daybook-author"><T zh="贝叶诗" en="Bayes"/></h2></div>
+    </aside>
+  </section>
   <section class="writing-notebook" data-icen-flavor-surface="cover"><header><div><span><I name="edit" size={16}/><T zh="留下一点想法" en="Leave a little thought"/></span><h3 data-writing-heading><T zh="今天，有什么值得记住？" en="What is worth remembering today?"/></h3></div><span class="writing-word-count" data-writing-count>0</span></header><label class="icen-sr-only" for="demo-journal">手记 / Journal</label><textarea id="demo-journal" rows="8" placeholder="也许是一阵风，一句话，或者刚刚冒出来的好主意。" maxlength="5000"></textarea><button type="button" class="demo-text-button" data-writing-prompt><I name="sun" size={15}/> <T zh="换个写作题目" en="Try a writing prompt"/></button><footer><span data-writing-status role="status"><T zh="手记只保存在当前浏览器。" en="Your note stays in this browser."/></span><button type="button" class="demo-button demo-button-accent" data-writing-save><T zh="收好这一页" en="Keep this page"/><I name="arrow-right" size={14}/></button></footer></section>
   </div>
 </article>
