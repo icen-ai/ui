@@ -41,6 +41,7 @@ import {
   dispatchDue,
   fetchSample,
   restoreScheduled,
+  undoSend,
   finishAuto,
 } from './mailbox';
 import { Compose } from './Compose';
@@ -110,10 +111,14 @@ function App() {
   const source =
     folder === 'drafts' && !globalSearch
       ? drafts
-      : pool.filter((m) => (globalSearch ? !isPrivateFolder(m.folder) : inFolder(m, folder)));
+      : globalSearch
+        ? [...pool.filter((m) => !isPrivateFolder(m.folder)), ...drafts]
+        : pool.filter((m) => inFolder(m, folder));
   const filtered = source.filter(
     (m) =>
-      matches(m) && (filter === 'all' || (filter === 'unread' ? !m.read && m.folder : !!m.files?.length)),
+      matches(m) &&
+      (filter === 'all' ||
+        (filter === 'unread' ? (!m.read || (selected === m.id && mobile)) && m.folder : !!m.files?.length)),
   );
   const visible =
     (folder === 'drafts' || folder === 'outbox') && !globalSearch
@@ -124,8 +129,8 @@ function App() {
   const isDraft = (m) => state.drafts.some((d) => d.id === m.id);
   const accountId = account === 'all' ? 'studio' : account;
   const chosen = visible.filter((m) => checked.includes(m.id));
-  function message(text, undo = null) {
-    notify({ text, undo });
+  function message(text, undo = null, label = t('撤销', 'Undo')) {
+    notify({ text, undo, label });
   }
   useEffect(() => {
     if (!feedback) return;
@@ -200,7 +205,7 @@ function App() {
       edit(m.id);
       return;
     }
-    if (!m.read && filter !== 'unread')
+    if (!m.read)
       update((s) => ({ ...s, messages: s.messages.map((v) => (v.id === m.id ? { ...v, read: true } : v)) }));
     detail(true);
   }
@@ -440,7 +445,7 @@ function App() {
               icon={ListChecks}
               label={t('批量选择', 'Select messages')}
               aria-pressed={selecting}
-              disabled={folder === 'drafts' || folder === 'outbox'}
+              disabled={globalSearch || folder === 'drafts' || folder === 'outbox'}
               onClick={() => {
                 multi(!selecting);
                 check([]);
@@ -458,7 +463,15 @@ function App() {
           </div>
           {q && (
             <label className="global-search">
-              <input type="checkbox" checked={every} onChange={(e) => searchEvery(e.target.checked)} />
+              <input
+                type="checkbox"
+                checked={every}
+                onChange={(e) => {
+                  searchEvery(e.target.checked);
+                  multi(false);
+                  check([]);
+                }}
+              />
               {t('搜索所有文件夹', 'Search all folders')}
             </label>
           )}
@@ -597,11 +610,15 @@ function App() {
             <Button
               icon={RotateCcw}
               onClick={() => {
-                feedback.undo();
-                message(t('已撤销', 'Undone'));
+                const changed = feedback.undo();
+                message(
+                  changed === false
+                    ? t('收件方已打开或撤销时间已过', 'Already opened or undo window expired')
+                    : t('已撤销', 'Undone'),
+                );
               }}
             >
-              {t('撤销', 'Undo')}
+              {feedback.label}
             </Button>
           )}
           <IconButton icon={X} label={t('关闭提示', 'Dismiss notification')} onClick={() => notify(null)} />
@@ -615,9 +632,26 @@ function App() {
           onClose={() => {
             edit(null);
           }}
-          onDone={(later) => {
+          onDone={(later, draft) => {
             edit(null);
-            message(later ? t('已加入待发送', 'Scheduled in Outbox') : t('已存入已发送', 'Saved in Sent'));
+            if (later) {
+              message(t('已加入待发送', 'Scheduled in Outbox'));
+              return;
+            }
+            message(
+              t('已存入已发送', 'Saved in Sent'),
+              () => {
+                let restored = false;
+                update((s) => {
+                  const next = undoSend(s, draft);
+                  restored = next !== s;
+                  return next;
+                });
+                if (restored) edit(draft.id);
+                return restored;
+              },
+              t('撤销发送', 'Undo send'),
+            );
           }}
         />
       )}

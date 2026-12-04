@@ -10,12 +10,13 @@ import {
 import { proof, statement, removeFiles } from './attachments';
 import { replyText } from './assistant';
 const storageKey = 'icen.examples.v2.mail.workspace';
-const blankDraft = { to: '', cc: '', bcc: '', subject: '', body: '', files: [], replyTo: null };
+const blankDraft = { marks: [], to: '', cc: '', bcc: '', subject: '', body: '', files: [], replyTo: null };
 const uid = () => crypto.randomUUID();
 export const localize = (x, t) => (Array.isArray(x) ? t(...x) : x || '');
 export const addresses = (v = '') => [
   ...new Set(
     v
+      .replace(/(?:^|[,;，；])\s*[^,;，；<>]*<([^<>]+)>/g, ',$1')
       .split(/[;,，；\s]+/)
       .map((s) => s.trim().toLowerCase())
       .filter(Boolean),
@@ -43,7 +44,7 @@ function seeded(m, index) {
     ...m,
     account,
     thread: m.replyTo || m.id,
-    stamp: stamp.getTime() - index,
+    stamp: stamp.getTime() + index,
     outgoing,
     from: outgoing ? '贝叶诗' : m.from,
     email: outgoing ? self : m.email,
@@ -55,7 +56,13 @@ function seeded(m, index) {
 }
 function initial() {
   const saved = read(storageKey, null);
-  if (saved?.version === 2) return saved;
+  if (saved?.version === 2) {
+    const refresh = (m) => ({
+      ...m,
+      files: (m.files || []).map((f) => (f.id === 'proof' ? proof : f.id === 'statement' ? statement : f)),
+    });
+    return { ...saved, messages: saved.messages.map(refresh), drafts: saved.drafts.map(refresh) };
+  }
   const old = read('icen.examples.v1.mail.messages', initialMessages);
   const drafts = read('icen.examples.v1.mail.drafts', []);
   return {
@@ -80,18 +87,27 @@ const listeners = new Set();
 function notify() {
   listeners.forEach((fn) => fn());
 }
-window.addEventListener('storage', (e) => {
-  if (e.key === storageKey && e.newValue) {
-    try {
-      const next = JSON.parse(e.newValue);
-      if (next.version === 2) {
-        state = next;
-        notify();
-      }
-    } catch {
-      /* Ignore malformed storage events. */
-    }
+let storedSnapshot;
+try {
+  storedSnapshot = localStorage.getItem(storageKey);
+} catch {
+  /* Session-only storage. */
+}
+function readLatest() {
+  try {
+    const value = localStorage.getItem(storageKey);
+    if (!value || value === storedSnapshot) return false;
+    const next = JSON.parse(value);
+    if (next.version !== 2) return false;
+    state = next;
+    storedSnapshot = value;
+    return true;
+  } catch {
+    return false;
   }
+}
+window.addEventListener('storage', (event) => {
+  if (event.key === storageKey && readLatest()) notify();
 });
 function subscribe(fn) {
   listeners.add(fn);
@@ -99,12 +115,18 @@ function subscribe(fn) {
 }
 export const useMailbox = () => useSyncExternalStore(subscribe, () => state);
 export function update(fn) {
+  const refreshed = readLatest();
   const next = fn(state);
-  if (next === state) return;
+  if (next === state) {
+    if (refreshed) notify();
+    return;
+  }
   const old = state;
   state = next;
   try {
-    localStorage.setItem(storageKey, JSON.stringify(next));
+    const serialized = JSON.stringify(next);
+    localStorage.setItem(storageKey, serialized);
+    storedSnapshot = serialized;
     const attachments = (s) =>
       new Set(
         [...s.messages, ...s.drafts].flatMap((m) => (m.files || []).filter((f) => !f.url).map((f) => f.id)),
@@ -194,7 +216,7 @@ function deliver(state, draft, t, now, automatic = false) {
       outgoing: false,
       read: false,
       bcc: '',
-      cause: id,
+      cause: draft.cause || id,
     };
     next = receive(next, copy, t, now);
   }
@@ -315,4 +337,23 @@ export function sortThreads(items) {
       keys.add(k);
       return true;
     });
+}
+
+export function undoSend(state, draft, now = Date.now()) {
+  const sent = state.messages.find((m) => m.id === draft.id && m.outgoing && m.folder === 'sent');
+  if (!sent || now - sent.stamp > 8500) return state;
+  const associated = state.messages.filter((m) => m.cause === draft.id);
+  if (associated.some((m) => !m.outgoing && m.read)) return state;
+  const log = { ...state.autoLog };
+  for (const m of associated.filter((m) => !m.outgoing)) {
+    const key = m.account + '|' + m.email.toLowerCase();
+    if (log[key] === sent.stamp) delete log[key];
+  }
+  return {
+    ...state,
+    autoLog: log,
+    messages: state.messages.filter((m) => m.id !== draft.id && m.cause !== draft.id),
+    drafts: [{ ...draft, stamp: now }, ...state.drafts.filter((d) => d.id !== draft.id)],
+    pendingAuto: (state.pendingAuto || []).filter((job) => job.draft.cause !== draft.id),
+  };
 }

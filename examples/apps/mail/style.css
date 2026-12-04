@@ -1085,3 +1085,38 @@ textarea.compose-body {
     justify-content: center;
   }
 }
+.format-panel {
+  background: var(--mail-quiet);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 5px 8px;
+}
+.format-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.format-bar small,
+.mail-history summary {
+  font-size: 12px;
+  color: var(--muted);
+}
+.format-bar .icon-button {
+  width: 26px;
+  height: 26px;
+}
+.format-preview {
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.mail-history {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+}
+.mail-history summary {
+  cursor: pointer;
+}

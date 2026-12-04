@@ -39,11 +39,11 @@
       "dom": 56,
       "conformance": 3,
       "root": 2,
-      "e2e": 47
+      "e2e": 48
     },
     "cases": {
       "bun": 927,
-      "e2e": 199
+      "e2e": 206
     }
   },
   "size": {

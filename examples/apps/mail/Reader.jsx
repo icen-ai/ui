@@ -26,6 +26,7 @@ import { accountById } from './messages';
 import { fileBlob } from './attachments';
 import { replyText, summaryOf } from './assistant';
 import { Engine, useAssistant } from './Compose';
+import { RichBody } from './Formatting';
 
 export function stampLabel(stamp, t, full = false) {
   if (!stamp) return '';
@@ -140,6 +141,29 @@ export function Reader({ m, thread, folderName, act, compose, preview, back, ste
     context = source
       .map((v) => v.from + ' <' + v.email + '>\n' + val(v.subject) + '\n' + val(v.body))
       .join('\n\n');
+  function threadMessage(v) {
+    return (
+      <section className="thread-reply" key={v.id}>
+        <div className="bar">
+          <b>{v.outgoing ? t('我的回复', 'My reply') : v.from}</b>
+          <time>{stampLabel(v.stamp, t, true)}</time>
+        </div>
+        <p>
+          <RichBody text={val(v.body)} marks={v.marks} />
+        </p>
+        {v.files?.map((f) => (
+          <Attachment key={f.id} file={f} preview={preview} />
+        ))}
+      </section>
+    );
+  }
+  async function useSuggestion() {
+    const response =
+      ai.result.mode === 'summary'
+        ? await ai.run('follow', context, replyText(base, 'follow', t))
+        : ai.result.text;
+    if (response) compose(base.account, { ...replyFields(base, 'reply', t), body: response });
+  }
   function answer(mode, item = base) {
     compose(item.account, replyFields(item, mode, t));
   }
@@ -236,12 +260,16 @@ export function Reader({ m, thread, folderName, act, compose, preview, back, ste
               ))}
           </dl>
         )}
+        {source.some((v) => v.id !== m.id && v.stamp <= m.stamp) && (
+          <details className="mail-history">
+            <summary>{t('查看之前的往来', 'Earlier messages')}</summary>
+            {source.filter((v) => v.id !== m.id && v.stamp <= m.stamp).map(threadMessage)}
+          </details>
+        )}
         <div className="letter-body">
-          {val(m.body)
-            .split(/\n\s*\n/)
-            .map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
+          <p>
+            <RichBody text={val(m.body)} marks={m.marks} />
+          </p>
         </div>
         {m.files?.length > 0 && (
           <section className="attachment-list">
@@ -265,20 +293,7 @@ export function Reader({ m, thread, folderName, act, compose, preview, back, ste
           </div>
         ) : (
           <>
-            {source
-              .filter((v) => v.id !== m.id)
-              .map((v) => (
-                <section className="thread-reply" key={v.id}>
-                  <div className="bar">
-                    <b>{v.outgoing ? t('我的回复', 'My reply') : v.from}</b>
-                    <time>{stampLabel(v.stamp, t, true)}</time>
-                  </div>
-                  <p>{val(v.body)}</p>
-                  {v.files?.map((f) => (
-                    <Attachment key={f.id} file={f} preview={preview} />
-                  ))}
-                </section>
-              ))}
+            {source.filter((v) => v.id !== m.id && v.stamp > m.stamp).map(threadMessage)}
             <section className="ai-card reader-ai">
               <button
                 className="ai-launch"
@@ -318,16 +333,7 @@ export function Reader({ m, thread, folderName, act, compose, preview, back, ste
                       <p className="preserve">{ai.result.text}</p>
                       <div className="bar">
                         <Engine result={ai.result} />
-                        <Button
-                          icon={Reply}
-                          onClick={() =>
-                            compose(base.account, {
-                              ...replyFields(base, 'reply', t),
-                              body:
-                                ai.result.mode === 'summary' ? replyText(base, 'follow', t) : ai.result.text,
-                            })
-                          }
-                        >
+                        <Button icon={Reply} onClick={useSuggestion}>
                           {t('用建议写草稿', 'Use suggestion in draft')}
                         </Button>
                       </div>

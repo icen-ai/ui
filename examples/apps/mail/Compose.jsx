@@ -1,10 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, Paperclip, Sparkles, Check, Trash2, X, Clock3, BookUser, RotateCcw } from 'lucide-react';
+import { Send, Paperclip, Sparkles, Check, Trash2, X, Clock3, BookUser, RotateCcw, Type } from 'lucide-react';
 import { Button, IconButton, Dialog, useText } from '@shared/ui.jsx';
 import { accounts } from './messages';
 import { update, sendDraft, validAddress, addresses } from './mailbox';
 import { attach } from './attachments';
 import { assist, editText } from './assistant';
+import { Formatting, adjustedMarks } from './Formatting';
 
 export function useAssistant() {
   const t = useText(),
@@ -25,12 +26,22 @@ export function useAssistant() {
         mode,
         source,
         fallback,
-        language: t('zh', 'en'),
+        language: ['formal', 'brief', 'correct'].includes(mode)
+          ? /[\u3400-\u9fff]/.test(source)
+            ? 'zh'
+            : 'en'
+          : t('zh', 'en'),
         signal: controller.signal,
       });
-      if (!controller.signal.aborted) setResult({ ...out, mode });
+      if (!controller.signal.aborted) {
+        setResult({ ...out, mode });
+        return out.text;
+      }
     } catch {
-      if (!controller.signal.aborted) setResult({ text: fallback, engine: 'offline', error: true, mode });
+      if (!controller.signal.aborted) {
+        setResult({ text: fallback, engine: 'offline', error: true, mode });
+        return fallback;
+      }
     }
   }
   return { result, run, reset };
@@ -54,6 +65,7 @@ export function Compose({ draft: d, mail, onClose, onDone }) {
     [extra, setExtra] = useState(!!(d.cc || d.bcc)),
     [pick, setPick] = useState(''),
     [tools, setTools] = useState(false),
+    [formatting, setFormatting] = useState(false),
     [scheduled, schedule] = useState(false),
     [when, setWhen] = useState(''),
     [error, setError] = useState(''),
@@ -96,7 +108,7 @@ export function Compose({ draft: d, mail, onClose, onDone }) {
       return;
     }
     update((s) => sendDraft(s, d.id, t, stamp));
-    onDone(scheduled);
+    onDone(scheduled, d);
   }
   async function upload(e) {
     const files = Array.from(e.target.files || []);
@@ -124,7 +136,7 @@ export function Compose({ draft: d, mail, onClose, onDone }) {
   function editBody(body) {
     ai.reset();
     setPrevious(null);
-    patch({ body });
+    patch({ body, marks: adjustedMarks(d.body, body, d.marks) });
   }
   return (
     <Dialog title={t('撰写邮件', 'Compose message')} onClose={close}>
@@ -160,6 +172,7 @@ export function Compose({ draft: d, mail, onClose, onDone }) {
               <label htmlFor={'recipient-' + k}>{label}</label>
               <input
                 id={'recipient-' + k}
+                list="postroom-recipients"
                 autoComplete="off"
                 inputMode="email"
                 value={d[k]}
@@ -201,6 +214,13 @@ export function Compose({ draft: d, mail, onClose, onDone }) {
             ))}
           </div>
         )}
+        <datalist id="postroom-recipients">
+          {mail.contacts.map((c) => (
+            <option key={c.email} value={c.email}>
+              {c.name}
+            </option>
+          ))}
+        </datalist>
         <label className="compose-line compose-subject">
           <span>{t('主题', 'Subject')}</span>
           <input
@@ -218,7 +238,14 @@ export function Compose({ draft: d, mail, onClose, onDone }) {
           onChange={(e) => editBody(e.target.value)}
           placeholder={t('开始写信…', 'Write your message…')}
         />
+        {formatting && <Formatting draft={d} editor={bodyBox} patch={patch} />}
         <div className="compose-tools">
+          <IconButton
+            icon={Type}
+            label={t('排版格式', 'Text formatting')}
+            aria-expanded={formatting}
+            onClick={() => setFormatting(!formatting)}
+          />
           <Button
             icon={Sparkles}
             className="assistant-toggle"
@@ -288,8 +315,8 @@ export function Compose({ draft: d, mail, onClose, onDone }) {
                   <Engine result={ai.result} />
                   <Button
                     onClick={() => {
-                      setPrevious(d.body);
-                      patch({ body: ai.result.text });
+                      setPrevious({ body: d.body, marks: d.marks || [] });
+                      patch({ body: ai.result.text, marks: adjustedMarks(d.body, ai.result.text, d.marks) });
                       ai.reset();
                     }}
                   >
@@ -302,7 +329,7 @@ export function Compose({ draft: d, mail, onClose, onDone }) {
               <Button
                 icon={RotateCcw}
                 onClick={() => {
-                  patch({ body: previous });
+                  patch(previous);
                   setPrevious(null);
                   ai.reset();
                 }}

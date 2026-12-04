@@ -97,6 +97,9 @@ export function editText(input, mode, t) {
         .replace(/在这个时间点/g, '目前')
         .replace(/进行确认/g, '确认')
         .replace(/进行核对/g, '核对')
+        .replace(/在此与您同步一下/g, '同步')
+        .replace(/我这边会/g, '我会')
+        .replace(/以便于/g, '以便')
         .replace(/烦请您协助/g, '请');
     if (mode === 'formal')
       value = value
@@ -104,6 +107,11 @@ export function editText(input, mode, t) {
         .replace(/你好/g, '您好')
         .replace(/麻烦你|麻烦您/g, '烦请您')
         .replace(/能不能/g, '是否可以')
+        .replace(/咱们/g, '我们')
+        .replace(/记得带上/g, '请携带')
+        .replace(/有空的话/g, '如果时间允许')
+        .replace(/给个反馈/g, '提供反馈')
+        .replace(/回我一下/g, '请回复我')
         .replace(/赶紧/g, '尽快')
         .replace(/发我(?:一下)?/g, '发给我')
         .replace(/看下|看一下/g, '审阅')
@@ -183,7 +191,7 @@ export async function assist({ mode, source, fallback, language, signal }) {
   }
   const API = globalThis.LanguageModel;
   if (
-    API &&
+    typeof API?.availability === 'function' &&
     (await API.availability({ expectedOutputs: [{ type: 'text', languages: [language] }] }).catch(
       () => null,
     )) === 'available'
