@@ -1,0 +1,280 @@
+:root,
+:root[data-icen-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #16151a;
+  --ink: #f7f4fa;
+  --muted: #b5aebd;
+  --panel: #252229;
+  --line: #3b373e;
+  --soft: #38323b;
+  --accent: #f1ccd9;
+  --on-accent: #311b29;
+  --tint: #483340;
+  --icen-token-flavor-layer: -1;
+}
+.side-a {
+  min-height: 100dvh;
+  background: var(--canvas);
+  padding-bottom: 85px;
+}
+.music-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 4%;
+  border-bottom: 1px solid var(--line);
+}
+.music-header .brand {
+  font: italic 28px Georgia;
+}
+.music-header .brand-icon {
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--canvas);
+}
+.music-header nav,
+.music-header nav button,
+.music-kicker,
+.back-disc,
+.transport,
+.volume,
+.seek {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.music-header nav button {
+  padding: 8px 12px;
+  border-radius: 30px;
+  color: var(--muted);
+}
+.music-header nav button[aria-current='true'] {
+  background: var(--soft);
+  color: var(--ink);
+}
+.music-body {
+  max-width: 1120px;
+  margin: auto;
+  padding: 20px 4%;
+}
+.release-hero {
+  min-height: 205px;
+  display: flex;
+  align-items: end;
+  background-size: cover;
+  background-position: center 46%;
+  border-radius: 12px;
+  padding: 26px;
+  color: #fff;
+}
+.release-hero h1 {
+  font:
+    italic clamp(48px, 7vw, 86px) / 1 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  margin: 7px 0;
+}
+.release-hero p,
+.station-panel p {
+  margin-bottom: 15px;
+}
+.music-kicker,
+.back-disc {
+  font-size: 12px;
+}
+.section-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 23px 0 10px;
+}
+.section-line > span {
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.record-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.record-shelf button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 8px;
+}
+.record-shelf img {
+  width: clamp(40px, 6vw, 72px);
+  aspect-ratio: 1;
+  border-radius: 3px;
+  object-fit: cover;
+}
+.record-shelf small,
+.music-track small,
+.now-playing small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.music-track,
+.track-name,
+.now-playing,
+.player,
+.queue-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.music-track {
+  border-top: 1px solid var(--line);
+  padding: 5px 0;
+}
+.track-name {
+  text-align: start;
+  flex: 1;
+  min-width: 0;
+  padding: 5px 0;
+}
+.track-name > span:first-child,
+.music-track > .mono {
+  font-size: 11px;
+  color: var(--muted);
+}
+.track-name img {
+  width: 33px;
+  height: 33px;
+  border-radius: 3px;
+}
+.music-track .icon-button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.music-track .icon-button[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.is-current .track-name b {
+  color: var(--accent);
+}
+.player {
+  position: fixed !important;
+  inset: auto 0 0;
+  z-index: 4;
+  background: #29262bee;
+  border-top: 1px solid #534951;
+  padding: 11px 4%;
+  backdrop-filter: blur(20px);
+}
+.now-playing {
+  min-width: 140px;
+}
+.now-playing img {
+  width: 42px;
+  border-radius: 4px;
+}
+.transport > .icon-button:nth-child(2) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 50%;
+}
+.seek {
+  flex: 1;
+  min-width: 0;
+}
+.seek span {
+  font:
+    10px ui-monospace,
+    monospace;
+}
+.seek input,
+.volume input {
+  width: 100%;
+  accent-color: var(--accent);
+  min-width: 0;
+}
+.volume {
+  width: 105px;
+}
+.station-panel {
+  background: linear-gradient(120deg, #423044, #262c40);
+  border-radius: 12px;
+  padding: 24px;
+}
+.station-panel h1 {
+  margin: 12px 0;
+}
+.station-panel [aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+}
+.queue-row > button:first-child {
+  flex: 1;
+  text-align: left;
+}
+.back-disc {
+  color: white;
+}
+@media (max-width: 650px) {
+  .music-header {
+    padding: 10px;
+  }
+  .music-header nav button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .music-header nav svg {
+    display: none;
+  }
+  .music-body {
+    padding: 12px;
+  }
+  .release-hero {
+    min-height: 175px;
+    padding: 18px;
+  }
+  .record-shelf {
+    gap: 7px;
+  }
+  .record-shelf button {
+    display: block;
+    padding: 5px;
+    font-size: 12px;
+  }
+  .record-shelf img {
+    width: 100%;
+    max-height: 100px;
+    object-fit: cover;
+  }
+  .record-shelf small {
+    font-size: 10px;
+  }
+  .music-track {
+    gap: 4px;
+  }
+  .player {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+    padding: 8px 12px;
+  }
+  .seek {
+    grid-column: 1/-1;
+  }
+  .volume {
+    display: none;
+  }
+  .side-a {
+    padding-bottom: 100px;
+  }
+  .music-header .brand {
+    font-size: 22px;
+  }
+  .music-header .brand-icon {
+    width: 26px;
+    height: 26px;
+  }
+}

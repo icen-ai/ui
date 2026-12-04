@@ -1,0 +1,362 @@
+:root {
+  --accent: #a84630;
+  --tint: #f3e8df;
+  --canvas: #f7f6f0;
+}
+:root[data-icen-theme='dark'] {
+  --tint: #49362e;
+  --canvas: #212320;
+}
+.postroom {
+  display: grid;
+  grid-template-columns: 166px minmax(230px, 0.78fr) minmax(320px, 1.35fr);
+  min-height: 100dvh;
+  background: var(--panel);
+}
+.post-rail {
+  background: #262c27;
+  color: #f6f4e9;
+  padding: 26px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.post-rail .brand-icon {
+  background: #e9a082;
+  color: #292621;
+}
+.post-space,
+.eyeline {
+  font:
+    600 10px/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+}
+.post-space {
+  color: #b4c1ac;
+  margin-top: 14px;
+}
+.post-rail .action-primary {
+  background: #ebae93;
+  color: #2d241e;
+  border-color: transparent;
+}
+.post-rail nav {
+  display: grid;
+  gap: 3px;
+}
+.post-rail .nav-item {
+  color: #ccd2c9;
+}
+.post-rail .nav-item:is(:hover, [aria-current='true']) {
+  background: #3b443b;
+  color: white;
+}
+.post-user,
+.sender {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.post-user {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.post-user small,
+.sender small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.post-user small {
+  color: #b4c1ac;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+}
+.clay {
+  background: #edc6ae;
+  color: #6e3626;
+}
+.moss {
+  background: #d0debc;
+  color: #415433;
+}
+.lilac {
+  background: #ded3e7;
+  color: #614972;
+}
+.sand {
+  background: #ead9af;
+  color: #645024;
+}
+.blue {
+  background: #d3e2ed;
+  color: #374d64;
+}
+.post-list {
+  border-inline-end: 1px solid var(--line);
+  background: var(--canvas);
+  min-width: 0;
+}
+.post-listhead {
+  padding: 28px 20px 18px;
+}
+.eyeline {
+  color: var(--muted);
+}
+.post-list h1 {
+  margin: 8px 0 18px;
+}
+.searchbox {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 9px;
+}
+.searchbox input {
+  background: transparent !important;
+  border: 0 !important;
+  width: 100%;
+}
+.post-row {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: start;
+  border-block-start: 1px solid var(--line);
+  padding: 17px 14px;
+  position: relative;
+}
+.post-row.current {
+  background: var(--tint);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.post-row-text {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  flex: 1;
+}
+.post-row-text > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.post-row-text b {
+  font-size: 13px;
+}
+.post-row-text strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+.post-row-text small,
+.post-time,
+.sender time {
+  font-size: 11px;
+  color: var(--muted);
+}
+.post-time i {
+  display: block;
+  margin: 8px 0 0 auto;
+  background: var(--accent);
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+}
+.post-reader {
+  min-width: 0;
+}
+.reader-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 25px;
+  border-block-end: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+.reader-bar .icon-button {
+  display: none;
+}
+.letter {
+  max-width: 690px;
+  margin: auto;
+  padding: clamp(18px, 3vw, 46px);
+}
+.post-label {
+  font:
+    600 11px ui-monospace,
+    monospace;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.letter h2 {
+  font-family: Georgia, 'Songti SC', serif;
+  font-size: clamp(27px, 3.1vw, 45px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin: 14px 0 25px;
+}
+.sender {
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--line);
+}
+.sender time {
+  margin-inline-start: auto;
+}
+.letter-body {
+  line-height: 1.85;
+  padding: 20px 0;
+  display: grid;
+  gap: 14px;
+}
+.mail-assist {
+  margin: 17px 0 20px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  border-radius: 8px;
+}
+.mail-assist > button,
+.proof summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mail-assist p {
+  margin: 10px 0;
+}
+.proof {
+  font-size: 12px;
+}
+.proof-art {
+  margin-top: 10px;
+  background: #d7b29b;
+  color: #36251e;
+  max-width: 210px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+.proof-art i {
+  font: italic 40px Georgia;
+}
+.proof-art :is(span, small) {
+  letter-spacing: 0.1em;
+  font-size: 9px;
+}
+.mail-feedback {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px 18px;
+}
+.post-reader .icon-button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+}
+@media (max-width: 880px) and (min-width: 681px) {
+  .postroom {
+    grid-template-columns: 62px minmax(206px, 0.8fr) minmax(280px, 1.2fr);
+  }
+  .post-rail {
+    padding: 18px 7px;
+    align-items: center;
+  }
+  .post-rail .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .post-space,
+  .post-rail .nav-item span,
+  .post-rail .nav-item small,
+  .post-user > span + span {
+    display: none;
+  }
+  .post-rail > .action {
+    font-size: 0;
+    gap: 0;
+  }
+  .post-rail .nav-item {
+    justify-content: center;
+    width: 42px;
+  }
+}
+@media (max-width: 680px) {
+  .postroom {
+    display: block;
+  }
+  .post-rail {
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .post-space,
+  .post-user {
+    display: none;
+  }
+  .post-rail nav {
+    grid-column: 1/-1;
+    display: flex;
+    overflow: auto;
+  }
+  .post-rail .nav-item {
+    justify-content: center;
+    flex: 1;
+    padding: 7px 5px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .post-rail .nav-item svg,
+  .post-rail .nav-item small {
+    display: none;
+  }
+  .post-reader {
+    display: none;
+  }
+  .detail-open .post-reader {
+    display: block;
+  }
+  .detail-open .post-list {
+    display: none;
+  }
+  .reader-bar .icon-button {
+    display: flex;
+  }
+  .post-listhead {
+    padding: 18px 16px 12px;
+  }
+  .letter {
+    padding: 18px;
+  }
+  .post-row {
+    padding: 15px;
+  }
+  .mail-feedback:has(.notice:not(:empty)) {
+    position: fixed;
+    bottom: 9px;
+    left: 9px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 8px;
+    border-radius: 8px;
+  }
+}
