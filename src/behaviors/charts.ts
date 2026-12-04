@@ -2442,13 +2442,13 @@ function dispatchChartEvent(
 /* 内置 tooltip（单例 portal，token 样式；textContent only） */
 let tooltipEl: HTMLElement | null = null;
 function chartTooltip(): HTMLElement {
-  if (!tooltipEl) {
+  if (tooltipEl?.ownerDocument !== document) {
     tooltipEl = document.createElement('div');
     tooltipEl.className = 'icen-chart-tooltip';
     tooltipEl.setAttribute('role', 'tooltip');
     tooltipEl.hidden = true;
-    document.body.appendChild(tooltipEl);
   }
+  if (!tooltipEl.isConnected) document.body.appendChild(tooltipEl);
   return tooltipEl;
 }
 /** 按当前宿主图表应用 PanelSizing 契约：data-icen-panel-max 覆盖 CSS 默认 280px 上限

@@ -8,9 +8,7 @@ import { fire, mount, unmountAll } from '../helpers/dom';
 
 afterEach(() => {
   unmountAll();
-  /* 单例 tooltip（body 下 .icen-chart-tooltip）是模块级缓存，destroy() 都会惰性创建它——
-     把它从 body 摘除会让模块缓存悬空（后续 chartTooltip() 返回游离节点），故只隐藏不摘除。 */
-  document.querySelectorAll<HTMLElement>('.icen-chart-tooltip').forEach((t) => { t.hidden = true; });
+  document.querySelectorAll('.icen-chart-tooltip').forEach(t => t.remove());
 });
 
 test('radar default series have distinct matching colors and legend choices survive updates', () => {
@@ -98,6 +96,11 @@ describe('交互委托（hover / click 事件族 + 内置 tooltip）', () => {
     el.addEventListener('icen:chart-hover', (e) => phases.push((e as CustomEvent<ChartEventDetail>).detail));
 
     const mark = marks()[1]!;
+    // A page transition can remove the shared tooltip between two hovers.
+    mark.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
+    mark.dispatchEvent(new PointerEvent('pointerout', { bubbles: true }));
+    document.querySelector('.icen-chart-tooltip')!.remove();
+    phases.length = 0;
     mark.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, clientX: 50, clientY: 60 }));
     expect(phases[0]).toMatchObject({ type: 'hover', phase: 'enter', value: 20, pointerX: 50 });
     const tip = document.querySelector<HTMLElement>('.icen-chart-tooltip')!;
