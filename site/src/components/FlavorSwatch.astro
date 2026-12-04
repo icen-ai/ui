@@ -1,0 +1,29 @@
+---
+interface Props { flavor: string }
+const { flavor } = Astro.props;
+---
+<span class="flavor-swatch" aria-hidden="true">
+  <span class="flavor-face" data-icen-flavor={flavor} data-icen-flavor-surface="cover"></span>
+</span>
+
+<style>
+  .flavor-swatch {
+    display: grid;
+    block-size: var(--swatch-height, 42px);
+    padding: var(--swatch-inset, 4px);
+    border-radius: var(--icen-radius-md);
+    background: linear-gradient(116deg, var(--icen-token-surface-chrome) 5%, var(--icen-token-accent) 40%,
+      var(--icen-token-surface-raised) 40% 52%, var(--icen-token-accent) 52%, var(--icen-token-surface-chrome) 96%);
+  }
+  .flavor-face {
+    --icen-flavor-strength: 1;
+    --icen-flavor-mix: .35;
+    border-radius: var(--icen-radius-sm);
+    background-color: var(--icen-flavor-surface-color, var(--icen-token-surface));
+  }
+  .flavor-face[data-icen-flavor='paper'] { --icen-flavor-surface-color: #f0e5ce; }
+  .flavor-face[data-icen-flavor='leather'] { --icen-flavor-surface-color: #8a5c41; }
+  .flavor-face[data-icen-flavor='metal'] { --icen-flavor-surface-color: #acb8c0; }
+  .flavor-face[data-icen-flavor='wood'] { --icen-flavor-surface-color: #d1ad86; }
+  .flavor-face[data-icen-flavor='silicone'] { --icen-flavor-surface-color: #94b3a7; }
+</style>

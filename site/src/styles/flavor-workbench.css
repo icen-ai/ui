@@ -9,17 +9,10 @@
 .fw-recipes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .fw-recipe { display:flex; flex-direction:column; align-items:stretch; gap:8px; border:1px solid var(--icen-token-separator-soft); border-radius:12px; padding:8px; background:var(--icen-token-surface); color:var(--icen-token-text); font-family:inherit; font-size:11px; line-height:1.5; cursor:pointer; }
 .fw-recipe[aria-pressed='true'] { border-color:var(--icen-token-accent); box-shadow:0 0 0 1px var(--icen-token-accent); }
-.fw-swatch, .fw-sample-mount {
+.fw-sample-mount {
   --fw-mount: color-mix(in srgb, var(--icen-token-accent) 57%, var(--icen-token-surface-raised));
   background: linear-gradient(112deg, var(--fw-mount) 35%, var(--icen-token-surface-raised) 35% 54%, var(--fw-mount) 54%);
 }
-.fw-swatch { display:grid; padding:4px; block-size:42px; border-radius:7px; }
-.fw-swatch > span { --icen-flavor-strength:1; border-radius:4px; background-color:var(--icen-flavor-surface-color,var(--icen-token-surface)); }
-.fw-swatch [data-icen-flavor='paper'] { --icen-flavor-surface-color:#f0e5ce; }
-.fw-swatch [data-icen-flavor='leather'] { --icen-flavor-surface-color:#8a5c41; }
-.fw-swatch [data-icen-flavor='wood'] { --icen-flavor-surface-color:#d1ad86; }
-.fw-swatch [data-icen-flavor='metal'] { --icen-flavor-surface-color:#acb8c0; }
-.fw-swatch [data-icen-flavor='silicone'] { --icen-flavor-surface-color:#94b3a7; }
 .fw-blend > label, .fw-recipient { font-size:12px; }
 .fw-blend select { display:block; width:100%; margin-block:6px 12px; padding:7px; font:inherit; color:var(--icen-token-text); background:var(--icen-token-surface); border:1px solid var(--icen-token-control-border); border-radius:var(--icen-radius-sm); }
 .fw-comparison { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }

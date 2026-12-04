@@ -7,7 +7,7 @@ const { slug } = Astro.props;
   <label>风味 <select data-flavor-select aria-label="预览风味"><option value="inherit">跟随全站</option>{FLAVOR_PRESETS.map(p => <option value={p.flavor}>{p.label}</option>)}</select></label>
   <label>饰面 <select data-flavor-finish aria-label="预览饰面"><option value="auto">自动调配</option>{FLAVOR_PRESETS.filter(p => p.flavor !== 'none').map(p => <option value={p.flavor}>{p.label}</option>)}</select></label>
   <label class="fp-strength">浓度 <input data-flavor-strength aria-label="预览风味浓度" type="range" min="0" max="1" step=".01" value=".35"/><output data-flavor-output>35%</output></label>
-  <a href="/customize/#flavor-workbench">调配风味</a>
+  <a data-flavor-studio href="/customize/#flavor-workbench">调配风味</a>
   <p>{FLAVOR_NOTES[slug] ?? '选择适合这个组件的材质部位。'}</p>
 </div>
 <style>
@@ -21,6 +21,7 @@ const { slug } = Astro.props;
 </style>
 <script>
   import { FLAVOR_PRESETS, getFlavor, setFlavor } from '../../../src/behaviors/flavor';
+  import { studioHref } from '../lib/flavor-links';
   let cleanup: (() => void) | undefined;
   document.addEventListener('astro:page-load', () => {
     cleanup?.();
@@ -32,6 +33,7 @@ const { slug } = Astro.props;
     const finish = controls.querySelector<HTMLSelectElement>('[data-flavor-finish]')!;
     const slider = controls.querySelector<HTMLInputElement>('[data-flavor-strength]')!;
     const output = controls.querySelector<HTMLOutputElement>('[data-flavor-output]')!;
+    const studio = controls.querySelector<HTMLAnchorElement>('[data-flavor-studio]')!;
     const global = getFlavor();
     const hasGlobalPreference = document.documentElement.hasAttribute('data-icen-flavor');
     select.value = hasGlobalPreference ? 'inherit' : 'paper';
@@ -49,6 +51,7 @@ const { slug } = Astro.props;
         finish.value = current.finish ?? 'auto';
       }
       else setFlavor({ flavor:select.value, strength:Number(slider.value), finish:finish.value || 'auto' }, { target:stage });
+      studio.href = studioHref(inherited ? undefined : getFlavor(stage));
       output.value = `${Math.round(Number(slider.value) * 100)}%`;
     };
     select.addEventListener('change', () => {

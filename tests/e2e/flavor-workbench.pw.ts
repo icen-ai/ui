@@ -131,3 +131,33 @@ test('reopening a command palette reads the current local recipe', async ({ page
     await expect(backdrop).not.toHaveAttribute('data-icen-flavor', recipe);
   }
 });
+
+test('the material atlas opens a local sample and links to the adapted components', async ({ page }) => {
+  await page.goto('/');
+  const atlas = page.locator('#materials');
+  await expect(atlas.locator('.material-entry')).toHaveCount(8);
+  for (const face of await atlas.locator('.flavor-face').all()) {
+    await expect(face).toHaveCSS('content', '""', { pseudo: 'before' });
+  }
+  await atlas.getByRole('link', { name: /木头/ }).click();
+  await expect(page.locator('[data-fw-stage]')).toHaveAttribute('data-icen-flavor', 'wood');
+  expect(await page.evaluate(() => localStorage.getItem('icen.flavor.v1'))).toBeNull();
+  await page.goto('/components/flavor/#flavor-adapters');
+  const directory = page.locator('#flavor-adapters');
+  const links = directory.getByRole('link');
+  await expect(links).toHaveCount(Number(await directory.locator('small').textContent()));
+  await directory.locator('a[href="/components/upload/"]').click();
+  await page.locator('[data-flavor-select]').selectOption('leather');
+  await page.locator('[data-flavor-finish]').selectOption('metal');
+  await page.locator('[data-flavor-strength]').press('End');
+  await page.locator('[data-flavor-studio]').click();
+  const stage = page.locator('[data-fw-stage]');
+  await expect(stage).toHaveAttribute('data-icen-flavor', 'leather');
+  await expect(stage).toHaveAttribute('data-icen-flavor-finish', 'metal');
+  await expect(page.locator('[data-fw-strength]')).toHaveValue('1');
+  expect(await page.evaluate(() => localStorage.getItem('icen.flavor.v1'))).toBeNull();
+  await page.goto('/customize/?flavor=paper&finish=unknown&strength=10#flavor-workbench');
+  await expect(page.locator('[data-fw-stage]')).toHaveAttribute('data-icen-flavor', 'paper');
+  await expect(page.locator('[data-fw-finish]')).toHaveValue('auto');
+  await expect(page.locator('[data-fw-strength]')).toHaveValue('0.35');
+});

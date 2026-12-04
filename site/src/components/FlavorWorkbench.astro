@@ -2,6 +2,7 @@
 import { FLAVOR_PRESETS } from '../../../src/behaviors/flavor';
 import { iconHTML } from '../../../src/behaviors/icons';
 import CodeBlock from './CodeBlock.astro';
+import FlavorSwatch from './FlavorSwatch.astro';
 import '../styles/flavor-workbench.css';
 ---
 <section class="fw" id="flavor-workbench" aria-labelledby="fw-title">
@@ -10,7 +11,7 @@ import '../styles/flavor-workbench.css';
   <div class="fw-layout">
     <div class="fw-controls">
       <fieldset class="fw-field"><legend>选底味</legend><div class="fw-recipes">
-        {FLAVOR_PRESETS.filter(p => p.flavor !== 'none').map(p => <button type="button" class="fw-recipe" data-fw-recipe={p.flavor} aria-pressed={p.flavor === 'paper' ? 'true' : 'false'}><span class="fw-swatch" aria-hidden="true"><span data-icen-flavor={p.flavor} data-icen-flavor-surface="cover"></span></span><span>{p.label}</span></button>)}
+        {FLAVOR_PRESETS.filter(p => p.flavor !== 'none').map(p => <button type="button" class="fw-recipe" data-fw-recipe={p.flavor} aria-pressed={p.flavor === 'paper' ? 'true' : 'false'}><FlavorSwatch flavor={p.flavor} /><span>{p.label}</span></button>)}
       </div><p class="fw-description" data-fw-description>细纤维、哑光与轻压印</p></fieldset>
       <fieldset class="fw-field"><legend>调浓度</legend><div class="fw-strength-line"><label for="fw-strength">风味强度</label><output for="fw-strength" data-fw-strength-output>35%</output></div><input id="fw-strength" data-fw-strength type="range" min="0" max="1" step=".01" value=".35"/><div class="fw-doses"><button type="button" data-fw-dose=".15">轻一点</button><button type="button" data-fw-dose=".35">刚刚好</button><button type="button" data-fw-dose=".65">浓一些</button><button type="button" data-fw-dose="0">无风味</button></div></fieldset>
       <fieldset class="fw-field fw-blend">

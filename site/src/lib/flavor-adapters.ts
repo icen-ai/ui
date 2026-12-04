@@ -1,5 +1,5 @@
 /** Editorial decisions, shared by the component previews and the workbench. */
-export const FLAVOR_NOTES: Record<string, string> = {
+export const FLAVOR_ADAPTERS: Record<string, string> = {
   btn: '实体按钮使用柔和高光，主按钮只处理边缘，按下后饰面减弱。',
   input: '饰面沿输入框边唇铺开，编辑区和错误提示保持清晰。',
   select: '触发器使用柔和饰面，选项保持清晰。',
@@ -15,7 +15,6 @@ export const FLAVOR_NOTES: Record<string, string> = {
   empty: '材质只落在空态图标的底座，说明和操作保持清晰。',
   avatar: '仅文字头像的底座使用轻风味；照片和 Logo 图像不叠加纹理。',
   'media-card': '材质放在内容底座，媒体图像保持原样。',
-  rating: '评分的星形、半星与数值保持原样，不为风味牺牲状态辨识。',
   kbd: '键帽表面轻量处理，按键字形和组合顺序保持清晰。',
   list: '列表承载面轻量处理，选中、悬停和操作仍使用原本状态。',
   accordion: '仅折叠标题使用材质，展开后的内容与焦点保持清晰。',
@@ -35,4 +34,9 @@ export const FLAVOR_NOTES: Record<string, string> = {
   'ai-tool-call': '工具图标的底座带窄高光，执行状态、审批和输出沿用各自的语义。',
   'kb-sources': '可访问来源的卡边像索引签，受限来源保留权限标记。',
   'context-menu': '菜单标题承载轻量底纹，命令和快捷键保留清晰的对齐。',
+};
+
+export const FLAVOR_NOTES: Record<string, string> = {
+  ...FLAVOR_ADAPTERS,
+  rating: '评分的星形、半星与数值保持原样，不为风味牺牲状态辨识。',
 };

@@ -3,6 +3,7 @@ import Docs from '../../layouts/Docs.astro';
 import CodeBlock from '../../components/CodeBlock.astro';
 import PmInstall from '../../components/PmInstall.astro';
 import { FLAVOR_NOTES } from '../../lib/flavor-adapters';
+import FlavorDirectory from '../../components/FlavorDirectory.astro';
 import FlavorPreviewControls from '../../components/FlavorPreviewControls.astro';
 import { COMPONENTS, cssFor, tierOf, type ComponentDoc } from '../../lib/components';
 import { inlineMd } from '../../lib/doc-text';
@@ -100,7 +101,7 @@ const bootData = JSON.stringify({
   </div>
 
   <section class="demo-panel">
-    <div class="demo-toolbar">
+    <div class="demo-toolbar" data-icen-flavor-surface="trim">
       <div class="demo-toolbar-title">
         <span class="demo-toolbar-dot" aria-hidden="true"></span>
         <span>Preview</span>
@@ -115,6 +116,7 @@ const bootData = JSON.stringify({
     <div class="demo-stage" data-demo-layout={doc.demoLayout} set:html={doc.demo} />
     <CodeBlock code={doc.demo} lang="html" collapsible />
   </section>
+  {doc.slug === 'flavor' && <FlavorDirectory />}
   {doc.detail?.features?.length ? (
     <>
       <h2 class="doc-h2">特性</h2>

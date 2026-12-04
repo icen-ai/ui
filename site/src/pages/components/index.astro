@@ -9,6 +9,8 @@ import { COMPONENTS, GROUPS, tierOf } from '../../lib/components';
     卡角 <span class="comp-tier comp-tier--core">Core</span> = 1.0 冻结轨道；<span class="comp-tier comp-tier--beta">Beta</span> = 图表 / AI / 知识库演进层，随 minor 快速迭代。
   </p>
 
+  <p class="flavor-index-link"><a href="/components/flavor/#flavor-adapters">查看风味适配组件</a></p>
+
   {GROUPS.map((g) => {
     const items = COMPONENTS.filter((c) => c.group === g);
     return (
@@ -36,6 +38,7 @@ import { COMPONENTS, GROUPS, tierOf } from '../../lib/components';
 </Docs>
 
 <style is:global>
+  .flavor-index-link { margin: -16px 0 32px; font-size: 13px; }
   .page-title { font-family: var(--icen-font-heading); font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 8px; }
   .page-desc { color: var(--icen-token-text-muted); font-size: 13px; line-height: 1.65; margin: 0 0 32px; max-width: 680px; }
 

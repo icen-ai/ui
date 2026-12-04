@@ -1,5 +1,7 @@
 import { getFlavor, listFlavorPresets, setFlavor } from '../../../src/behaviors/flavor';
 
+import { linkedRecipe } from './flavor-links';
+
 export function initFlavorWorkbench(root: HTMLElement): () => void {
   const abort = new AbortController();
   const signal = abort.signal;
@@ -13,7 +15,9 @@ export function initFlavorWorkbench(root: HTMLElement): () => void {
   const mix = root.querySelector<HTMLInputElement>('[data-fw-mix]')!;
   const mixOutput = root.querySelector<HTMLOutputElement>('[data-fw-mix-output]')!;
   const current = getFlavor();
-  let state = { version:1, ...current, flavor:current.flavor === 'none' ? 'paper' : current.flavor, strength:current.flavor === 'none' ? .35 : current.strength, surfaces:{ cover:true, gift:true, attachment:true } };
+  const initial = linkedRecipe(window.location.search) ??
+    (current.flavor === 'none' ? { ...current, flavor: 'paper', strength: .35 } : current);
+  let state = { version: 1, ...initial, surfaces: { cover: true, gift: true, attachment: true } };
   const say = (text: string) => { status.textContent = text; };
   const render = () => {
     setFlavor(state, { target:stage });

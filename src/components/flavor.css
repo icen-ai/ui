@@ -1,14 +1,6 @@
-/* @icen.ai/ui — flavor: optional material adapters, not another color theme.
- * data-icen-flavor selects a scope; --icen-flavor-strength is 0..1.
- * data-icen-flavor-surface="cover|trim|off" opts arbitrary surfaces in or out.
- * Pseudo-elements are below content and never receive pointer input.
- * Reserved ::before only on curated parts (never code lines or sort handles).
- * All paint comes from tokens; layout, state colors and focus remain intact.
- */
-
-/* Only curated faces reserve ::before. Component positioning outranks the host. */
+/* Explicit :scope also paints a face that declares its own recipe. */
 @scope ([data-icen-flavor]:not([data-icen-flavor='none'])) to ([data-icen-flavor]) {
-  :where(.icen-card, .icen-panel, .icen-stat, .icen-list, .icen-scroll-area,
+  :where(:scope, :scope *):where(.icen-card, .icen-panel, .icen-stat, .icen-list, .icen-scroll-area,
     .icen-accordion-trigger, .icen-desc-item dt, .icen-timeline-dot, .icen-tree-icon,
     .icen-upload-icon, .icen-page-btn:is(.is-active,[aria-current='page']), .icen-step--process .icen-step-dot,
     .icen-kb-sources .icen-kb-source:not(.is-restricted), .icen-ai-tool-head > .icen-ai-item-icon, .icen-command-palette-foot, /* guard:allow-beta-ref Optional tool-call face. */
@@ -49,33 +41,32 @@
     }
   }
 
-  /* Small moving parts pick up a narrow metallic reflection. Raised controls
-   * take a broad soft-touch highlight. Pressing the face subdues the coat. */
-  :where(.icen-btn, .icen-segmented-item, .icen-select-trigger, .icen-kbd, .icen-page-btn, .icen-upload-icon) {
+  /* Soft control faces and narrow hardware reflections. */
+  :where(:scope, :scope *):where(.icen-btn, .icen-segmented-item, .icen-select-trigger, .icen-kbd, .icen-page-btn, .icen-upload-icon) {
     --flavor-part-angle: var(--icen-token-flavor-coat-silicone);
     --flavor-part-band: 12% 84%;
     --flavor-part-tint: var(--icen-token-surface-raised);
     --flavor-part-weight: .62;
   }
-  :where(.icen-slider-thumb, .icen-switch-thumb, .icen-toolbar, .icen-step-dot, .icen-ai-item-icon) { /* guard:allow-beta-ref Tool icon finish. */
+  :where(:scope, :scope *):where(.icen-slider-thumb, .icen-switch-thumb, .icen-toolbar, .icen-step-dot, .icen-ai-item-icon) { /* guard:allow-beta-ref Tool icon finish. */
     --flavor-part-angle: var(--icen-token-flavor-coat-metal);
     --flavor-part-band: 24% 34%;
     --flavor-part-weight: .75;
   }
-  :where(.icen-btn:active, .icen-select-trigger:active) { --flavor-part-weight: .32; }
-  :where(.icen-btn, .icen-input-wrap, .icen-textarea-wrap, .icen-select-trigger):is(:disabled,[aria-disabled='true'],[data-icen-disabled],.is-disabled)::before { content: none; }
+  :where(:scope, :scope *):where(.icen-btn:active, .icen-select-trigger:active) { --flavor-part-weight: .32; }
+  :where(:scope, :scope *):where(.icen-btn, .icen-input-wrap, .icen-textarea-wrap, .icen-select-trigger):is(:disabled,[aria-disabled='true'],[data-icen-disabled],.is-disabled)::before { content: none; }
 
   /* The field lip is tactile; the editable area stays clear. */
-  :where(.icen-input-wrap,.icen-textarea-wrap,.icen-btn-primary,.icen-badge,.icen-kb-source,.icen-step-dot)::before {
+  :where(:scope, :scope *):where(.icen-input-wrap,.icen-textarea-wrap,.icen-btn-primary,.icen-badge,.icen-kb-source,.icen-step-dot)::before {
     padding: 2px;
     mask: linear-gradient(currentColor 0 0) content-box, linear-gradient(currentColor 0 0);
     mask-composite: exclude;
   }
-  :where(.icen-table th,.icen-dt-cell--head,.icen-desc-item dt,.icen-modal-header,.icen-menu-header,.icen-popover-header,.icen-command-palette-foot) {
+  :where(:scope, :scope *):where(.icen-table th,.icen-dt-cell--head,.icen-desc-item dt,.icen-modal-header,.icen-menu-header,.icen-popover-header,.icen-command-palette-foot) {
     --flavor-part-weight: .55;
   }
-  :where(.icen-badge,.icen-tree-icon,.icen-timeline-dot,.icen-avatar,.icen-carousel-index,[data-icen-flavor-surface='trim']) { --flavor-part-weight: .5; }
-  [data-icen-flavor-surface='cover'] { --flavor-part-weight: 1; }
+  :where(:scope, :scope *):where(.icen-badge,.icen-tree-icon,.icen-timeline-dot,.icen-avatar,.icen-carousel-index,[data-icen-flavor-surface='trim']) { --flavor-part-weight: .5; }
+  :where(:scope, :scope *)[data-icen-flavor-surface='cover'] { --flavor-part-weight: 1; }
 
 }
 /* Only optical recipes change the backing of a pane. The scope boundary

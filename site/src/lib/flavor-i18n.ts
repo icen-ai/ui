@@ -1,4 +1,8 @@
 export const flavorCopy: Record<string,string> = {
+  '材质样本': 'Material samples', '查看适配组件': 'Explore adapted components', '查看风味适配组件': 'Explore material adaptations',
+  '选一块样片，试试它在组件上的纹理、反光和透光。': 'Choose a sample to try its grain, reflections and translucency on real components.',
+  '按部位适配的组件': 'Components with material adaptations',
+  '打开组件预览，可比较主材、饰面和浓度。': 'Open a component preview to compare its base material, finish and strength.',
   '饰面':'Finish', '饰面调配':'Blend a finish', '饰面材质':'Finish material', '饰面浓度':'Finish amount',
   '随原语与部位自动调配':'Match the primitive and part', '自动调配':'Automatic', '预览饰面':'Preview finish',
   '仅主材':'Base material', '调配后':'Blended finish', '礼品卡收件人':'Gift card recipient',

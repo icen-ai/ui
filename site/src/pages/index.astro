@@ -3,6 +3,9 @@ import { themeSwitcherHTML } from '../../../src/behaviors/theme-switcher';
 import { iconHTML } from '../../../src/behaviors/icons';
 import Base from '../layouts/Base.astro';
 import BrandMark from '../components/BrandMark.astro';
+import FlavorSwatch from '../components/FlavorSwatch.astro';
+import { studioHref } from '../lib/flavor-links';
+import { FLAVOR_PRESETS } from '../../../src/behaviors/flavor';
 import CodeBlock from '../components/CodeBlock.astro';
 import PmInstall from '../components/PmInstall.astro';
 import { COMPONENTS, GROUPS } from '../lib/components';
@@ -143,6 +146,25 @@ const featureIcons = {
     </div>
     <Fragment set:html={themeSwitcherHTML({kind:"theme",layout:"inline",size:"lg"})} />
     <p class="preset-hint">{META.components} 个组件共享同一套设计令牌（<code>--icen-token-*</code>）——换肤不改一行组件代码。</p>
+  </section>
+
+  <section class="material-library" aria-labelledby="material-library-title" id="materials">
+    <header class="material-heading">
+      <div>
+        <h2 class="sec-title" id="material-library-title">材质样本</h2>
+        <p class="sec-desc">选一块样片，试试它在组件上的纹理、反光和透光。</p>
+      </div>
+      <a class="material-link" href="/components/flavor/#flavor-adapters">查看适配组件 <Fragment set:html={iconHTML('arrow-right', {size:15})} /></a>
+    </header>
+    <div class="material-grid">
+      {FLAVOR_PRESETS.filter(p => p.flavor !== 'none').map(p => (
+        <a class="material-entry" href={studioHref({ flavor:p.flavor })}>
+          <FlavorSwatch flavor={p.flavor} />
+          <strong>{p.label}</strong>
+          <span class="material-detail">{p.description}</span>
+        </a>
+      ))}
+    </div>
   </section>
 
   <!-- ═══ 袖珍组件群岛：19 个真实组件迷你卡，手工排布成有机云状（视差 × 呼吸 × 抬升三层变换互不冲突） ═══ -->
@@ -1109,6 +1131,19 @@ const featureIcons = {
     font-size: 12.5px;
     color: var(--icen-token-text-faint);
   }
+
+  .material-library { max-width: 1060px; margin: clamp(48px, 7vw, 88px) auto 0; scroll-margin-block-start: 80px; }
+  .material-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-block-end: 22px; }
+  .material-heading .sec-title { margin-block-end: 4px; }
+  .material-link { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; color: var(--icen-token-accent-text); }
+  .material-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 16px; }
+  .material-entry { display: grid; align-content: start; gap: 4px; color: var(--icen-token-text); text-decoration: none; border-radius: var(--icen-radius-md); }
+  .material-entry strong { font: 600 15px/1.5 var(--icen-font-heading); margin-block-start: 4px; }
+  .material-detail { color: var(--icen-token-text-muted); font-size: 12px; line-height: 1.5; }
+  .material-entry { --swatch-height: clamp(65px, 8vw, 96px); --swatch-inset: 5px; }
+  .material-entry:hover strong, .material-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .material-entry:focus-visible, .material-link:focus-visible { outline: 2px solid var(--icen-token-accent); outline-offset: 4px; }
+  @media (max-width: 660px) { .material-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } }
 
   /* ═══ 特性 ═══ */
   .features-sec { padding: 88px 0 8px; }
