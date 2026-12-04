@@ -253,7 +253,7 @@ export function Orders({ a, onOrder, again, go }) {
     </section>
   );
 }
-export function Receipt({ o, onClose, advance, cancel, invoice }) {
+export function Receipt({ o, onClose, advance, cancel, invoice, claim }) {
   const t = useText(),
     [confirm, setConfirm] = useState(false),
     [form, setForm] = useState(false),
@@ -281,6 +281,11 @@ export function Receipt({ o, onClose, advance, cancel, invoice }) {
           </p>
         )}
         {o.message && <p>{o.message}</p>}
+        {o.channel === 'digital' && o.recipient && !o.claimed && (
+          <button className="secondary" onClick={() => claim(o.id)}>
+            {t('模拟收礼人领取至本机卡包', 'Simulate claim into this wallet')}
+          </button>
+        )}
         {o.lines.map((l) => (
           <div className="bill-line" key={l.key}>
             <LineSummary line={l} t={t} />

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
 import {
   Moon,
   MapPin,
@@ -15,7 +15,17 @@ import {
 } from 'lucide-react';
 import { mount, useStored, useText, IconButton, Dialog } from '@shared/ui.jsx';
 import { stores, cartLine, mergeLines, byId } from './menu';
-import { initialAccount, readAccount, bag, getStore, place, reorder, advance, cancel } from './account';
+import {
+  initialAccount,
+  readAccount,
+  bag,
+  getStore,
+  place,
+  reorder,
+  advance,
+  cancel,
+  claimGift,
+} from './account';
 import { Home, Catalogue, ProductSheet } from './Shop';
 import { Basket, Checkout, Orders, Receipt } from './Orders';
 import { Member, MemberSheet } from './Member';
@@ -38,6 +48,11 @@ function App() {
     [ticket, setTicket] = useState(null),
     [notice, setNotice] = useState(''),
     [bagFrom, setBagFrom] = useState('home');
+  const [catalogues, setCatalogues] = useState({
+    menu: { group: 'espresso', search: '' },
+    mall: { group: 'cups', search: '' },
+  });
+  const positions = useRef({});
   const scroll = useRef(null),
     total = a.cart.reduce((s, l) => s + l.qty, 0);
   function update(fn) {
@@ -52,10 +67,11 @@ function App() {
   function go(v) {
     clear();
     setNotice('');
+    positions.current[view] = scroll.current?.scrollTop || 0;
     setView(v);
   }
-  useEffect(() => {
-    scroll.current?.scrollTo(0, 0);
+  useLayoutEffect(() => {
+    scroll.current?.scrollTo(0, positions.current[view] || 0);
   }, [view]);
   useEffect(() => {
     if (!notice) return;
@@ -120,7 +136,7 @@ function App() {
   return (
     <div className="moon-stage">
       <div className="moon-phone">
-        <div className="moon-shell">
+        <div className="moon-shell" data-icen-flavor-surface="cover">
           <header className="moon-header">
             <div className="identity">
               {view === 'bag' ? (
@@ -155,6 +171,8 @@ function App() {
             {view === 'home' && <Home account={a} open={open} go={go} mode={mode} show={show} />}
             {(view === 'menu' || view === 'mall') && (
               <Catalogue
+                selection={catalogues[view]}
+                select={(patch) => setCatalogues((old) => ({ ...old, [view]: { ...old[view], ...patch } }))}
                 key={view}
                 mall={view === 'mall'}
                 account={a}
@@ -251,6 +269,7 @@ function App() {
       {active && (
         <Receipt
           o={active}
+          claim={(id) => update((v) => claimGift(v, id))}
           onClose={clear}
           advance={(id) => update((v) => advance(v, id))}
           cancel={(id) => update((v) => cancel(v, id))}

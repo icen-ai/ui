@@ -130,6 +130,22 @@ export function place(a, ch, choice, id, date) {
     gifts,
   };
 }
+export function claimGift(a, id) {
+  const order = a.orders.find((o) => o.id === id && o.channel === 'digital' && o.recipient);
+  if (!order || order.claimed) return a;
+  let balance = a.balance,
+    vouchers = a.vouchers;
+  for (const l of order.lines) {
+    if (l.id === 'gift') balance += l.price * l.qty;
+    if (l.id === 'coupons') vouchers += 3 * l.qty;
+  }
+  return {
+    ...a,
+    balance,
+    vouchers,
+    orders: a.orders.map((o) => (o.id === id ? { ...o, claimed: true } : o)),
+  };
+}
 export function advance(a, id) {
   const order = a.orders.find((o) => o.id === id);
   if (!order || order.phase < 0 || order.phase >= 3) return a;
@@ -164,7 +180,10 @@ export function reorder(a, o) {
 }
 export function phaseName(o, t) {
   if (o.phase < 0) return t('已取消', 'Cancelled');
-  if (o.channel === 'digital') return t('已发放', 'Issued');
+  if (o.channel === 'digital') {
+    if (o.recipient) return o.claimed ? t('已领取', 'Claimed') : t('待领取', 'Awaiting claim');
+    return t('已发放', 'Issued');
+  }
   const stages =
     o.channel === 'parcel'
       ? [

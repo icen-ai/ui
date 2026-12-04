@@ -134,10 +134,19 @@ export function Home({ account, open, go, mode, show }) {
     </div>
   );
 }
-export function Catalogue({ mall, account, open, changeMode, showStore, bagCount, onBag }) {
+export function Catalogue({
+  mall,
+  selection,
+  select,
+  account,
+  open,
+  changeMode,
+  showStore,
+  bagCount,
+  onBag,
+}) {
   const t = useText();
-  const [group, setGroup] = useState(mall ? 'cups' : 'espresso'),
-    [search, setSearch] = useState('');
+  const { group, search } = selection;
   const cats = mall ? shopGroups : drinkGroups;
   const all = products.filter((p) => cats.includes(p.group));
   const q = search.toLowerCase().trim();
@@ -183,10 +192,14 @@ export function Catalogue({ mall, account, open, changeMode, showStore, bagCount
           aria-label={t('搜索商品', 'Search products')}
           placeholder={t('搜索商品', 'Search products')}
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => select({ search: e.target.value })}
         />
         {search && (
-          <button type="button" aria-label={t('清空搜索', 'Clear search')} onClick={() => setSearch('')}>
+          <button
+            type="button"
+            aria-label={t('清空搜索', 'Clear search')}
+            onClick={() => select({ search: '' })}
+          >
             <X size={14} />
           </button>
         )}
@@ -198,8 +211,7 @@ export function Catalogue({ mall, account, open, changeMode, showStore, bagCount
               key={k}
               aria-pressed={!q && k === group}
               onClick={() => {
-                setGroup(k);
-                setSearch('');
+                select({ group: k, search: '' });
               }}
             >
               {t(...groups[k])}

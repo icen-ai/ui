@@ -111,6 +111,39 @@ test('Moonhacker merchandise, digital gifts and café payment use separate fulfi
   await expect(app.locator('.asset-grid button').last()).toContainText('1');
 });
 
+test('Moonhacker resumes category and search, and a gift can be claimed exactly once', async ({ page }) => {
+  const app = await client(page, 'coffee'),
+    nav = app.getByRole('navigation'),
+    dialog = app.getByRole('dialog');
+  await nav.getByRole('button', { name: '点单' }).click();
+  await app.getByRole('button', { name: '星冰乐', exact: true }).click();
+  await app.getByLabel('搜索商品').fill('桃桃');
+  await nav.getByRole('button', { name: '商城' }).click();
+  await app.getByRole('button', { name: '礼卡券包', exact: true }).click();
+  await nav.getByRole('button', { name: '点单' }).click();
+  await expect(app.getByLabel('搜索商品')).toHaveValue('桃桃');
+  await app.getByRole('button', { name: '清空搜索' }).click();
+  await expect(app.getByRole('button', { name: '星冰乐', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await nav.getByRole('button', { name: '商城' }).click();
+  await app.locator('.product-row').filter({ hasText: '咖啡礼券包' }).click();
+  await dialog.getByRole('button', { name: /加入购物车/ }).click();
+  await app.getByRole('button', { name: /^购物车 · 1$/ }).click();
+  await app.getByRole('button', { name: /去结算/ }).click();
+  await dialog.getByRole('button', { name: '赠送礼物' }).click();
+  await dialog.getByLabel('收礼人昵称').fill('小林');
+  await dialog.getByLabel('祝福语').fill('下次一起喝咖啡');
+  await dialog.getByRole('button', { name: /确认下单.*10/ }).click();
+  await expect(dialog).toContainText('待领取');
+  await dialog.getByRole('button', { name: '模拟收礼人领取至本机卡包' }).click();
+  await expect(dialog).toContainText('已领取');
+  await expect(dialog.getByRole('button', { name: /模拟收礼人/ })).toHaveCount(0);
+  await page.reload();
+  await nav.getByRole('button', { name: '我的' }).click();
+  await expect(app.locator('.asset-grid button').last()).toContainText('4');
+});
 test('Moonhacker preserves earlier pour-over receipts, cart variants and member stamps', async ({ page }) => {
   await page.addInitScript(() => {
     const line = { id: 'dusk', qty: 2, temp: 'iced', size: 12, key: 'dusk/12/iced' };
