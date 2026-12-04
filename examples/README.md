@@ -5,7 +5,7 @@
 | 应用 | 可体验的工作流程 | 源码 |
 | --- | --- | --- |
 | 月黑客 · 手机咖啡馆 | 门店自提与外送、客制化饮品、商城寄送与电子礼卡、会员钱包、订单与再来一单 | [目录](apps/coffee/) · [ZIP](https://ui.icen.ai/clients/source/coffee.zip) |
-| Postroom 邮件 | 在收件箱处理来信、预览附件、提取待办、修改草稿、回复与归档 | [目录](apps/mail/) · [ZIP](https://ui.icen.ai/clients/source/mail.zip) |
+| Postroom 邮件 | 多账号收发、会话与通讯录、附件、定时投递、AI 回执和写信润色 | [目录](apps/mail/) · [ZIP](https://ui.icen.ai/clients/source/mail.zip) |
 | Side A 音乐 | 浏览唱片、试听六首原创音轨、拖动进度、收藏、编排电台与队列 | [目录](apps/music/) · [ZIP](https://ui.icen.ai/clients/source/music.zip) |
 | Folio 研究助手 | 导入文档、选择资料、提问、核对引用、编辑和导出研究笔记 | [目录](apps/assistant/) · [ZIP](https://ui.icen.ai/clients/source/assistant.zip) |
 | Linework 制造执行 | 按产线跟踪工单，开工、隔离批次、复检放行、报工、追溯记录 | [目录](apps/mes/) · [ZIP](https://ui.icen.ai/clients/source/mes.zip) |

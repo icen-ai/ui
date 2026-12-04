@@ -93,3 +93,180 @@ export const initialMessages = [
     folder: 'archive',
   },
 ];
+
+export const accounts = [
+  { id: 'studio', name: ['工作邮箱', 'Studio'], email: 'bayes@northline.example' },
+  { id: 'personal', name: ['个人邮箱', 'Personal'], email: 'bayes@postroom.example' },
+];
+export const accountById = Object.fromEntries(accounts.map((a) => [a.id, a]));
+export const defaultContacts = [
+  ...initialMessages.map(({ from: name, email, tone, initials }) => ({ name, email, tone, initials })),
+  { name: '林知白', email: 'lin@form.example', initials: '林', tone: 'blue' },
+  { name: '许澄', email: 'cheng@paper.example', initials: '许', tone: 'moss' },
+];
+function letter(id, account, from, email, subject, body, tone, day, time, topic) {
+  return {
+    id,
+    account,
+    from,
+    email,
+    initials: from.includes(' ')
+      ? from
+          .split(' ')
+          .map((s) => s[0])
+          .slice(0, 2)
+          .join('')
+      : from[0],
+    subject,
+    body,
+    tone,
+    day,
+    time,
+    topic,
+    folder: 'inbox',
+    read: day > 0,
+    star: false,
+  };
+}
+export const moreMessages = [
+  letter(
+    'm6',
+    'studio',
+    '林知白',
+    'lin@form.example',
+    ['上线前的无障碍检查', 'Accessibility checks before launch'],
+    [
+      '键盘操作和深色对比度已经复查完毕。请在周五上午反馈剩余的两处表单标签。',
+      'Keyboard navigation and dark mode contrast passed. Please review the two remaining form labels by Friday morning.',
+    ],
+    'blue',
+    1,
+    '16:30',
+    ['产品', 'Product'],
+  ),
+  letter(
+    'm7',
+    'personal',
+    '许澄',
+    'cheng@paper.example',
+    ['周末一起看展？', 'Gallery visit this weekend?'],
+    [
+      '我约到了周六 14:30 的入场时段。你方便在西门见吗？如果不方便，周日下午也可以。',
+      'I booked Saturday at 14:30. Can we meet at the west entrance? Sunday afternoon also works.',
+    ],
+    'moss',
+    1,
+    '15:20',
+    ['个人', 'Personal'],
+  ),
+  letter(
+    'm8',
+    'studio',
+    'Studio Finance',
+    'finance@northline.example',
+    ['十一月稿费明细', 'November contributor statement'],
+    [
+      '本月的稿费明细已整理好，附件为各项目清单。请在周五前核对总额和收款信息。',
+      'The attached statement lists the editorial projects. Please check the total and payment details by Friday.',
+    ],
+    'sand',
+    2,
+    '15:46',
+    ['财务', 'Finance'],
+  ),
+  letter(
+    'm9',
+    'personal',
+    'Reading Room',
+    'news@reading.example',
+    ['本周阅读清单', 'This week at the reading room'],
+    [
+      '这一期选了三本关于城市印刷的书，周日的分享会仍可报名。',
+      'This week’s selection explores urban printing. Registration for Sunday’s discussion is still open.',
+    ],
+    'lilac',
+    3,
+    '09:30',
+    ['订阅', 'Newsletter'],
+  ),
+  letter(
+    'm10',
+    'studio',
+    'Ari Bell',
+    'ari@studio.example',
+    ['十一月工作室排期', 'November studio calendar'],
+    [
+      '周二上午预留给拍摄，下午有供应商评审。请告诉我是否需要调整会议室。',
+      'Tuesday morning is reserved for photography, with a supplier review in the afternoon. Let me know if we need a different meeting room.',
+    ],
+    'blue',
+    4,
+    '10:15',
+    ['工作室', 'Studio'],
+  ),
+];
+export const deliveries = [
+  letter(
+    'receive-press',
+    'studio',
+    'Nori Ishii',
+    'nori@press.example',
+    ['装订厂 · 交样时间确认', 'Bindery · proof delivery time'],
+    [
+      '我们可以在周五 15:30 把两套样书送到工作室。请确认收件地址，并告诉我由谁签收。',
+      'We can deliver two sets of proofs on Friday at 15:30. Please confirm the studio address and the name of the recipient.',
+    ],
+    'sand',
+    0,
+    '',
+    ['印务', 'Production'],
+  ),
+  letter(
+    'receive-personal',
+    'personal',
+    '许澄',
+    'cheng@paper.example',
+    ['西门集合的位置', 'Meeting at the west entrance'],
+    [
+      '周六 14:30 的预约已确认。请告诉我需要几张纸质导览图，我会提前领取。',
+      'Our Saturday 14:30 booking is confirmed. How many printed maps should I collect for us?',
+    ],
+    'moss',
+    0,
+    '',
+    ['个人', 'Personal'],
+  ),
+  letter(
+    'receive-project',
+    'studio',
+    '林知白',
+    'lin@form.example',
+    ['工作台评审 · 新时间', 'Dashboard review · new time'],
+    [
+      '周三 10:00 和周四 15:00 都有空位。请选一个时间，我会把邀请发给团队。',
+      'Wednesday at 10:00 and Thursday at 15:00 are open. Please choose a time so I can invite the team.',
+    ],
+    'blue',
+    0,
+    '',
+    ['产品', 'Product'],
+  ),
+  {
+    ...letter(
+      'receive-digest',
+      'personal',
+      'Reading Room',
+      'no-reply@reading.example',
+      ['阅读清单已更新', 'Your reading list is ready'],
+      [
+        '本周书单已更新，这是一封自动通知。',
+        'The weekly reading list is ready. This is an automated notification.',
+      ],
+      'lilac',
+      0,
+      '',
+      ['订阅', 'Newsletter'],
+    ),
+    automated: true,
+  },
+];
