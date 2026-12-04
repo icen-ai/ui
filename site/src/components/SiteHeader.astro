@@ -21,7 +21,7 @@ const pages = [
   { name: '组件总览', slug: 'components', href: '/components/', kw: 'components 组件' },
   { name: '原语 · 交互基元', slug: 'primitives', href: '/primitives/', kw: 'primitives 原语' },
   { name: '主题', slug: 'tokens', href: '/tokens/', kw: 'tokens colors 色彩 预设' },
-  { name: '小样', slug: 'demo', href: '/demo/', kw: 'demo showcase 小样 展示' },
+  { name: '演示', slug: 'demo', href: '/demo/', kw: 'demo showcase 应用 小样 展示 邮件 音乐 研究 咖啡 MES PLM' },
 ] as const;
 const paletteGroups = GROUPS.map((g) => ({
   name: g,
@@ -38,7 +38,7 @@ const githubSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="current
       <span class="brand-name">ICEN UI</span>
       <span class="brand-ver" aria-hidden="true">v{pkg.version}</span>
     </a>
-    <a class="nav-demo-mobile" href="/demo/">小样</a>
+    <a class="nav-demo-mobile" href="/demo/">演示</a>
     <nav class="nav-links" aria-label="主导航" data-ai-slugs={aiSlugs.join(',')} data-chart-slugs={chartSlugs.join(',')}>
       <a data-nav="components" class:list={['nav-primary', { active: componentsActive }]} href="/components/">组件</a>
       <a class:list={[{ active: isActive('/tokens/') }]} href="/tokens/">色彩</a>
@@ -50,7 +50,7 @@ const githubSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="current
       <a class:list={[{ active: isActive('/kb/') }]} href="/kb/">知识库</a>
       <a data-nav="charts" class:list={[{ active: inSlugs(chartSlugs) }]} href="/components/charts/">数据图表</a>
       <span class="nav-links-sep" aria-hidden="true"></span>
-      <a class:list={[{ active: isActive('/demo/') }]} href="/demo/">小样</a>
+      <a class:list={[{ active: isActive('/demo/') }]} href="/demo/">演示</a>
       <span class="nav-ink" aria-hidden="true"></span>
     </nav>
     <div class="nav-controls">

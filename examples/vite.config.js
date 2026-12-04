@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { defineConfig } from 'vite';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -10,7 +10,7 @@ const assistant = existsSync(apps) ? resolve(apps, 'assistant/server.js') : reso
 export default defineConfig(async () => ({
   base: './',
   resolve: { alias: { '@shared': resolve(root, 'shared') } },
-  plugins: existsSync(assistant) ? [(await import(assistant)).chatService()] : [],
+  plugins: existsSync(assistant) ? [(await import(pathToFileURL(assistant).href)).chatService()] : [],
   build: {
     rollupOptions: {
       input: existsSync(apps)

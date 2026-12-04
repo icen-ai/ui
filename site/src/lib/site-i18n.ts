@@ -77,7 +77,7 @@ const copy: Record<string, string> = {
   '承载相关内容的卡片容器，可组合标题、正文、媒体和操作区。': 'A container for related content, composed of a heading, body, media and actions.',
   'Preview 展示小票、礼品卡、AI 对话、展览票和用户资料五种组合。示例数据用于展示，不产生订单、核销或模型请求。': 'Preview shows receipts, gift cards, AI conversations, exhibition tickets and user profiles. Sample interactions do not create orders, redeem tickets or call a model.',
   '卡片继续使用 `icen-card` 容器；票据轮廓、品牌配色与内容排版属于消费方样式，已包含在 Preview 代码中。': 'These examples use the `icen-card` container. Receipt edges, brand colours and content layouts are consumer styles, included in the Preview code.',
-  'AI 原生': 'AI', '知识库': 'Knowledge', '数据图表': 'Charts', '小样': 'Demo', '首页 · 介绍': 'Home · Introduction',
+  'AI 原生': 'AI', '知识库': 'Knowledge', '数据图表': 'Charts', '演示': 'Demos', '首页 · 介绍': 'Home · Introduction',
   '组件总览': 'All components', '原语 · 交互基元': 'Primitives · Interaction patterns', '主题': 'Themes',
   '搜索组件（⌘K）': 'Search components (⌘K)', '搜索组件或页面…': 'Search components or pages…',
   '页面': 'Pages', '无匹配结果': 'No results found', '导航': 'Navigate', '打开': 'Open', '关闭': 'Close',

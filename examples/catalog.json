@@ -1,0 +1,62 @@
+[
+  {
+    "id": "mail",
+    "name": "Postroom",
+    "zh": "邮件客户端",
+    "en": "Mail",
+    "flavor": "paper",
+    "finish": "silicone",
+    "color": "#b95237",
+    "strength": 0.42
+  },
+  {
+    "id": "music",
+    "name": "Side A",
+    "zh": "音乐播放器",
+    "en": "Music",
+    "flavor": "liquid",
+    "finish": "metal",
+    "color": "#ae4b73",
+    "strength": 0.54
+  },
+  {
+    "id": "assistant",
+    "name": "Folio",
+    "zh": "AI 工作空间",
+    "en": "AI workspace",
+    "flavor": "frosted",
+    "finish": "paper",
+    "color": "#68538c",
+    "strength": 0.37
+  },
+  {
+    "id": "mes",
+    "name": "Linework",
+    "zh": "制造执行 MES",
+    "en": "Manufacturing",
+    "flavor": "metal",
+    "finish": "silicone",
+    "color": "#407b69",
+    "strength": 0.46
+  },
+  {
+    "id": "plm",
+    "name": "Formulary",
+    "zh": "产品生命周期 PLM",
+    "en": "Product lifecycle",
+    "flavor": "glass",
+    "finish": "metal",
+    "color": "#426d9c",
+    "strength": 0.4
+  },
+  {
+    "id": "coffee",
+    "name": "Roast Lab",
+    "zh": "咖啡点单",
+    "en": "Coffee shop",
+    "flavor": "wood",
+    "finish": "leather",
+    "color": "#975537",
+    "strength": 0.58
+  }
+]

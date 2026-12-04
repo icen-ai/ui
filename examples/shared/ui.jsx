@@ -111,7 +111,11 @@ export function IconButton({ icon: Icon, label, ...props }) {
   );
 }
 export function Tag({ children, tone = '' }) {
-  return <span className={'icen-badge tag ' + tone}>{children}</span>;
+  return (
+    <span className={'icen-pill tag ' + tone} data-icen-flavor-surface="trim">
+      {children}
+    </span>
+  );
 }
 export function Dialog({ title, children, onClose }) {
   const ref = useRef(null);

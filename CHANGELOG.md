@@ -5,6 +5,12 @@
 契约面变化以 [docs/contracts/snapshot.json](docs/contracts/snapshot.json) 的机器 diff 为准
 （`bun run contracts:diff <tagA> <tagB>`，CI 强制破坏性条目必须在本文件留痕）。
 
+## [Unreleased]
+
+### 文档与示例
+
+- 应用演示新增六个可独立运行的 React 客户端，覆盖邮件、音乐、资料研究、制造执行、产品生命周期和咖啡点单。每个工作空间提供可分享的入口、风味配方和可下载的源码项目。
+
 ## [0.12.0] — 2026-12-04
 
 ### Core 契约

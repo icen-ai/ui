@@ -141,7 +141,7 @@ function App() {
               </span>
             </div>
           </div>
-          <section className="product-data">
+          <section className="product-data" data-icen-flavor-surface="trim">
             <nav aria-label={t('产品资料', 'Product records')}>
               {[
                 ['bom', Layers3, '物料清单', 'BOM'],

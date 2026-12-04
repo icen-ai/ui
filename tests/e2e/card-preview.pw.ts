@@ -50,7 +50,7 @@ test('Bayes profile supports keyboard tabs, reversible follow and language chang
   await expect(page.locator('[data-icen-user-followers]')).toHaveText('1,025');
 });
 
-test('cards fit a 320px phone in both modes and gallery avatars use the ICEN mark', async ({ page }) => {
+test('content cards fit a 320px phone in both modes', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -64,11 +64,5 @@ test('cards fit a 320px phone in both modes and gallery avatars use the ICEN mar
       expect(box.x + box.width).toBeLessThanOrEqual(320);
     }
   }
-  await page.goto('/demo/?demo=writing');
-  await expect(page.locator('.writing-profile h2')).toHaveText('贝叶诗', { useInnerText: true });
-  await expect(page.locator('.writing-avatar .icen-brand-mark')).toBeVisible();
-  await page.locator('[data-demo-tab="coffee"]').click();
-  await expect(page.locator('.coffee-greeting')).toHaveText('早安，贝叶诗。', { useInnerText: true });
-  await expect(page.locator('.coffee-barista-avatar .icen-brand-mark')).toHaveCount(1);
   expect(errors).toEqual([]);
 });

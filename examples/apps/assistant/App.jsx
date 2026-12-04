@@ -12,7 +12,6 @@ import {
   Download,
   MessageSquare,
   Check,
-  Trash2,
   SearchCheck,
   Layers,
   ClipboardList,
@@ -108,7 +107,7 @@ function App() {
             'Model unavailable. Your question is back in the composer.',
           ),
         );
-        update(id, (c) => ({ ...c, draft: q }));
+        update(id, (c) => ({ ...c, draft: c.draft || q, turns: c.turns.slice(0, -1) }));
       }
     } finally {
       if (request.current === controller) {
@@ -248,6 +247,7 @@ function App() {
         <div className="composer-wrap">
           <form
             className="folio-composer"
+            data-icen-flavor-surface="trim"
             onSubmit={(e) => {
               e.preventDefault();
               ask(thread.draft);
@@ -285,7 +285,7 @@ function App() {
           </form>
           <p className="model-label">
             {live
-              ? t('已连接配置的模型', 'Connected model')
+              ? t('使用配置的模型服务', 'Configured model service')
               : t(
                   '本地资料助手 · 在此浏览器检索和摘录',
                   'Local source assistant · searches and extracts in this browser',

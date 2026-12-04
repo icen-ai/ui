@@ -4,7 +4,7 @@
 
 ## 本地启动
 
-下载文档站的独立源码 ZIP，解压后在含有 `package.json` 的目录运行：
+解压独立源码包，在包含 `package.json` 的目录运行以下命令。[下载 music 源码](https://ui.icen.ai/clients/source/music.zip)
 
 ```sh
 npm ci

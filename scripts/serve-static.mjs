@@ -8,6 +8,8 @@ const root = resolve(process.argv[2] ?? 'site/dist');
 const port = Number(process.argv[3] ?? 4173);
 
 const MIME = {
+  '.mp3': 'audio/mpeg',
+  '.zip': 'application/zip',
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -49,13 +51,26 @@ const server = createServer((req, res) => {
     }
     if (!stat?.isFile()) return send(404, 'Not Found');
 
-    res.writeHead(200, {
-      'content-type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream',
-      'content-length': stat.size,
-      'cache-control': 'no-store',
-    });
+    const type = MIME[extname(file).toLowerCase()] ?? 'application/octet-stream';
+    const headers = { 'content-type': type, 'content-length': stat.size, 'cache-control': 'no-store' };
+    let range;
+    if (type === 'audio/mpeg') {
+      headers['accept-ranges'] = 'bytes';
+      const match = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+      if (match && (match[1] || match[2])) {
+        const start = match[1] ? Number(match[1]) : Math.max(0, stat.size - Number(match[2]));
+        const end = match[1] && match[2] ? Math.min(stat.size - 1, Number(match[2])) : stat.size - 1;
+        if (start > end) return send(416, '', { 'content-range': 'bytes */' + stat.size });
+        range = { start, end };
+        headers['content-range'] = 'bytes ' + start + '-' + end + '/' + stat.size;
+        headers['content-length'] = end - start + 1;
+      }
+    }
+    res.writeHead(range ? 206 : 200, headers);
     if (req.method === 'HEAD') return res.end();
-    createReadStream(file).pipe(res);
+    const stream = createReadStream(file, range);
+    res.on('close', () => stream.destroy());
+    stream.pipe(res);
   } catch {
     send(500, 'Internal Server Error');
   }

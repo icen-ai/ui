@@ -9,8 +9,6 @@
   --accent: #486148;
   --on-accent: white;
   --tint: #e7eddf;
-  --icen-flavor-strength: 0.55;
-  --icen-flavor-mix: 0.3;
 }
 :root[data-icen-theme='dark'] {
   color-scheme: dark;

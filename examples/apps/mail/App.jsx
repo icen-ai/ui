@@ -112,6 +112,7 @@ function App() {
   function move(m) {
     const next = m.folder === 'archive' ? 'inbox' : 'archive';
     change(m.id, { folder: next });
+    setSummary(false);
     setUndo({ id: m.id, folder: m.folder });
     setMobileDetail(false);
     setNotice(next === 'archive' ? t('邮件已归档', 'Message archived') : t('已移回收件箱', 'Moved to inbox'));
@@ -142,7 +143,7 @@ function App() {
         </div>
       </aside>
       <section className="post-list">
-        <div className="post-listhead">
+        <div className="post-listhead" data-icen-flavor-surface="trim">
           <div className="eyeline">WORKSPACE MAIL</div>
           <h1>{t(title[2], title[3])}</h1>
           <label className="searchbox">
@@ -223,7 +224,7 @@ function App() {
             <div className="sender">
               <span className={'avatar ' + active.tone}>{active.initials}</span>
               <div>
-                <strong>{active.from}</strong>
+                <strong>{active.folder === 'sent' ? t('我', 'Me') : active.from}</strong>
                 <small>
                   {active.folder === 'sent' ? t('收件人 ', 'To ') : ''}
                   {active.email}
@@ -269,7 +270,7 @@ function App() {
                         compose({
                           to: active.email,
                           subject: 'Re: ' + val(active.subject),
-                          replyTo: active.id,
+                          replyTo: active.replyTo || active.id,
                           body:
                             t('收到，我会跟进这项安排：', 'Thanks. I’ll follow up on this request: ') +
                             val(active.ask),
@@ -282,10 +283,27 @@ function App() {
                 )}
               </section>
             )}
+            {messages
+              .filter((m) => m.replyTo === active.id)
+              .slice()
+              .reverse()
+              .map((reply) => (
+                <section className="thread-reply" key={reply.id}>
+                  <div className="bar">
+                    <b>{t('我的回复', 'My reply')}</b>
+                    <time>{reply.time}</time>
+                  </div>
+                  <p>{reply.body}</p>
+                </section>
+              ))}
             <Button
               icon={Reply}
               onClick={() =>
-                compose({ to: active.email, subject: 'Re: ' + val(active.subject), replyTo: active.id })
+                compose({
+                  to: active.email,
+                  subject: 'Re: ' + val(active.subject),
+                  replyTo: active.replyTo || active.id,
+                })
               }
             >
               {t('回复', 'Reply')}
@@ -302,6 +320,8 @@ function App() {
             )}
           </div>
         )}
+      </main>
+      {(notice || undo) && (
         <div className="mail-feedback">
           <Notice>{notice}</Notice>
           {undo && (
@@ -317,7 +337,7 @@ function App() {
             </Button>
           )}
         </div>
-      </main>
+      )}
       {currentDraft && (
         <Dialog title={t('撰写邮件', 'Compose message')} onClose={closeDraft}>
           <form className="stack" onSubmit={send}>

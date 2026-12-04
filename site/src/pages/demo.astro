@@ -1,60 +1,213 @@
 ---
 import Base from '../layouts/Base.astro';
 import T from '../components/demo/Text.astro';
-import FlavorSwatch from '../components/FlavorSwatch.astro';
+import catalog from '../../../examples/catalog.json';
 import { studioHref } from '../lib/flavor-links';
-import Pulse from '../components/demo/Pulse.astro';
-import Tasks from '../components/demo/Tasks.astro';
-import Writing from '../components/demo/Writing.astro';
-import Coffee from '../components/demo/Coffee.astro';
-import Metronome from '../components/demo/Metronome.astro';
-import Bindery from '../components/demo/Bindery.astro';
-import LightTable from '../components/demo/LightTable.astro';
-import Tides from '../components/demo/Tides.astro';
-import '@fontsource-variable/jetbrains-mono';
-import '../styles/demo.css';
-import '../styles/demo-materials.css';
-import '../../../src/components/charts.css';
-import '../../../src/components/chart-line.css';
-const demos = [
-  { id: 'pulse', name: '知识脉冲', en: 'Knowledge pulse', view: Pulse, flavor: 'frosted', finish: 'metal', strength: .72, material: ['磨砂玻璃 × 金属', 'Frosted glass × metal'] },
-  { id: 'tempo', name: '任务工作台', en: 'Daily tempo', view: Tasks, flavor: 'silicone', finish: undefined, strength: .82, material: ['硅胶 · 自动饰面', 'Silicone · automatic finish'] },
-  { id: 'writing', name: '写作空间', en: 'Writing room', view: Writing, flavor: 'paper', finish: 'wood', strength: .84, material: ['纸张 × 木头', 'Paper × wood'] },
-  { id: 'coffee', name: '咖啡旅程', en: 'Coffee ritual', view: Coffee, flavor: 'wood', finish: 'leather', strength: .84, material: ['木头 × 皮革', 'Wood × leather'] },
-  { id: 'metronome', name: '练习节拍器', en: 'Metronome', view: Metronome, flavor: 'metal', finish: 'silicone', strength: .88, material: ['拉丝金属 × 硅胶', 'Brushed metal × silicone'] },
-  { id: 'bindery', name: '装帧工坊', en: 'The bindery', view: Bindery, flavor: 'leather', finish: 'metal', strength: .92, material: ['皮革 × 金属', 'Leather × metal'] },
-  { id: 'light-table', name: '月面光桌', en: 'Lunar light table', view: LightTable, flavor: 'glass', finish: 'paper', strength: .83, material: ['拟态玻璃 × 纸张', 'Layered glass × paper'] },
-  { id: 'tides', name: '潮汐时刻', en: 'Tide almanac', view: Tides, flavor: 'liquid', finish: 'glass', strength: .86, material: ['液态玻璃 × 拟态玻璃', 'Liquid glass × layered glass'] },
-];
+import '../styles/client-gallery.css';
+const initial = catalog[0];
+const handles: Record<string, string> = {
+  mail: '↗',
+  music: '♪',
+  assistant: '✧',
+  mes: '▥',
+  plm: '◇',
+  coffee: '◒',
+};
+const source = (id: string) => 'https://github.com/icen-ai/ui/tree/main/examples/apps/' + id;
+const start = (id: string) =>
+  `curl -fL https://ui.icen.ai/clients/source/${id}.zip -o ${id}.zip\nunzip ${id}.zip && cd ${id}\nnpm ci && npm run dev`;
 ---
-<Base title="交互小样 · ICEN UI" description="在不同的交互场景中体验材质，并将喜欢的风味带入调配台。">
-  <div class="demo-gallery" data-demo-gallery data-i18n-skip>
-    <header class="demo-intro">
-      <div><h1><T zh="交互小样" en="Interactive demos" /></h1></div>
-      <p class="demo-intro-note"><T zh="选择一个场景，体验它的材质与交互。" en="Pick a scene to explore its materials and controls." /></p>
-    </header>
-    <div class="demo-selector" role="tablist" aria-label="小样 / Demos">
-      {demos.map((demo,i) => <button id={`demo-tab-${demo.id}`} type="button" role="tab" aria-selected={i===0?'true':'false'} aria-controls={`demo-panel-${demo.id}`} tabindex={i===0?0:-1} data-demo-tab={demo.id}>
-        <FlavorSwatch flavor={demo.flavor}/><T zh={demo.name} en={demo.en}/>
-      </button>)}
+
+<Base
+  title="应用演示 · ICEN UI"
+  description="六款可以独立运行的 Web 应用。在线体验邮件、音乐、AI、制造执行、产品生命周期与咖啡点单，并下载对应源码。"
+>
+  <section class="client-gallery" data-client-gallery data-i18n-skip>
+    <div class="gallery-stage">
+      <header class="gallery-title">
+        <div>
+          <h1><T zh="应用演示" en="Application demos" /></h1><p>
+            <T
+              zh="选择工作空间，体验完整应用或下载源码。"
+              en="Choose a workspace to explore the app or download its source."
+            />
+          </p>
+        </div><a href="https://github.com/icen-ai/ui/tree/main/examples" target="_blank" rel="noopener"
+          ><T zh="示例仓库" en="Examples repository" /> ↗</a
+        >
+      </header>
+      <nav class="client-picker" aria-label="应用 / Applications">
+        {
+          catalog.map((app, i) => (
+            <a
+              href={'?demo=' + app.id}
+              data-client={app.id}
+              aria-current={i === 0 ? 'page' : undefined}
+              style={`--client-color:${app.color}`}
+            >
+              <>
+                <span class="client-glyph" aria-hidden="true">
+                  {handles[app.id]}
+                </span>
+                <span>
+                  <>
+                    <b>{app.name}</b>
+                    <small>
+                      <T zh={app.zh} en={app.en} />
+                    </small>
+                  </>
+                </span>
+              </>
+            </a>
+          ))
+        }
+      </nav>
+      <div class="client-window">
+        <div class="window-bar">
+          <span class="window-name"
+            ><i aria-hidden="true"></i><strong data-client-name>{initial.name}</strong></span
+          ><div class="window-links">
+            <a
+              data-client-recipe
+              href={studioHref({
+                flavor: initial.flavor,
+                finish: initial.finish,
+                strength: initial.strength,
+              })}><T zh="调配风味" en="Tune material" /></a
+            >
+            <a data-client-pop href={'/clients/apps/' + initial.id + '/'} target="_blank" rel="noopener"
+              ><T zh="独立打开" en="Open app" /> ↗</a
+            >
+          </div>
+        </div><iframe
+          data-client-frame
+          title={initial.name}
+          src={'/clients/apps/' + initial.id + '/'}
+          allow="autoplay"
+          loading="eager"></iframe>
+      </div>
     </div>
-    {demos.map(({id, view: View, flavor, finish, strength, material}, i) => (
-      <section id={`demo-panel-${id}`} role="tabpanel" aria-labelledby={`demo-tab-${id}`} tabindex="0" data-demo-panel={id}
-        data-icen-flavor={flavor} data-icen-flavor-finish={finish} style={`--icen-flavor-strength:${strength};--icen-flavor-mix:.35`} hidden={i!==0}>
-        <div class="demo-caption">
-          <span><T zh={material[0]} en={material[1]}/></span>
-          <a href={studioHref({flavor,finish,strength})}><T zh="调配此风味" en="Open this recipe"/> <span aria-hidden="true">↗</span></a>
-        </div>
-        <View />
-      </section>
-    ))}
-  </div>
+    <section class="source-strip">
+      <div>
+        <h2><T zh="从这个应用开始" en="Start with this app" /></h2><p>
+          <span data-source-name>{initial.name}</span> · React + Vite · @icen.ai/ui
+        </p>
+      </div>
+      <div class="source-actions">
+        <a data-client-source href={source(initial.id)} target="_blank" rel="noopener"
+          ><T zh="浏览源码" en="View source" /> ↗</a
+        ><a class="source-download" data-client-zip download href={'/clients/source/' + initial.id + '.zip'}
+          ><T zh="下载源码 ZIP" en="Download source ZIP" /> ↓</a
+        >
+      </div>
+    </section>
+    <details class="start-detail">
+      <summary><T zh="在本地启动" en="Run locally" /></summary
+      ><pre><code data-client-command>{start(initial.id)}</code></pre>
+    </details>
+    <script
+      type="application/json"
+      data-client-catalog
+      set:html={JSON.stringify(
+        catalog.map((a) => ({
+          ...a,
+          source: source(a.id),
+          recipe: studioHref({ flavor: a.flavor, finish: a.finish, strength: a.strength }),
+          command: start(a.id),
+        })),
+      )}
+    />
+  </section>
 </Base>
 <script>
-  import { initDemoGallery } from '../lib/demo-gallery';
-  let dispose = () => {};
-  const mount = () => { dispose(); dispose = initDemoGallery(); };
-  document.addEventListener('astro:page-load', mount);
-  document.addEventListener('astro:before-swap', () => dispose());
+  function mount() {
+    const root = document.querySelector<HTMLElement>('[data-client-gallery]');
+    if (!root || root.dataset.mounted) return;
+    root.dataset.mounted = 'true';
+    const entries = JSON.parse(root.querySelector('[data-client-catalog]')!.textContent!) as {
+      id: string;
+      name: string;
+      source: string;
+      recipe: string;
+      command: string;
+    }[];
+    const aliases: Record<string, string> = {
+      pulse: 'assistant',
+      tempo: 'mes',
+      writing: 'mail',
+      metronome: 'music',
+      bindery: 'plm',
+      'light-table': 'plm',
+      tides: 'mes',
+    };
+    let frame = root.querySelector<HTMLIFrameElement>('[data-client-frame]')!;
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-client]'));
+    const ac = new AbortController();
+    function select(value: string | null) {
+      const id = value && (aliases[value] || value);
+      const app = entries.find((a) => a.id === id) || entries[0];
+      for (const link of links) {
+        if (link.dataset.client === app.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      const path = '/clients/apps/' + app.id + '/';
+      if (frame.getAttribute('src') !== path) {
+        const next = frame.cloneNode(false) as HTMLIFrameElement;
+        next.title = app.name;
+        next.src = path;
+        frame.replaceWith(next);
+        frame = next;
+      }
+      root!.querySelector('[data-client-name]')!.textContent = app.name;
+      root!.querySelector('[data-source-name]')!.textContent = app.name;
+      root!.querySelector('[data-client-command]')!.textContent = app.command;
+      for (const [key, href] of Object.entries({
+        pop: path,
+        zip: '/clients/source/' + app.id + '.zip',
+        source: app.source,
+        recipe: app.recipe,
+      }))
+        root!.querySelector('[data-client-' + key + ']')!.setAttribute('href', href);
+    }
+    links.forEach((link) =>
+      link.addEventListener(
+        'click',
+        (e) => {
+          if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          const url = new URL(location.href);
+          const id = link.dataset.client!;
+          if (url.searchParams.get('demo') !== id) {
+            url.searchParams.set('demo', id);
+            history.pushState(null, '', url);
+          }
+          select(id);
+        },
+        { signal: ac.signal },
+      ),
+    );
+    root.querySelector('nav')!.addEventListener(
+      'keydown',
+      (e) => {
+        const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+        if (index < 0) return;
+        const next: Record<string, number> = {
+          ArrowLeft: (index + links.length - 1) % links.length,
+          ArrowRight: (index + 1) % links.length,
+          Home: 0,
+          End: links.length - 1,
+        };
+        if (!(e.key in next)) return;
+        e.preventDefault();
+        links[next[e.key]].focus();
+      },
+      { signal: ac.signal },
+    );
+    const restore = () => select(new URL(location.href).searchParams.get('demo'));
+    restore();
+    window.addEventListener('popstate', restore, { signal: ac.signal });
+    document.addEventListener('astro:before-swap', () => ac.abort(), { once: true, signal: ac.signal });
+  }
   mount();
+  document.addEventListener('astro:page-load', mount);
 </script>

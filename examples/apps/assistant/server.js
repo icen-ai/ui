@@ -11,7 +11,7 @@ export function chatService() {
       };
       if (!enabled) return send(503, { error: 'Provider is not configured' });
       if (req.method !== 'POST') return send(405, { error: 'POST required' });
-      if (!req.headers.origin || new URL(req.headers.origin).host !== req.headers.host)
+      if (!['http://', 'https://'].some((scheme) => req.headers.origin === scheme + req.headers.host))
         return send(403, { error: 'Same-origin requests only' });
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 45000);

@@ -91,8 +91,19 @@ function App() {
   }
   function add() {
     const line = { id: bean.id, size, temp, qty, key: lineKey(bean.id, size, temp) };
-    setAccount((a) => ({ ...a, cart: mergeLines(a.cart.filter((item) => item.key !== editingLine), [line]) }));
-    setMessage((editingLine ? t('已更新 ', 'Updated ') : t('已加入购物车 ', 'Added to bag · ')) + t(...bean.name) + ' × ' + qty);
+    setAccount((a) => ({
+      ...a,
+      cart: mergeLines(
+        a.cart.filter((item) => item.key !== editingLine),
+        [line],
+      ),
+    }));
+    setMessage(
+      (editingLine ? t('已更新 ', 'Updated ') : t('已加入购物车 ', 'Added to bag · ')) +
+        t(...bean.name) +
+        ' × ' +
+        qty,
+    );
     setDetail(null);
   }
   function adjust(key, delta) {
@@ -162,7 +173,11 @@ function App() {
           <MapPin size={14} />
           {t('上海 · 武康路店', 'Wukang Rd · Shanghai')}
         </span>
-        <button className="bag-short" aria-label={t('购物车，', 'Shopping bag, ') + count + t(' 杯', ' cups')} onClick={() => go('bag')}>
+        <button
+          className="bag-short"
+          aria-label={t('购物车，', 'Shopping bag, ') + count + t(' 杯', ' cups')}
+          onClick={() => go('bag')}
+        >
           <ShoppingBag size={16} /> {count}
         </button>
       </header>
@@ -410,7 +425,8 @@ function App() {
                 />
               </div>
               <Button primary icon={ShoppingBag} onClick={add}>
-                {editingLine ? t('保存修改', 'Save changes') : t('加入购物车', 'Add to bag')} · ¥{unitPrice(bean, size) * qty}
+                {editingLine ? t('保存修改', 'Save changes') : t('加入购物车', 'Add to bag')} · ¥
+                {unitPrice(bean, size) * qty}
               </Button>
             </div>
           </div>

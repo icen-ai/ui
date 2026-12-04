@@ -13,3 +13,6 @@ test-results/
 site/public/llms*.txt
 
 .ui-audit/
+
+# Standalone demo sites and downloadable sources are built from examples/.
+site/public/clients/

@@ -47,6 +47,10 @@ renderLine(el, { labels, series }); // 函数式组件：无 init，直接渲染
 - **React / Vue 官方薄封装**：`@icen.ai/ui/react`、`/vue`，只做生命周期接线与事件桥；兼容契约见 [docs/frameworks.md](docs/frameworks.md)。
 - **RTL 全面支持**（逻辑属性 + 方向图标自动镜像）、**i18n 文案注册表**（中英双语，`setIcenLocale` 切换）、统一事件体系（`onIcen` 一个入口）。
 
+## 完整应用示例
+
+在同一窗口体验邮件、音乐、AI 研究、MES、PLM 和咖啡点单。每款应用有独立源码包，解压后运行 `npm ci && npm run dev` 即可开始修改。[在线体验](https://ui.icen.ai/demo/) · [示例与下载](examples/)
+
 ## 工程信任
 
 生产环境依赖一个 0.x 库之前该问的问题，直接给证据：
