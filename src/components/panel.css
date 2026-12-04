@@ -28,7 +28,8 @@
  */
 
 .icen-panel {
-  background: var(--icen-token-surface);
+  --pane-fill: var(--icen-token-surface);
+  background: var(--icen-flavor-backing, var(--pane-fill));
   border: 1px solid var(--icen-token-separator-soft);
   border-radius: var(--icen-radius-lg);
   box-shadow: none;
@@ -153,7 +154,8 @@
 
 /* ── 平面变体（无阴影，嵌套时用） ── */
 .icen-panel--flat {
-  background: var(--icen-token-surface-chrome);
+  --pane-fill: var(--icen-token-surface-chrome);
+  background: var(--icen-flavor-backing, var(--pane-fill));
   border-color: transparent;
 }
 

@@ -27,7 +27,7 @@ jobs:
           restore-keys: playwright-${{ runner.os }}-
       # 文档站静态产物 = 被测对象（设计资产改坏会在这里炸）
       - run: cd site && bun install && bun run build
-      - run: bunx playwright install --with-deps chromium
+      - run: bunx playwright install --with-deps chromium firefox webkit
       - run: bun run test:e2e
       - name: 上传 Playwright 报告（失败时）
         if: failure()

@@ -15,7 +15,8 @@
   --icen-control-focus-border: var(--icen-token-accent);
 }
 :root[data-icen-style="soviet"] :is([data-icen-material],.icen-menu,.icen-popover,.icen-select-panel,.icen-date-picker-panel,.icen-autocomplete-panel,.icen-cascader-panel,.icen-tree-select-panel,.icen-mentions-panel,.icen-ai-composer-popup,.icen-command-palette,.icen-card--glass,.icen-nav) {
-  background: var(--icen-token-surface);
+  --pane-fill: var(--icen-token-surface);
+  background: var(--icen-flavor-backing, var(--pane-fill));
   border-color: var(--icen-token-line-strong);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -65,14 +66,16 @@
 /* 减少透明偏好：玻璃面回落实底，文字不叠在内容上 */
 @media (prefers-reduced-transparency: reduce) {
   :root[data-icen-style="soviet"] :is(.icen-card--glass, [data-icen-material="floating"], .icen-command-palette) {
-    background: var(--icen-token-surface-raised);
+    --pane-fill: var(--icen-token-surface-raised);
+    background: var(--icen-flavor-backing, var(--pane-fill));
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 @media (forced-colors: active) {
   :root[data-icen-style="soviet"] :is([data-icen-material],.icen-card,.icen-panel,.icen-menu,.icen-popover,.icen-select-panel,.icen-date-picker-panel,.icen-autocomplete-panel,.icen-cascader-panel,.icen-tree-select-panel,.icen-mentions-panel,.icen-ai-composer-popup,.icen-command-palette,.icen-modal,.icen-nav) {
-    background: Canvas;
+    --pane-fill: Canvas;
+    background: var(--icen-flavor-backing, var(--pane-fill));
     color: CanvasText;
     border-color: CanvasText;
     box-shadow: none;

@@ -2,6 +2,12 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 const css = readFileSync('dist/ui.css', 'utf8');
+/** Some engines composite the optical backing on its own box behind the texture. */
+function readBacking(el: Element) {
+  const underlay = getComputedStyle(el, '::after');
+  const paint = underlay.content === '""' && Number(underlay.opacity) > 0 ? underlay : getComputedStyle(el);
+  return { color: paint.backgroundColor, blur: paint.backdropFilter };
+}
 test.beforeEach(async ({ page }) => {
   await page.goto('about:blank');
   await page.setContent(`<html><head></head><body><main id="scope" data-icen-flavor="paper" style="--icen-flavor-strength:.4">
@@ -31,12 +37,13 @@ test('zero strength returns to original paint and glass respects reduced transpa
   await page.locator('#scope').evaluate(el => el.setAttribute('data-icen-flavor', 'paper'));
   expect(await page.locator('#card').screenshot()).toEqual(original);
   await page.locator('#scope').evaluate(el => { el.setAttribute('data-icen-flavor', 'liquid'); (el as HTMLElement).style.setProperty('--icen-flavor-strength', '1'); });
-  const before = await page.locator('#card').evaluate(el => ({ blur: getComputedStyle(el).backdropFilter, color: getComputedStyle(el).backgroundColor, opacity: getComputedStyle(el, '::before').opacity }));
+  const card = page.locator('#card');
+  const before = await card.evaluate(readBacking);
   expect(before.blur).toBe('blur(8px)');
   expect(before.color).toContain('0.46');
-  expect(before.opacity).toBe('1');
+  expect(await card.evaluate(el => getComputedStyle(el, '::before').opacity)).toBe('1');
   await page.locator('html').evaluate(el => el.setAttribute('data-icen-transparency', 'reduced'));
-  expect(await page.locator('#card').evaluate(el => getComputedStyle(el).backdropFilter)).toBe('blur(0px)');
+  expect((await card.evaluate(readBacking)).blur).toBe('blur(0px)');
   await page.emulateMedia({ forcedColors: 'active' });
   expect(await page.locator('#card').evaluate(el => getComputedStyle(el, '::before').content)).toBe('none');
 });
@@ -85,21 +92,54 @@ test('a scope on the surface itself uses the same paint as a wrapping scope', as
     return [face.backgroundColor, face.backdropFilter, coat.content, coat.opacity, coat.backgroundImage, coat.boxShadow];
   });
   const before = await paint();
+  const originalBacking = await card.evaluate(readBacking);
   await card.evaluate(el => el.setAttribute('data-icen-flavor', 'glass'));
   expect(await card.evaluate(el => getComputedStyle(el, '::before').content)).toBe('""');
   expect(await paint()).toEqual(before);
+  expect(await card.evaluate(readBacking)).toEqual(originalBacking);
 });
 
 test('custom glass on a surface and zero strength respect the original component paint', async ({ page }) => {
   const card = page.locator('#card');
   await card.evaluate(el => el.classList.add('icen-card--glass'));
-  const optics = () => card.evaluate(el => [getComputedStyle(el).backgroundColor, getComputedStyle(el).backdropFilter]);
+  const optics = () => card.evaluate(readBacking);
   const original = await optics();
   await page.addStyleTag({ content: "[data-icen-flavor='test-glass'] { --icen-token-flavor-content:''; --icen-token-flavor-glass:.4; --icen-token-flavor-blur:10px; }" });
   await card.evaluate(el => { el.setAttribute('data-icen-flavor', 'test-glass'); el.style.setProperty('--icen-flavor-strength', '1'); });
-  expect((await optics())[1]).toBe('blur(10px)');
+  expect((await optics()).blur).toBe('blur(10px)');
+  // Changing only the blur should soften the backing seen through the face.
+  await page.addStyleTag({ content: '#scope { background: repeating-linear-gradient(90deg, black 0 2px, white 2px 4px); }' });
+  const blurred = await card.screenshot();
+  await card.evaluate(el => el.style.setProperty('--icen-token-flavor-blur', '0px'));
+  const respondsToBlur = !blurred.equals(await card.screenshot());
+  // Some headless compositors omit even native backdrop blur from screenshots.
+  await page.locator('#scope').evaluate(el => {
+    const reference = document.createElement('div');
+    reference.id = 'native-backing';
+    reference.style.cssText = 'width:300px;height:64px;background:rgb(255 255 255 / .6);backdrop-filter:blur(10px)';
+    el.append(reference);
+  });
+  const reference = page.locator('#native-backing');
+  const nativeBlurred = await reference.screenshot();
+  await reference.evaluate(el => el.style.backdropFilter = 'none');
+  expect(respondsToBlur).toBe(!nativeBlurred.equals(await reference.screenshot()));
+  await card.evaluate(el => el.style.removeProperty('--icen-token-flavor-blur'));
   await card.evaluate(el => el.style.setProperty('--icen-flavor-strength', '0'));
   expect(await optics()).toEqual(original);
+});
+
+test('turning a glass recipe down to zero restores a transparent third-party surface', async ({ page }) => {
+  await page.setContent('<main style="background:repeating-linear-gradient(90deg, black 0 2px, white 2px 4px);padding:16px"><section data-icen-flavor-surface="cover" style="height:80px">Glass</section></main>');
+  await page.addStyleTag({ content: css });
+  const pane = page.locator('section');
+  const baseline = await pane.screenshot();
+  await pane.evaluate(el => el.setAttribute('data-icen-flavor', 'liquid'));
+  await page.addStyleTag({ content: 'section { --icen-flavor-strength: 1; animation: none !important; }' });
+  expect((await pane.evaluate(readBacking)).blur).toBe('blur(8px)');
+  expect(await pane.screenshot()).not.toEqual(baseline);
+  await page.addStyleTag({ content: 'section { --icen-flavor-strength: 0; }' });
+  expect(await pane.evaluate(readBacking)).toEqual({ color: 'rgba(0, 0, 0, 0)', blur: 'none' });
+  expect(await pane.screenshot()).toEqual(baseline);
 });
 
 test('kit CSS and the full bundle render all material pairs across light, dark and all primitives', async ({ page }) => {

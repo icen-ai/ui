@@ -69,6 +69,8 @@
   :where(:scope, :scope *)[data-icen-flavor-surface='cover'] { --flavor-part-weight: 1; }
 
 }
+@property --icen-flavor-backing-filter { syntax: '*'; inherits: false; }
+@property --icen-flavor-backing { syntax: '*'; inherits: false; }
 /* Only optical recipes change the backing of a pane. The scope boundary
  * also protects a solid or disabled island inside a glass application. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -79,20 +81,32 @@
     }
   }
   @supports not ((color: revert-rule) and (color: if(style(--probe: 0): red; else: blue))) {
-    @scope ([data-icen-flavor='frosted'], [data-icen-flavor='glass'], [data-icen-flavor='liquid']) to ([data-icen-flavor]) {
-      :scope :is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor-surface='off']),
-      :scope:is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor-surface='off']) {
-        background-color: var(--flavor-pane);
-        -webkit-backdrop-filter: var(--flavor-filter);
-        backdrop-filter: var(--flavor-filter);
+    /* Style queries on a pseudo-element read the originating face. Keep the
+     * optical backing behind its texture and leave the host's animations free. */
+    @scope ([data-icen-flavor]:not([data-icen-flavor='none'])) to ([data-icen-flavor]) {
+      @container style(--icen-token-flavor-glass) {
+        :where(:scope, :scope *):is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor-surface='off']) {
+          --flavor-optical: sign(var(--icen-token-flavor-glass) * var(--flavor-level));
+          --flavor-keep: calc(1 - var(--flavor-optical));
+          --flavor-optical-blur: calc(var(--icen-token-flavor-blur) * var(--icen-token-flavor-transmission) * var(--flavor-level));
+          --icen-flavor-backing-filter:
+            blur(calc(var(--pane-blur) * var(--flavor-keep) + var(--flavor-optical-blur) * var(--flavor-optical)))
+            saturate(calc(1 + (var(--pane-saturation) - 1) * var(--flavor-keep)));
+          --icen-flavor-backing: color-mix(in srgb, var(--pane-fill) calc(100% * var(--flavor-keep)), transparent);
+        }
       }
-    }
-    /* A brand recipe supplying optical channels also works inside its scope. */
-    @container not style(--icen-token-flavor-glass: 0) {
-      :root :is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor],[data-icen-flavor-surface='off']) {
-        background-color: var(--flavor-pane);
-        -webkit-backdrop-filter: var(--flavor-filter);
-        backdrop-filter: var(--flavor-filter);
+      @container not (style(--icen-token-flavor-glass: 0) or style(--icen-flavor-strength: 0)) {
+        :where(:scope, :scope *):is(.icen-card,.icen-panel,[data-icen-flavor-surface]):not([data-icen-flavor-surface='off'])::after {
+          content: '';
+          opacity: var(--flavor-optical);
+          position: absolute;
+          inset: 0;
+          z-index: calc(var(--icen-token-flavor-layer) - 1);
+          border-radius: inherit;
+          pointer-events: none;
+          background-color: var(--flavor-pane);
+          backdrop-filter: var(--flavor-filter);
+        }
       }
     }
   }

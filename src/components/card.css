@@ -26,7 +26,8 @@
 
 .icen-card {
   position: relative;
-  background: var(--icen-token-surface);
+  --pane-fill: var(--icen-token-surface);
+  background: var(--icen-flavor-backing, var(--pane-fill));
   border: 1px solid var(--icen-token-separator-soft);
   box-shadow: none;
   border-radius: var(--icen-radius-lg);
@@ -44,13 +45,18 @@
 }
 .icen-card--flat {
   box-shadow: none;
-  background: var(--icen-token-surface-chrome);
+  --pane-fill: var(--icen-token-surface-chrome);
+  background: var(--icen-flavor-backing, var(--pane-fill));
   border-color: transparent;
 }
 .icen-card--glass {
-  background: var(--icen-token-surface-glass);
-  backdrop-filter: blur(var(--icen-material-blur-floating)) saturate(var(--icen-material-saturate));
-  -webkit-backdrop-filter: blur(var(--icen-material-blur-floating)) saturate(var(--icen-material-saturate));
+  --pane-fill: var(--icen-token-surface-glass);
+  background: var(--icen-flavor-backing, var(--pane-fill));
+  --pane-blur: var(--icen-material-blur-floating);
+  --pane-saturation: var(--icen-material-saturate);
+  --pane-filter: blur(var(--pane-blur)) saturate(var(--pane-saturation));
+  backdrop-filter: var(--icen-flavor-backing-filter, var(--pane-filter));
+  -webkit-backdrop-filter: var(--icen-flavor-backing-filter, var(--pane-filter));
   box-shadow: none;
 }
 

@@ -94,18 +94,21 @@
 }
 :root :is(button,input,textarea,select) { font-family: var(--icen-font-body); }
 :root [data-icen-material] {
-  background: var(--icen-token-surface);
+  --pane-fill: var(--icen-token-surface);
+  background: var(--icen-flavor-backing, var(--pane-fill));
   color: var(--icen-token-text);
   border: 1px solid var(--icen-token-outline-soft);
   border-radius: var(--icen-radius-lg);
 }
 :root :is([data-icen-material="content"],.icen-card) {
-  background: var(--icen-token-surface);
+  --pane-fill: var(--icen-token-surface);
+  background: var(--icen-flavor-backing, var(--pane-fill));
   box-shadow: none;
 }
 /* Opaque fallback is the default. Enable transparency only with browser support. */
 :root :is([data-icen-material="chrome"],[data-icen-material="floating"],.icen-menu,.icen-popover,.icen-select-panel,.icen-date-picker-panel,.icen-autocomplete-panel,.icen-cascader-panel,.icen-tree-select-panel,.icen-mentions-panel,.icen-ai-composer-popup,.icen-command-palette,.icen-card--glass,.icen-nav) {
-  background: var(--icen-token-surface);
+  --pane-fill: var(--icen-token-surface);
+  background: var(--icen-flavor-backing, var(--pane-fill));
   border-color: var(--icen-token-material-edge);
   box-shadow: var(--icen-token-material-light), var(--icen-token-shadow-elevated);
   backdrop-filter: none;
@@ -119,9 +122,13 @@
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root :is([data-icen-material="chrome"],[data-icen-material="floating"],.icen-menu,.icen-popover,.icen-select-panel,.icen-date-picker-panel,.icen-autocomplete-panel,.icen-cascader-panel,.icen-tree-select-panel,.icen-mentions-panel,.icen-ai-composer-popup,.icen-command-palette,.icen-card--glass,.icen-nav) {
-    background: var(--icen-token-surface-glass);
-    backdrop-filter: blur(var(--icen-design-glass-blur)) saturate(1.15);
-    -webkit-backdrop-filter: blur(var(--icen-design-glass-blur)) saturate(1.15);
+    --pane-fill: var(--icen-token-surface-glass);
+    background: var(--icen-flavor-backing, var(--pane-fill));
+    --pane-blur: var(--icen-design-glass-blur);
+    --pane-saturation: 1.15;
+    --pane-filter: blur(var(--pane-blur)) saturate(var(--pane-saturation));
+    backdrop-filter: var(--icen-flavor-backing-filter, var(--pane-filter));
+    -webkit-backdrop-filter: var(--icen-flavor-backing-filter, var(--pane-filter));
   }
 }
 :root .icen-nav { box-shadow: var(--icen-token-material-light); }
@@ -178,12 +185,14 @@
 }
 /* Stable opaque planes keep content readable over any application backdrop. */
 :root:where(:not([data-icen-style]),[data-icen-style="modern"]) :is([data-icen-material],.icen-menu,.icen-popover,.icen-select-panel,.icen-date-picker-panel,.icen-autocomplete-panel,.icen-cascader-panel,.icen-tree-select-panel,.icen-mentions-panel,.icen-ai-composer-popup,.icen-command-palette,.icen-card--glass,.icen-nav,.icen-toast,.icen-notification,.icen-chart-tooltip,.icen-back-top,.icen-carousel-arrow) {
-  background: var(--icen-token-surface);
+  --pane-fill: var(--icen-token-surface);
+  background: var(--icen-flavor-backing, var(--pane-fill));
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 :root:where(:not([data-icen-style]),[data-icen-style="modern"]) [data-icen-material="chrome"] {
-  background: var(--icen-token-surface-toolbar);
+  --pane-fill: var(--icen-token-surface-toolbar);
+  background: var(--icen-flavor-backing, var(--pane-fill));
 }
 :root:where(:not([data-icen-style]),[data-icen-style="modern"]) .icen-nav.is-scrolled {
   background: var(--icen-token-surface-toolbar);
@@ -225,13 +234,15 @@
 :root :is(.icen-numeric,.icen-table,.icen-datatable,.icen-stat-num) { font-variant-numeric: lining-nums tabular-nums; }
 /* Any translucent material has an opaque alternative, including native controls. */
 :root[data-icen-transparency="reduced"] :is([data-icen-material],.icen-menu,.icen-popover,.icen-select-panel,.icen-date-picker-panel,.icen-autocomplete-panel,.icen-cascader-panel,.icen-tree-select-panel,.icen-mentions-panel,.icen-ai-composer-popup,.icen-command-palette,.icen-card--glass,.icen-nav) {
-  background: var(--icen-token-surface);
+  --pane-fill: var(--icen-token-surface);
+  background: var(--icen-flavor-backing, var(--pane-fill));
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 @media (prefers-reduced-transparency: reduce) {
   :root :is([data-icen-material],.icen-menu,.icen-popover,.icen-select-panel,.icen-date-picker-panel,.icen-autocomplete-panel,.icen-cascader-panel,.icen-tree-select-panel,.icen-mentions-panel,.icen-ai-composer-popup,.icen-command-palette,.icen-card--glass,.icen-nav) {
-    background: var(--icen-token-surface);
+    --pane-fill: var(--icen-token-surface);
+    background: var(--icen-flavor-backing, var(--pane-fill));
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -256,7 +267,8 @@
 @media (forced-colors: active) {
   :root :focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
   :root :is([data-icen-material],.icen-menu,.icen-popover,.icen-card--glass) {
-    background: Canvas;
+    --pane-fill: Canvas;
+    background: var(--icen-flavor-backing, var(--pane-fill));
     color: CanvasText;
     border-color: CanvasText;
     box-shadow: none;
@@ -268,7 +280,8 @@
 
 /* Pixel adapters: inherit palette, replace surface physics. */
 :root[data-icen-style="pixel"] :is([data-icen-material],.icen-menu,.icen-popover,.icen-select-panel,.icen-date-picker-panel,.icen-autocomplete-panel,.icen-cascader-panel,.icen-tree-select-panel,.icen-mentions-panel,.icen-ai-composer-popup,.icen-command-palette,.icen-card--glass,.icen-nav) {
-  background: var(--icen-token-surface);
+  --pane-fill: var(--icen-token-surface);
+  background: var(--icen-flavor-backing, var(--pane-fill));
   border-color: var(--icen-token-line-strong);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
