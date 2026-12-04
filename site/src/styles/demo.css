@@ -201,7 +201,7 @@ html[lang^='en'] .demo-gallery .demo-zh { display: none; }
 .writing-notebook footer { display: flex; align-items: center; gap: 8px; justify-content: space-between; border-top: 1px solid var(--demo-line); padding-top: 12px; }
 .writing-notebook footer > span { font-size: 11px; color: var(--demo-muted); }
 /* Roast Lab: four moments in one journey, with the proportions of real screens. */
-.coffee-app { --demo-bg: #eae8e2; --demo-panel: #f8f6f0; --demo-ink: #292623; --demo-muted: #777368; --demo-line: #dedbd2; --demo-accent: #3b6958; --demo-tint: #e7eee7; --coffee-brown: #4b2d2b; background-color: var(--demo-bg); background-image: radial-gradient(#b7b3a155 .65px, transparent .65px); background-size: 12px 12px; padding: 28px 24px 20px; }
+.coffee-app { --demo-bg: #eae8e2; --demo-panel: #f8f6f0; --demo-ink: #292623; --demo-muted: #675f52; --demo-line: #dedbd2; --demo-accent: #3b6958; --demo-tint: #e7eee7; --coffee-brown: #4b2d2b; background-color: var(--demo-bg); background-image: radial-gradient(#b7b3a155 .65px, transparent .65px); background-size: 12px 12px; padding: 28px 24px 20px; }
 .coffee-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 0 4px 25px; border-bottom: 1px solid #ccc8bd; }
 .coffee-heading h2 { font: clamp(25px,3.5vw,49px)/1.2 var(--demo-serif); letter-spacing: -.055em; margin-top: 20px; }
 .coffee-heading > div > p:last-child { font-size: 10px; color: #7c786d; margin-top: 13px; }
@@ -235,10 +235,10 @@ html[lang^='en'] .demo-gallery .demo-zh { display: none; }
 .coffee-feature > strong { font: 28px var(--demo-serif); margin-top: 10px; position: relative; z-index: 1; }
 .coffee-feature > span:not(.coffee-micro) { font-size: 10px; margin-top: 8px; }
 .coffee-feature > b { margin-top: auto; padding-top: 23px; font: 15px var(--demo-serif); }
-.coffee-feature > b > small { font-size: 10px; opacity: .6; }
+.coffee-feature > b > small { font-size: 10px; }
 .coffee-feature .coffee-art { position: absolute; width: 145px; height: 145px; right: -15px; bottom: -5px; color: #d5c2a6; opacity: .9; }
 .coffee-flavours { display: flex; gap: 5px; margin-top: 15px; }
-.coffee-flavours button { border: 1px solid var(--demo-line); background: #fbfaf6; border-radius: 20px; color: #837d72; padding: 5px 9px; font-size: 10px; }
+.coffee-flavours button { border: 1px solid var(--demo-line); background: #fbfaf6; border-radius: 20px; color: #686153; padding: 5px 9px; font-size: 10px; }
 .coffee-flavours button[aria-pressed='true'] { background: var(--demo-accent); color: #fff; border-color: transparent; }
 .coffee-list-title { display: flex; justify-content: space-between; align-items: center; margin-block: 18px 10px; }
 .coffee-list-title h4 { font: 15px var(--demo-serif); }
@@ -253,7 +253,7 @@ html[lang^='en'] .demo-gallery .demo-zh { display: none; }
 .coffee-product > span:last-child { margin-inline-start: auto; font: 12px var(--demo-serif); align-items: center; gap: 8px; }
 .coffee-product b { display: block; font: 13px sans-serif; width: 19px; height: 19px; line-height: 19px; border-radius: 50%; color: #fff; background: #28231f; text-align: center; }
 .coffee-bottom-nav { display: flex; flex-shrink: 0; padding: 8px 8px 16px; border-top: 1px solid #e6e2d8; background: #fbfaf7; }
-.coffee-bottom-nav button { flex: 1; border: 0; background: none; color: #9b9386; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 8px; }
+.coffee-bottom-nav button { flex: 1; border: 0; background: none; color: #696154; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 8px; }
 .coffee-bottom-nav button.coffee-nav-current { color: var(--coffee-brown); }
 .coffee-home-indicator { position: absolute; bottom: 6px; left: 33%; width: 34%; height: 4px; background: #393733; border-radius: 8px; }
 .coffee-detail-art { display: flex; align-items: center; justify-content: center; margin-top: 10px; height: 115px; border-radius: 13px; background: #eeeadf; color: #7b5944; }
@@ -272,7 +272,7 @@ html[lang^='en'] .demo-gallery .demo-zh { display: none; }
 .coffee-options .demo-segments { display: flex; padding: 3px; }
 .coffee-options button { flex: 1; font-size: 10px; padding: 5px; }
 .coffee-options button[aria-pressed='true'] { background: var(--coffee-brown); color: #fff; }
-.coffee-options small { font-size: 8px; opacity: .6; }
+.coffee-options small { font-size: 9px; }
 .coffee-order-bar { display: flex; gap: 7px; margin-top: 18px; position: sticky; bottom: -14px; padding-block: 10px; background: var(--demo-panel); z-index: 2; }
 .coffee-quantity { display: flex; align-items: center; gap: 9px; border: 1px solid var(--demo-line); border-radius: 8px; padding: 5px; font-size: 10px; }
 .coffee-quantity button { border: 0; background: none; color: var(--demo-ink); padding: 3px; }
@@ -283,14 +283,14 @@ html[lang^='en'] .demo-gallery .demo-zh { display: none; }
 .coffee-ticket { position: relative; background: var(--coffee-brown); color: #eedfcf; padding: 18px; border-radius: 15px; overflow: hidden; }
 .coffee-ticket::before, .coffee-ticket::after { content: ''; position: absolute; width: 10px; height: 10px; background: var(--demo-panel); border-radius: 50%; top: 67%; }
 .coffee-ticket::before { left: -5px; }.coffee-ticket::after { right: -5px; }
-.coffee-ticket > .coffee-micro, .coffee-ticket > span { color: #bc9e88; font-size: 8px; }
+.coffee-ticket > .coffee-micro, .coffee-ticket > span { color: #e5c7ae; font-size: 8px; }
 .coffee-ticket > span { display: block; margin-top: 9px; }
 .coffee-ticket > strong { display: block; font: 66px/1 var(--demo-serif); letter-spacing: -.06em; margin: 5px 0 12px; }
 .coffee-ticket > div { border-top: 1px dashed #aa8f7350; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; }
 .coffee-progress-card { background: #fff; border: 1px solid #ede9df; border-radius: 13px; padding: 14px 10px; margin-top: 12px; }
 .coffee-progress-card h4 { font: 17px var(--demo-serif); margin-top: 7px; }
 .coffee-progress-track { display: flex; margin: 17px 0; }
-.coffee-progress-track > div { flex: 1; position: relative; text-align: center; font-size: 8px; color: #a49b8d; }
+.coffee-progress-track > div { flex: 1; position: relative; text-align: center; font-size: 8px; color: #716a60; }
 .coffee-progress-track > div:not(:last-child)::after { content: ''; height: 1px; width: calc(100% - 16px); position: absolute; top: 8px; left: calc(50% + 8px); background: var(--demo-line); }
 .coffee-progress-track i { width: 17px; height: 17px; display: grid; place-items: center; margin: 0 auto 7px; border: 1px solid var(--demo-line); border-radius: 50%; background: #fff; font-style: normal; font-size: 10px; }
 .coffee-progress-track .is-complete i { background: var(--demo-accent); color: #fff; border-color: transparent; }
@@ -318,9 +318,10 @@ html[lang^='en'] .demo-gallery .demo-zh { display: none; }
 .coffee-stamp-card h4 { font: 16px var(--demo-serif); margin-top: 6px; }
 .coffee-stamps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px 5px; margin-top: 15px; }
 .coffee-stamps > div { text-align: center; color: var(--demo-accent); }
-.coffee-stamps > div:nth-child(2) { color: #ae785b; }.coffee-stamps > div:nth-child(3) { color: #9b736b; }
+.coffee-stamps > div:nth-child(2) { color: #8a5437; }.coffee-stamps > div:nth-child(3) { color: #815c53; }
 .coffee-stamps > div.just-collected { background: var(--demo-tint); border-radius: 10px; }
-.coffee-stamps > div.locked { opacity: .25; filter: grayscale(1); }
+.coffee-stamps > div.locked { color: #68665f; }
+.coffee-stamps > div.locked .coffee-stamp { opacity: .35; filter: grayscale(1); }
 .coffee-stamp { width: 100%; max-width: 75px; }
 .coffee-stamps small { display: block; font-size: 8px; margin-top: 2px; }
 .coffee-passport-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
@@ -332,8 +333,8 @@ html[lang^='en'] .demo-gallery .demo-zh { display: none; }
 .coffee-spend-bars i { flex: 1; background: #d6d0c3; }.coffee-spend-bars i:nth-child(7) { background: var(--demo-accent); }
 .coffee-taste-bar { display: flex; gap: 2px; margin-block: 12px; height: 4px; }
 .coffee-taste-bar i { flex: 1; background: #b7a38c; }.coffee-taste-bar i:first-child { background: var(--demo-accent); flex: 3; }.coffee-taste-bar i:last-child { background: var(--coffee-brown); }
-.coffee-passport-note { margin-top: 15px !important; padding: 12px; border: 1px solid var(--demo-line); border-radius: 9px; font: 10px/1.8 var(--demo-serif); color: #8e8678; }
-.coffee-footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #ccc8bd; padding-top: 18px; margin-top: 30px; color: #989181; font: 8px var(--demo-mono); }
+.coffee-passport-note { margin-top: 15px !important; padding: 12px; border: 1px solid var(--demo-line); border-radius: 9px; font: 10px/1.8 var(--demo-serif); color: #6b6355; }
+.coffee-footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #ccc8bd; padding-top: 18px; margin-top: 30px; color: #655d50; font: 8px var(--demo-mono); }
 .coffee-app[data-coffee-mode='single'] .coffee-phones { display: block; max-width: 340px; margin-inline: auto; }
 .coffee-app[data-coffee-mode='single'] .coffee-exhibit { display: none; }
 .coffee-app[data-coffee-mode='single'] .coffee-exhibit.is-active { display: block; }
@@ -392,7 +393,7 @@ html[lang^='en'] .demo-gallery .demo-zh { display: none; }
 .pulse-readout p { grid-column: 2; font: 12px/1.55 var(--demo-mono); }
 .pulse-navigation { --icen-flavor-surface-color: #d6e5e4; width: fit-content; max-width: 100%; padding: 6px; gap: 12px; border-radius: 12px; }
 
-.tempo-app { --demo-bg: #e8dcca; --demo-panel: #fff9ed; --demo-ink: #372b24; --demo-muted: #615044; --demo-accent: #854428; --demo-tint: #efdbbd; --demo-line: #caba9f; background: var(--demo-bg); }
+.tempo-app { --demo-warm: #875021; --demo-bg: #e8dcca; --demo-panel: #fff9ed; --demo-ink: #372b24; --demo-muted: #615044; --demo-accent: #854428; --demo-tint: #efdbbd; --demo-line: #caba9f; background: var(--demo-bg); }
 .tempo-brand h2 { font-size: clamp(23px, 3vw, 38px); letter-spacing: -.045em; }
 .tempo-summary { gap: 6px; padding: 6px; background: #b7a88e; border-radius: 22px; }
 .tempo-summary > div { border: 0; border-radius: 17px; background: #f2e4c9; }

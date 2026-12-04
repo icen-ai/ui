@@ -1,0 +1,32 @@
+---
+import T from './Text.astro';
+const photos = [
+  {id:'as08-14-2383', zh:'地出', en:'Earthrise', mission:'Apollo 8', year:'1968', alt:'地球从月球地平线上升起', altEn:'Earth rising above the lunar horizon'},
+  {id:'as11-40-5903', zh:'月面行走', en:'On the lunar surface', mission:'Apollo 11', year:'1969', alt:'奥尔德林穿着宇航服站在月面', altEn:'Buzz Aldrin standing on the Moon in his spacesuit'},
+  {id:'as11-40-5878', zh:'靴印', en:'Bootprint', mission:'Apollo 11', year:'1969', alt:'月壤上一枚深色的宇航靴印', altEn:'An astronaut’s bootprint pressed into lunar soil'},
+];
+---
+<article class="demo-canvas light-table" data-light-table>
+  <div class="light-frames">
+    {photos.map((p,i)=><figure data-frame={p.id} hidden={i!==0}>
+      <div class="light-negative"><img src={`/demo/lunar/${p.id}.webp`} alt={p.alt} data-alt-en={p.altEn} data-alt-zh={p.alt} loading="lazy" decoding="async"/></div>
+      <figcaption data-icen-flavor-surface="cover">
+        <strong><T zh={p.zh} en={p.en}/></strong>
+        <span>{p.mission} · {p.year}</span>
+        <a href={`https://images.nasa.gov/details/${p.id}`} target="_blank" rel="noopener">NASA / {p.id.toUpperCase()} ↗</a>
+      </figcaption>
+    </figure>)}
+  </div>
+  <div class="light-drawer">
+    <h2><T zh="月面光桌" en="Lunar light table"/></h2>
+    <fieldset class="light-contacts"><legend><T zh="阿波罗底片" en="Apollo negatives"/></legend>
+      {photos.map((p,i)=><label>
+        <input type="radio" name="demo-negative" value={p.id} checked={i===0}/>
+        <img src={`/demo/lunar/${p.id}.webp`} alt="" loading="lazy" width="86" height="65"/>
+        <span><T zh={p.zh} en={p.en}/></span>
+      </label>)}
+    </fieldset>
+    <label class="light-zoom" for="plate-zoom"><T zh="中心放大" en="Centre magnification"/> <output for="plate-zoom">1×</output></label>
+    <input id="plate-zoom" type="range" min="1" max="2" step=".25" value="1" aria-label="中心放大 / Centre magnification"/>
+  </div>
+</article>

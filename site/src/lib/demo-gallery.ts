@@ -1,3 +1,4 @@
+import { initMaterialDemos } from './demo-materials';
 import { renderChart, type ChartHandle, type ChartSpec } from '../../../src/behaviors/charts';
 
 /** These examples deliberately use local fixture data. Nothing leaves the browser. */
@@ -15,6 +16,7 @@ export function initDemoGallery(): () => void {
   const pressed = (selector: string, attr: string, value: string) => all(selector).forEach(el => el.setAttribute('aria-pressed', String(el.getAttribute(attr) === value)));
   const read = (key: string) => { try { return localStorage.getItem(`icen.demo.${key}`); } catch { return null; } };
   const write = (key: string, value: string) => { try { localStorage.setItem(`icen.demo.${key}`, value); return true; } catch { return false; } };
+  const materials = initMaterialDemos(root, signal);
   const tabs = all<HTMLButtonElement>('[data-demo-tab]');
   const demoIds = tabs.map(tab => tab.dataset.demoTab!);
   function selectDemo(id: string, updateUrl = true) {
@@ -26,6 +28,7 @@ export function initDemoGallery(): () => void {
     });
     all('[data-demo-panel]').forEach(el => { el.hidden = el.dataset.demoPanel !== id; });
     if (updateUrl) { const url = new URL(location.href); url.searchParams.set('demo', id); history.replaceState(history.state, '', url); }
+    if (id !== 'metronome') materials.stopMetronome();
     if (id === 'pulse') updateCharts();
   }
   q('[role="tablist"]').addEventListener('keydown', event => {
@@ -101,6 +104,7 @@ export function initDemoGallery(): () => void {
     text('[data-focus-toggle]', focusEnd ? t('暂停', 'Pause') : remaining < 1500 ? t('继续专注', 'Resume') : t('开始专注', 'Start focus'));
     q('[data-focus-toggle]').setAttribute('aria-pressed', String(Boolean(focusEnd)));
     text('[data-focus-count]', `${completed} / 8`);
+    q('.pulse-tomatoes').setAttribute('aria-valuenow', String(completed));
     all('[data-focus-dot]').forEach((el,i) => el.classList.toggle('is-complete', i<completed));
   }
   const focusTimer = window.setInterval(() => { if (focusEnd) updateFocus(); }, 1000);
@@ -240,7 +244,7 @@ export function initDemoGallery(): () => void {
     if('coffeeCollect'in d&&order&&!collected&&phase===3){collected=true;cups+=order.quantity;spent+=order.price;text('[data-coffee-cups]',String(cups));text('[data-coffee-spend]',`¥${spent}`);text('[data-coffee-cart]','0');const stamp={mist:0,dusk:1,forest:3}[order.bean];all('[data-coffee-stamp]').forEach(el=>el.classList.toggle('just-collected',Number(el.dataset.coffeeStamp)===stamp));text('[data-coffee-receipt]',t(`已记下 ${order.quantity} 杯${beans[order.bean].zh}。今天的风味，收进护照里。`,`${order.quantity} cup(s) of ${beans[order.bean].en}, added to your tasting passport.`));renderOrder();coffeeStep(3);}
   },{signal});
   // Keep active samples in the chosen language without rebuilding user inputs.
-  const languageObserver=new MutationObserver(()=>{renderTasks();renderCalendar();coffeeSelection();renderOrder();updateCharts();updateFocus();});
+  const languageObserver=new MutationObserver(()=>{materials.syncPhotoLanguage();renderTasks();renderCalendar();coffeeSelection();renderOrder();updateCharts();updateFocus();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   renderTasks();renderCalendar();coffeeSelection();coffeeStep(0);renderOrder();updateFocus();
   selectDemo(new URL(location.href).searchParams.get('demo')??'pulse',false);

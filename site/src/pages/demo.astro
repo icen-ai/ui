@@ -7,15 +7,24 @@ import Pulse from '../components/demo/Pulse.astro';
 import Tasks from '../components/demo/Tasks.astro';
 import Writing from '../components/demo/Writing.astro';
 import Coffee from '../components/demo/Coffee.astro';
+import Metronome from '../components/demo/Metronome.astro';
+import Bindery from '../components/demo/Bindery.astro';
+import LightTable from '../components/demo/LightTable.astro';
+import Tides from '../components/demo/Tides.astro';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/demo.css';
+import '../styles/demo-materials.css';
 import '../../../src/components/charts.css';
 import '../../../src/components/chart-line.css';
 const demos = [
   { id: 'pulse', name: '知识脉冲', en: 'Knowledge pulse', view: Pulse, flavor: 'frosted', finish: 'metal', strength: .72, material: ['磨砂玻璃 × 金属', 'Frosted glass × metal'] },
-  { id: 'tempo', name: '任务工作台', en: 'Daily tempo', view: Tasks, flavor: 'silicone', finish: 'silicone', strength: .82, material: ['硅胶软触', 'Soft-touch silicone'] },
+  { id: 'tempo', name: '任务工作台', en: 'Daily tempo', view: Tasks, flavor: 'silicone', finish: undefined, strength: .82, material: ['硅胶 · 自动饰面', 'Silicone · automatic finish'] },
   { id: 'writing', name: '写作空间', en: 'Writing room', view: Writing, flavor: 'paper', finish: 'wood', strength: .84, material: ['纸张 × 木头', 'Paper × wood'] },
   { id: 'coffee', name: '咖啡旅程', en: 'Coffee ritual', view: Coffee, flavor: 'wood', finish: 'leather', strength: .84, material: ['木头 × 皮革', 'Wood × leather'] },
+  { id: 'metronome', name: '练习节拍器', en: 'Metronome', view: Metronome, flavor: 'metal', finish: 'silicone', strength: .88, material: ['拉丝金属 × 硅胶', 'Brushed metal × silicone'] },
+  { id: 'bindery', name: '装帧工坊', en: 'The bindery', view: Bindery, flavor: 'leather', finish: 'metal', strength: .92, material: ['皮革 × 金属', 'Leather × metal'] },
+  { id: 'light-table', name: '月面光桌', en: 'Lunar light table', view: LightTable, flavor: 'glass', finish: 'paper', strength: .83, material: ['拟态玻璃 × 纸张', 'Layered glass × paper'] },
+  { id: 'tides', name: '潮汐时刻', en: 'Tide almanac', view: Tides, flavor: 'liquid', finish: 'glass', strength: .86, material: ['液态玻璃 × 拟态玻璃', 'Liquid glass × layered glass'] },
 ];
 ---
 <Base title="交互小样 · ICEN UI" description="在不同的交互场景中体验材质，并将喜欢的风味带入调配台。">

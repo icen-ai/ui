@@ -1,0 +1,38 @@
+---
+import T from './Text.astro';
+const colors = [
+  {color:'#783d38', zh:'牛血红', en:'Oxblood'},
+  {color:'#535a37', zh:'橄榄绿', en:'Olive'},
+  {color:'#303b4d', zh:'墨蓝', en:'Ink blue'},
+];
+---
+<article class="demo-canvas bindery-app" data-bindery>
+  <div class="bindery-bench">
+    <div class="book-cover" data-book data-icen-flavor-surface="cover">
+      <div class="book-spine" aria-hidden="true"></div>
+      <div class="book-foil">
+        <span aria-hidden="true">✦</span>
+        <strong data-cover-title>山中手札</strong>
+        <span data-cover-author>LIN</span>
+      </div>
+    </div>
+  </div>
+  <div class="bindery-order">
+    <h2><T zh="装帧工坊" en="The bindery"/></h2>
+    <label for="book-title"><T zh="书名" en="Cover title"/></label>
+    <input id="book-title" type="text" maxlength="32" value="山中手札" dir="auto"/>
+    <label for="book-author"><T zh="署名" en="Imprint"/></label>
+    <input id="book-author" type="text" maxlength="16" value="LIN" dir="auto"/>
+    <fieldset><legend><T zh="封皮颜色" en="Cover leather"/></legend>
+      {colors.map((c,i)=><label class="leather-chip">
+        <input type="radio" name="book-color" value={c.color} checked={i===0}/>
+        <span class="leather-face" data-icen-flavor-surface="cover" style={`background-color:${c.color}`}></span>
+        <T zh={c.zh} en={c.en}/>
+      </label>)}
+    </fieldset>
+    <fieldset><legend><T zh="开本" en="Book format"/></legend>
+      <label><input type="radio" name="book-format" value="portrait" checked/> <T zh="竖本" en="Portrait"/></label>
+      <label><input type="radio" name="book-format" value="square"/> <T zh="方本" en="Square"/></label>
+    </fieldset>
+  </div>
+</article>
