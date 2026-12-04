@@ -1,0 +1,401 @@
+:root {
+  --canvas: #faf6ef;
+  --accent: #703d2c;
+  --tint: #eee0ce;
+  --line: #e3d8ca;
+  --soft: #f1e8dc;
+}
+.roast {
+  min-height: 100dvh;
+}
+.roast-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 4%;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.roast-head .brand {
+  font:
+    600 26px Georgia,
+    serif;
+}
+.store,
+.bag-short,
+.roast-nav button,
+.menu-title,
+.coffee-chips,
+.quantity,
+.bag-product,
+.bag-line,
+.customise,
+.brew-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.store {
+  font-size: 12px;
+  color: var(--muted);
+}
+.bag-short {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 6px 11px;
+}
+.roast-grid {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  max-width: 1250px;
+  margin: auto;
+}
+.roast-nav {
+  padding: 24px 7px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.roast-nav button {
+  padding: 10px 6px;
+  border-radius: 8px;
+  justify-content: center;
+  font-size: 13px;
+}
+.roast-nav button[aria-current='true'],
+.coffee-chips [aria-pressed='true'],
+.customise [aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.roast-nav small {
+  font-size: 10px;
+}
+.roast-body {
+  padding: 22px clamp(12px, 3vw, 36px) 30px;
+  min-width: 0;
+}
+.roast-body > .notice:not(:empty) {
+  margin: 0 0 10px;
+}
+.roast-hero {
+  min-height: 235px;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  background-size: cover;
+  background-position: center 54%;
+  border-radius: 12px;
+  color: white;
+}
+.roast-hero > span,
+.coffee-mono,
+.passport > span {
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 0.14em;
+}
+.roast-hero h1,
+.passport h1,
+.roast-body > h1 {
+  font:
+    500 clamp(34px, 5.3vw, 65px) / 1.1 Georgia,
+    'Songti SC',
+    serif;
+  letter-spacing: -0.055em;
+}
+.roast-hero .action {
+  margin-top: 6px;
+  background: #f5e9d5;
+  color: #412719;
+  border: 0;
+}
+.menu-title,
+.coffee-total {
+  justify-content: space-between;
+}
+.menu-title {
+  margin: 20px 0 10px;
+}
+.coffee-chips {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.coffee-chips button,
+.customise button {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.bean-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.bean-card {
+  position: relative;
+  min-width: 0;
+  border-radius: 9px;
+  background: var(--panel);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.bean-open {
+  display: grid;
+  text-align: start;
+  padding: 0 0 12px;
+  width: 100%;
+}
+.bean-open img {
+  width: 100%;
+  height: clamp(90px, 13vw, 178px);
+  object-fit: cover;
+}
+.bean-open > :not(img) {
+  margin: 4px 12px 0;
+}
+.bean-open span {
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-top: 11px;
+}
+.bean-open p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.bean-card > .icon-button {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  border-radius: 50%;
+  background: #f7f1e8dd;
+  color: #482c25;
+  width: 29px;
+  height: 29px;
+}
+.roast [aria-pressed='true'] > svg.lucide-heart {
+  fill: currentColor;
+}
+.coffee-empty {
+  display: grid;
+  place-items: center;
+  gap: 13px;
+  padding: 60px 12px;
+  color: var(--muted);
+}
+.coffee-total {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+}
+.bag-lines {
+  margin: 20px 0;
+}
+.bag-line {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.bag-product {
+  text-align: start;
+  flex: 1;
+}
+.bag-product small {
+  display: block;
+  color: var(--muted);
+}
+.bag-product img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.quantity {
+  gap: 3px;
+}
+.quantity b {
+  min-width: 14px;
+  text-align: center;
+}
+.quantity .icon-button {
+  border: 1px solid var(--line);
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+}
+.detail-photo {
+  width: 100%;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.customise {
+  justify-content: space-between;
+  align-items: start;
+  flex-wrap: wrap;
+}
+.customise fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.customise legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.customise button {
+  margin-right: 5px;
+}
+.flavour-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  font-size: 12px;
+}
+.flavour-notes meter {
+  display: block;
+  width: 100%;
+}
+.order-ticket,
+.passport {
+  background: var(--panel);
+  padding: 18px;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.order-ticket h3 {
+  margin: 10px 0 5px;
+}
+.order-ticket p {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+.passport {
+  background: #4b312b;
+  color: #f6e5cb;
+  display: grid;
+  gap: 13px;
+  margin-top: 0;
+}
+.passport h1 {
+  font-size: clamp(28px, 4vw, 46px);
+}
+.passport > div {
+  display: flex;
+  gap: 10px;
+}
+.passport i {
+  border: 1px dashed #beaaa0;
+  border-radius: 50%;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  font: 12px Georgia;
+  color: #c1b0a5;
+}
+.passport i[data-stamped='true'] {
+  background: #f5d8a9;
+  color: #533826;
+  transform: rotate(-8deg);
+}
+.saved-title {
+  margin: 23px 0 12px;
+}
+.brew-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.brew-steps li {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.brew-steps [data-done='true'] {
+  color: var(--accent);
+  font-weight: 650;
+}
+@media (max-width: 700px) {
+  .roast-grid {
+    display: block;
+  }
+  .roast-nav {
+    position: fixed;
+    z-index: 3;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    padding: 4px 5px;
+  }
+  .roast-nav button {
+    flex: 1;
+    flex-direction: column;
+    padding: 5px;
+    gap: 1px;
+    position: relative;
+  }
+  .roast-nav small {
+    position: absolute;
+    top: 4px;
+    right: 15%;
+  }
+  .roast-body {
+    padding: 12px 12px 78px;
+  }
+  .roast-head {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .roast-head .brand {
+    font-size: 20px;
+  }
+  .store {
+    font-size: 10px;
+  }
+  .roast-hero {
+    min-height: 175px;
+    padding: 18px;
+  }
+  .bean-grid {
+    gap: 7px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bean-open img {
+    height: 113px;
+  }
+  .bean-open > :not(img) {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+  .bag-line {
+    gap: 4px;
+  }
+  .bag-product img {
+    width: 36px;
+    height: 36px;
+  }
+  .menu-title h2 {
+    font-size: 19px;
+  }
+}

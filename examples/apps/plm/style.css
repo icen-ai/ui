@@ -1,0 +1,231 @@
+:root {
+  --accent: #3d627c;
+  --tint: #e2eced;
+  --canvas: #f3f4f1;
+}
+.formulary {
+  min-height: 100dvh;
+}
+.plm-head,
+.plm-body {
+  padding: 14px 4%;
+}
+.plm-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.plm-head > span:first-of-type,
+.product-id > span:first-child,
+.part-heading small,
+.cad-label {
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.eng-avatar {
+  margin-left: auto;
+  background: #dce4db;
+  color: #3e5146;
+  border-radius: 50%;
+  padding: 6px 9px;
+  font-size: 12px;
+}
+.plm-body {
+  max-width: 1250px;
+  margin: auto;
+  padding-block: 24px;
+}
+.product-id,
+.product-title,
+.product-data nav,
+.part-note,
+.bom-row,
+.diff,
+.cad-controls,
+.cad-controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.product-title {
+  justify-content: space-between;
+  margin: 9px 0 22px;
+}
+.product-title h1 {
+  font-family: Georgia, 'Songti SC', serif;
+  font-weight: 500;
+  font-size: clamp(30px, 4.4vw, 58px);
+}
+.product-title p {
+  color: var(--muted);
+  margin-top: 6px;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.assembly {
+  position: relative;
+  background-color: #dfe6e1;
+  background-image:
+    linear-gradient(#536d5c12 1px, transparent 1px), linear-gradient(90deg, #536d5c12 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid #bdcbc2;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.cad-label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  color: #43574b;
+}
+.assembly canvas {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 31vw, 370px);
+  touch-action: none;
+  cursor: grab;
+}
+.cad-controls {
+  justify-content: space-between;
+  position: relative;
+  padding: 8px 12px;
+  border-top: 1px solid #476b5b25;
+}
+.cad-controls label {
+  color: #365340;
+}
+.cad-controls input {
+  max-width: 80px;
+  accent-color: #455f52;
+}
+.cad-controls [aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px #45694e;
+}
+.part-note {
+  padding: 14px 2px;
+}
+.part-note small,
+.bom-row small,
+.records small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.product-data {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  align-self: start;
+  overflow: hidden;
+}
+.product-data nav {
+  padding: 7px;
+  gap: 3px;
+  border-bottom: 1px solid var(--line);
+}
+.product-data nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 6px;
+  padding: 8px;
+  flex: 1;
+}
+.product-data [aria-current='true'],
+.bom-row[aria-pressed='true'] {
+  background: var(--tint);
+}
+.part-heading,
+.records {
+  padding: 17px;
+}
+.part-heading h2,
+.records h2 {
+  font-size: 18px;
+}
+.bom-row {
+  padding: 11px 16px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  text-align: start;
+}
+.bom-row em {
+  margin-left: auto;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.product-data > .action {
+  margin: 12px;
+}
+.records {
+  display: grid;
+  gap: 13px;
+}
+.records button,
+.diff {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  text-align: start;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.records button b {
+  display: block;
+}
+.records details {
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+}
+.records summary {
+  cursor: pointer;
+}
+.diff,
+.impact {
+  background: var(--soft);
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.impact p + p {
+  margin-top: 6px;
+}
+@media (max-width: 720px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+  .plm-head,
+  .plm-body {
+    padding: 12px;
+  }
+  .assembly canvas {
+    height: 210px;
+  }
+  .product-title {
+    gap: 5px;
+  }
+  .product-title h1 {
+    font-size: 30px;
+  }
+  .plm-head > span:first-of-type {
+    display: none;
+  }
+  .part-note {
+    padding: 7px 0;
+  }
+  .product-title .action {
+    font-size: 12px;
+  }
+}
