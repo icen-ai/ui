@@ -15,10 +15,11 @@ export function initDemoGallery(): () => void {
   const pressed = (selector: string, attr: string, value: string) => all(selector).forEach(el => el.setAttribute('aria-pressed', String(el.getAttribute(attr) === value)));
   const read = (key: string) => { try { return localStorage.getItem(`icen.demo.${key}`); } catch { return null; } };
   const write = (key: string, value: string) => { try { localStorage.setItem(`icen.demo.${key}`, value); return true; } catch { return false; } };
-  const demoIds = ['pulse', 'tempo', 'writing', 'coffee'];
+  const tabs = all<HTMLButtonElement>('[data-demo-tab]');
+  const demoIds = tabs.map(tab => tab.dataset.demoTab!);
   function selectDemo(id: string, updateUrl = true) {
     if (!demoIds.includes(id)) id = 'pulse';
-    all('[data-demo-tab]').forEach(el => {
+    tabs.forEach(el => {
       const active = el.dataset.demoTab === id;
       el.setAttribute('aria-selected', String(active));
       el.tabIndex = active ? 0 : -1;
@@ -28,9 +29,11 @@ export function initDemoGallery(): () => void {
     if (id === 'pulse') updateCharts();
   }
   q('[role="tablist"]').addEventListener('keydown', event => {
-    const index = all('[data-demo-tab]').indexOf(document.activeElement as HTMLElement);
+    const index = tabs.indexOf(document.activeElement as HTMLButtonElement);
     if (index < 0) return;
-    const keys: Record<string, number> = { ArrowRight: (index + 1) % 4, ArrowLeft: (index + 3) % 4, Home: 0, End: 3 };
+    const direction = getComputedStyle(root).direction === 'rtl' ? -1 : 1;
+    const count = tabs.length;
+    const keys: Record<string, number> = { ArrowRight: (index + count + direction) % count, ArrowLeft: (index + count - direction) % count, Home: 0, End: count - 1 };
     if (!(event.key in keys)) return;
     event.preventDefault();
     selectDemo(demoIds[keys[event.key]]);

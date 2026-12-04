@@ -1,7 +1,6 @@
 ---
 import T from './Text.astro';
 import I from './Icon.astro';
-import Landscape from './Landscape.astro';
 const metrics = [['贡献分','Contribution'],['新增字数','Words'],['专注时间','Focus']];
 const heatmap = Array.from({length:371},(_,i) => {
   const n=(i*13+Math.floor(i/7)*3)%11;
@@ -9,14 +8,14 @@ const heatmap = Array.from({length:371},(_,i) => {
 });
 ---
 <article class="demo-canvas pulse-app" data-pulse data-mood="paper">
-  <header class="pulse-masthead"><Landscape/><Landscape kind="night"/>
-    <div class="pulse-wordmark"><span class="pulse-mark"><I name="activity"/></span><strong>Quiet Pulse</strong><span><T zh="知识脉冲" en="A record of your rhythm"/></span></div>
-    <div class="pulse-navigation"><div class="demo-segments" aria-label="脉冲视图">
+  <header class="pulse-masthead"><div class="pulse-orbit" aria-hidden="true"></div>
+    <div class="pulse-wordmark"><div class="pulse-readout" data-icen-flavor-surface="cover"><I name="activity"/><h2><T zh="专注观测台" en="Focus observatory"/></h2><p><T zh="阅读、写作与专注记录" en="Reading, writing and focus logs"/></p></div></div>
+    <div class="pulse-navigation" data-icen-flavor-surface="trim"><div class="demo-segments" aria-label="脉冲视图">
       {['看板概览','数据分析','每日复盘'].map((label,i)=><button type="button" data-pulse-view={['overview','analytics','daily'][i]} aria-pressed={i===0?'true':'false'}><T zh={label} en={['Overview','Analytics','Daily review'][i]}/></button>)}
     </div><button class="demo-button pulse-mood" type="button" data-pulse-mood aria-label="切换纸白与夜色 / Switch paper and night" aria-pressed="false"><I name="moon"/><T zh="夜航" en="Nightfall"/></button></div>
   </header>
   <div class="pulse-content">
-    <div class="pulse-context"><span><T zh="一点一滴，都有回响。" en="Small steps leave a lasting trace."/></span><div class="demo-segments" aria-label="统计时间范围">{[7,30,90].map(days=><button type="button" data-pulse-range={days} aria-pressed={days===30?'true':'false'}>{days}<T zh=" 天" en=" days"/></button>)}</div></div>
+    <div class="pulse-context"><span><T zh="统计范围" en="Reporting period"/></span><div class="demo-segments" aria-label="统计时间范围">{[7,30,90].map(days=><button type="button" data-pulse-range={days} aria-pressed={days===30?'true':'false'}>{days}<T zh=" 天" en=" days"/></button>)}</div></div>
     <div data-pulse-section="overview">
       <section class="pulse-card"><header class="pulse-card-heading"><span class="pulse-icon"><I name="activity"/></span><div><h3><T zh="知识脉冲概览" en="Your knowledge, in motion"/></h3><p><T zh="每一次投入，都让想法更清晰。" en="A clearer picture of the time you put in."/></p></div><span class="pulse-badge"><T zh="连续 5 天" en="5-day streak"/></span></header>
         <div class="pulse-card-body pulse-overview"><div class="pulse-main-stat"><span><T zh="累计贡献分" en="Total contribution"/></span><p class="pulse-big-number"><strong data-pulse-total>1,284.6</strong><small><T zh="分" en="pts"/></small></p><p class="demo-muted"><T zh="把阅读、写作与深度思考，变成看得见的积累。" en="Reading, writing and reflection — made visible."/></p><div class="pulse-chart" data-pulse-chart="overview" aria-label="每日贡献趋势"></div><details class="pulse-data"><summary><T zh="查看数据记录" en="View the data"/></summary><table><thead><tr><th><T zh="日期" en="Date"/></th><th><T zh="贡献分" en="Contribution"/></th></tr></thead><tbody data-pulse-data></tbody></table></details></div>
